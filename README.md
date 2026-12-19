@@ -18,14 +18,14 @@ evidence: [docs/DESIGN.md](docs/DESIGN.md).
 
 The full development repository includes the robot model, trained checkpoints,
 evaluation tables, videos, saved scene results, training scripts and real-robot
-tools. To install the simulation environment and open the Scene Lab:
+tools. Install Python 3.12 (recommended) or 3.13, then create the simulation environment and open the Scene Lab:
 
 ```bash
 ./setup.sh
 ./run_scene_lab.sh
 ```
 
-On Windows, run `setup.bat` and then `run_scene_lab.bat`. The application opens
+On Windows, run `setup.bat` and then `run_scene_lab.bat` (Windows has not been validated). The application opens
 at http://127.0.0.1:8766. Pass `--device cpu` to run without a GPU, or see
 [the Scene Lab usage guide](deploy/PACKAGE_README.md) for more options.
 [models.json](models.json) records the Scene Lab checkpoint hashes, including

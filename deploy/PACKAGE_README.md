@@ -16,8 +16,7 @@ trained with another random seed.
 ./run_scene_lab.sh
 ```
 
-`setup.sh` creates `.venv` here and installs the pinned packages (several GB, mostly torch). It needs Python 3.10 or
-newer; the package was built with 3.12. The form opens at http://127.0.0.1:8766. Options: `--port 9000`, `--device cpu`.
+`setup.sh` creates `.venv` here and installs the pinned packages (several GB, mostly torch). The pinned packages require Python 3.12 or 3.13; the package was built and tested with 3.12. The form opens at http://127.0.0.1:8766. Options: `--port 9000`, `--device cpu`.
 
 **No NVIDIA GPU is needed.** With one, a scene takes a few seconds per model. Without one the simulation runs on the
 CPU, which is much slower, and the first run also compiles the simulator once (a few minutes).

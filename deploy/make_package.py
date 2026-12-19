@@ -209,16 +209,26 @@ def main():
 
 SETUP_SH = r"""#!/usr/bin/env bash
 # One-time setup: creates .venv here and installs the pinned packages (a few GB, mostly torch).
-#   ./setup.sh                  uses python3 (3.10 or newer; built and tested with 3.12)
+#   ./setup.sh                  prefers python3.12, then python3.13
 #   PYTHON=python3.12 ./setup.sh
 #   ./setup.sh --lock           exact versions of the build machine (Linux x86_64 + NVIDIA only)
 set -euo pipefail
 cd "$(dirname "$0")"
-PY="${PYTHON:-python3}"
-"$PY" -c 'import sys; assert sys.version_info[:2] >= (3, 10), sys.version' \
-  || { echo "Need Python 3.10 or newer (3.12 recommended); set PYTHON=..." >&2; exit 1; }
-"$PY" -c 'import sys; sys.exit(sys.version_info[:2] > (3, 13))' \
-  || echo "Note: built and tested with Python 3.12; if pip finds no wheels, use PYTHON=python3.12 ./setup.sh" >&2
+# Prevent ROS or another Python installation from entering the new environment.
+unset PYTHONPATH PYTHONHOME
+if [[ -n "${PYTHON:-}" ]]; then
+  PY="$PYTHON"
+elif command -v python3.12 >/dev/null 2>&1; then
+  PY=python3.12
+elif command -v python3.13 >/dev/null 2>&1; then
+  PY=python3.13
+else
+  PY=python3
+fi
+if ! "$PY" -c 'import sys; sys.exit(not ((3, 12) <= sys.version_info[:2] < (3, 14)))'; then
+  echo "The pinned dependencies require Python 3.12 or 3.13; install Python 3.12 or set PYTHON=... to its path." >&2
+  exit 1
+fi
 "$PY" -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
 if [[ "${1:-}" == "--lock" ]]; then
@@ -227,8 +237,8 @@ else
   .venv/bin/python -m pip install -r requirements.txt
 fi
 echo "Checking the install ..."
-scripts/py.sh -m pytest -q tests/test_scene_lab.py
-scripts/py.sh -c "from cmrl.scene_lab import pick_device; print('simulation device:', pick_device())"
+CMRL_PYTHON="$PWD/.venv/bin/python" scripts/py.sh -m pytest -q tests/test_scene_lab.py
+CMRL_PYTHON="$PWD/.venv/bin/python" scripts/py.sh -c "from cmrl.scene_lab import pick_device; print('simulation device:', pick_device())"
 echo "Done. Start the Scene Lab with ./run_scene_lab.sh"
 """
 
@@ -239,21 +249,45 @@ exec scripts/py.sh -m cmrl.scene_lab "$@"
 """
 
 SETUP_BAT = "\r\n".join([
-    "@echo off",
-    "rem One-time setup on Windows (untested): needs Python 3.12 from python.org (the py launcher).",
-    "cd /d %~dp0",
-    "py -3.12 -m venv .venv || py -3 -m venv .venv",
-    ".venv\\Scripts\\python -m pip install --upgrade pip",
-    ".venv\\Scripts\\python -m pip install -r requirements.txt",
-    ".venv\\Scripts\\python -m pytest -q tests\\test_scene_lab.py",
-    "echo Done. Start the Scene Lab with run_scene_lab.bat", ""])
+    '@echo off',
+    'setlocal',
+    'rem One-time setup on Windows (untested): needs Python 3.12 or 3.13 from python.org.',
+    'cd /d "%~dp0"',
+    'set "PYTHONPATH="',
+    'set "PYTHONHOME="',
+    'py -3.12 -c "import sys" >nul 2>&1',
+    'if errorlevel 1 (',
+    '    py -3.13 -c "import sys" >nul 2>&1',
+    '    if errorlevel 1 (',
+    '        echo The pinned dependencies require Python 3.12 or 3.13.',
+    '        exit /b 1',
+    '    )',
+    '    py -3.13 -m venv .venv || exit /b 1',
+    ') else (',
+    '    py -3.12 -m venv .venv || exit /b 1',
+    ')',
+    '.venv\\Scripts\\python -m pip install --upgrade pip || exit /b 1',
+    '.venv\\Scripts\\python -m pip install -r requirements.txt || exit /b 1',
+    '.venv\\Scripts\\python -m pytest -q tests\\test_scene_lab.py || exit /b 1',
+    'echo Done. Start the Scene Lab with run_scene_lab.bat',
+    '',
+])
 
 RUN_BAT = "\r\n".join([
-    "@echo off",
-    "cd /d %~dp0",
-    "set PYTHONPATH=%~dp0",
-    "set WARP_CACHE_PATH=%~dp0.cache\\warp",
-    ".venv\\Scripts\\python -m cmrl.scene_lab %*", ""])
+    '@echo off',
+    'setlocal',
+    'cd /d "%~dp0"',
+    'set "PYTHONHOME="',
+    'set "PYTHONPATH=%~dp0"',
+    'set "WARP_CACHE_PATH=%~dp0.cache\\warp"',
+    'if not exist ".venv\\Scripts\\python.exe" (',
+    '    echo Run setup.bat first.',
+    '    exit /b 1',
+    ')',
+    '.venv\\Scripts\\python -m cmrl.scene_lab %*',
+    'exit /b %errorlevel%',
+    '',
+])
 
 
 if __name__ == "__main__":
