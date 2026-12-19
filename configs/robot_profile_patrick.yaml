@@ -1,0 +1,148 @@
+# Robot profile: what the REAL Patrick accepts. The single place to change a robot fact.
+#
+# Used by deploy/pmc/scene_to_robot.py (one command per scene) and deploy/pmc/teacher_policy.py: the model runs in
+# simulation against a robot with these limits and speeds, so the recorded degree table is already what the robot
+# accepts. deploy/pmc/joint_map.yaml is GENERATED from this file (deploy/pmc/robot_profile.py --write-joint-map).
+# Every run compares this file with the controller's config.py and lists each disagreement (docs/ROBOT_PROFILE.md).
+#
+# Units: degrees, degrees per second, metres, seconds. Angles are the controller's own readings (what
+# PatrickMovementControllers reports and accepts), not simulation angles.
+schema_version: 1
+robot: patrick
+units: {angle: deg, speed: deg/s, length: m, time: s}
+
+# While this line is here every table is marked DO NOT RUN (the simulation still runs). Remove it when the reason
+# is settled.
+do_not_run: "Joint3 on the robot: config.py (isl7n-desktop, 2026-12-16) notes HOME at raw 220.11 deg = 297.61 deg in controller units, outside the 92.5 .. 267.5 limit; joints.Joint3.home_deg (89.68) and sign in this profile were read before that and are not re-measured, so Joint3 angles in a table are not trustworthy."
+
+# Signs and zeros come from the user's description of each joint and ONE reading of HOME (2026-12-16); they were not
+# measured joint by joint. While false, deploy.py's teacher_policy keeps the arm still (virtual arm).
+verified: false
+
+controller:
+  # The controller the ROBOT runs is isl7n@isl7n-desktop.local:~/patrick_new_ws/PatrickMovementControllers. This is a
+  # read-only copy of its config.py taken on 2026-12-16 18:45 (robot time); refresh it when the robot's file changes.
+  # ~/Desktop/PatrickMovementControllers on this PC is an older copy and differs from the robot's.
+  config_py: configs/robot_snapshots/config_isl7n-desktop_2026-12-16.py
+  rate_hz: 10                    # one table row / one policy step per 0.1 s (deploy.py --hz 10)
+  joint_order: [Joint1, Joint2, Joint3, Joint4, Joint5R, Joint5L]
+
+model:
+  export: exports/gen_teacher_s1
+  # The simulated arm at the robot's HOME pose (red link straight out, forearm hanging vertically; user 2026-12-15,
+  # docs/sim_arm_home.png): shoulder_yaw -0.2035 rad, elbow_pitch -0.6921 rad.
+  home_deg: {shoulder_yaw: -11.660, elbow_pitch: -39.654, wrist_roll: 0.0}
+  # Model joints no controller joint drives, and the value they are fixed at. The end-effector wrist (servo ID 3)
+  # is not in the controller's joint list; it stays at its home (user, 2026-12-16).
+  unmapped_joints: {wrist_roll: 0.0}
+
+# Per controller joint.
+#   role: model   driven by a model joint:   robot = home_deg + sign * (model - model home)
+#   role: held    no model joint: held at hold_deg for the whole run
+#   role: finger  driven by the model's hand closure (0 = open_deg ... 1 = grip_deg)
+#   limit_deg         what the joint can do (user's statement / controller docs)
+#   max_speed_degps   the fastest the command for this joint may move
+#   wait_lag_deg      the model waits (and the base stops) while the joint is further than this from its target
+joints:
+  Joint1:   # arm base stepper, mechanically locked
+    role: held
+    hold_deg: 45.0
+    home_deg: 45.00
+    limit_deg: [45.0, 45.0]
+    max_speed_degps: 0.0
+  Joint2:   # DC shoulder (0 = upper arm vertical, + tilts toward the forearm side). The model has no such joint.
+    role: held
+    hold_deg: 0.0
+    home_deg: -0.11
+    limit_deg: [-84.80, 84.80]
+    max_speed_degps: 6.9
+    wait_lag_deg: 2.9
+    observed: "live 2026-12-16 (other session, not verified here): 4.58 deg/s on a commanded slow ramp; 84.09 measured for an 84.00 target"
+  Joint3:   # servo ID 1: swings the whole arm sideways about a vertical axis; + = to the robot's left
+    role: model
+    model_joint: shoulder_yaw
+    sign: 1
+    home_deg: 89.68              # STALE: read before the 2026-12-16 re-calibration (see do_not_run above)
+    # 15 .. 190 deg RAW servo angle (user's "corrected and calibrated limits", 2026-12-16 evening). The controller's
+    # joint angle, which is what this file and the table use, is raw + 77.5 deg (robot's config.py
+    # JOINT3_CONTROLLER_OFFSET_RAD): 92.5 .. 267.5.
+    limit_deg: [92.5, 267.5]
+    max_speed_degps: 34.4
+    wait_lag_deg: 2.9
+    observed: "live 2026-12-16: followed a 9.28 deg/s commanded swing; 100.12 measured for a 100.05 target"
+  Joint4:   # servo ID 2: raises / lowers the forearm; + = outward and up
+    role: model
+    model_joint: elbow_pitch
+    sign: 1
+    home_deg: 8.09               # rests 1.08 deg below the controller's lower limit
+    limit_deg: [9.17, 222.88]
+    max_speed_degps: 45.8
+    wait_lag_deg: 4.6
+    observed: "live 2026-12-16: 45.09 deg/s unloaded; 101.76 measured for a 104.12 target (sags 2.4 deg); with the bottle gripped a 5 deg lift request moved 0.58 deg"
+  Joint5R:  # right finger (servo ID 4)
+    role: finger
+    home_deg: -51.39
+    open_deg: -53.29
+    closed_deg: -17.19           # fingers together (the controller's limit; the simulated hand's closed angle)
+    grip_deg: -20.0              # where the command ends when the model closes the hand (user, 2026-12-16)
+  Joint5L:  # left finger (servo ID 5)
+    role: finger
+    home_deg: 51.62
+    open_deg: 53.29
+    closed_deg: 17.19
+    grip_deg: 20.0
+
+fingers:
+  closing_time_s: 2.5            # open -> grip_deg (user: 2-3 s). The finger command speed follows from it.
+  wait_lag_deg: 1.0              # the model waits while the finger command is further than this from its target
+  move_before_arm: true          # while the hand is closing / closed: within one model step the fingers move
+                                 # first and the arm command holds until they have arrived (so the lift cannot
+                                 # start while the fingers are still moving)
+  closing_threshold: 0.1         # the hand counts as closing when the model's closure command (0 .. 1) is above
+                                 # this; the model dithers around 0.00 - 0.03 during the approach
+  full_torque_nm: 1.8            # AX-18A stall torque: gripper_load 1.0 = this many N m
+  observed: "live 2026-12-16: stable grip with the fingers stopped on the bottle at about -23.4 / +24.1 deg"
+
+# Where the arm is when a run starts. home: the home_deg readings above. The policy then moves the arm to the
+# model's trained start pose (as far as the limits allow) while the base waits.
+start_pose: home
+
+base:
+  max_v_mps: 0.25
+  max_w_degps: 57.3
+  max_acc_v_mps2: 0.5
+  max_acc_w_degps2: 114.6
+  wheel_separation_m: 0.23
+  toward_bottle_v_sign: -1       # v < 0 drives toward the camera / bottle side (the arm and ZED 2 sit at the rear)
+  positive_w: left
+  match_sim_wheel_limit: true    # v and w scaled together above 0.2805 m/s per wheel, as in training
+  still_while_gripping: true     # the base gets no motion command while the hand is closing / closed
+                                 # (fingers.closing_threshold)
+  observed: "live 2026-12-16: about 0.10 m/s in the fast part; final pose 27.9 cm / 0.2 cm / -7.5 deg vs 28.4 / 1.6 / -6.2 expected; in a short turn the wheel encoders said -3.04 deg, the gyro -1.40 deg"
+
+time_scaling:
+  enabled: true
+  max_pause_s: 20.0              # a wait longer than this is ended anyway (and reported)
+
+output:
+  angle_decimals: 2
+  columns: [t_s, Joint1_deg, Joint2_deg, Joint3_deg, Joint4_deg, Joint5R_deg, Joint5L_deg, v_mps, w_degps,
+            exp_x_m, exp_y_m, exp_yaw_deg, zone, paused, phase]
+  hold_after_end_s: 2.0          # the last pose is held this long after the model's run ends
+
+# Verdict per joint and for the base (adaptation report).
+#   fits                         within all `fits` thresholds
+#   model does not fit the robot beyond any `does_not_fit` threshold
+#   adapted                      in between: the profile changed the model's output, the behaviour was kept
+report:
+  fits:
+    max_wait_s: 0.3              # time the model waited for this joint
+    max_start_gap_deg: 1.0       # trained start pose vs the start pose the robot can take
+    max_limit_push_s: 0.0        # time the model asked for motion beyond a limit
+    max_changed_s: 0.3           # base: time the profile changed the model's speed command by more than 0.01 m/s / 1 deg/s
+  does_not_fit:
+    start_gap_deg: 10.0
+    limit_push_s: 1.0
+    wait_fraction: 0.5           # waited for this joint more than this fraction of the model's running time
+    changed_fraction: 0.5        # base
+  success_drop_worlds_fraction: 0.15   # overall: successes lost against the model on its trained robot

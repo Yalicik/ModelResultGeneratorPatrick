@@ -1,0 +1,78 @@
+# GENERATED from configs/robot_profile_patrick.yaml by deploy/pmc/robot_profile.py --write-joint-map. Do not edit:
+# change the robot profile and regenerate (tests/test_robot_profile.py checks that the two agree).
+# Teacher (simulation) joints -> PatrickMovementControllers joints, radians:   hw = offset + sign * sim
+# The earlier layout (Joint2 = shoulder_yaw, ...) is kept in joint_map_joint2_yaw.yaml.
+generated_from: configs/robot_profile_patrick.yaml
+verified: false
+arm: real
+joints:
+  Joint2:
+    hold: 0.0
+  Joint3:
+    sim: shoulder_yaw
+    sign: 1
+    offset: 1.768717
+  Joint4:
+    sim: elbow_pitch
+    sign: 1
+    offset: 0.83329
+sim_fixed:
+  wrist_roll: 0.0
+joint1_hold: 0.785398
+fingers:
+  Joint5R:
+    open: -0.930086
+    closed: -0.300022
+    grip: -0.349066
+  Joint5L:
+    open: 0.930086
+    closed: 0.300022
+    grip: 0.349066
+finger_full_torque_nm: 1.8
+time_scaling:
+  enabled: true
+  max_lag_rad:
+    Joint2: 0.050615
+    Joint3: 0.050615
+    Joint4: 0.080285
+  max_lag_finger_rad: 0.017453
+  max_pause_s: 20.0
+clamp_targets_to_limits: true
+max_speed:
+  Joint1: 0.0
+  Joint2: 0.120428
+  Joint3: 0.600393
+  Joint4: 0.799361
+  Joint5R: 0.232408
+  Joint5L: 0.232408
+limits:
+  Joint1:
+  - 0.785398
+  - 0.785398
+  Joint2:
+  - -1.480039
+  - 1.480039
+  Joint3:
+  - 1.61443
+  - 4.668756
+  Joint4:
+  - 0.160047
+  - 3.88999
+  Joint5R:
+  - -0.930086
+  - -0.300022
+  Joint5L:
+  - 0.300022
+  - 0.930086
+home:
+- 0.785398
+- -0.00192
+- 1.565211
+- 0.141197
+- -0.896925
+- 0.900939
+match_sim_wheel_limit: true
+wheel_separation: 0.23
+base_still_while_gripping: true
+closing_threshold: 0.1
+fingers_before_arm: true

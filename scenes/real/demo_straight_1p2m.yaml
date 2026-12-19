@@ -1,0 +1,15 @@
+# Hand-placed test scene (realtest editor, docs/REALTEST.md). Units: metres and degrees.
+# Frame: robot frame (origin Kobuki centre, +x camera direction, +y left)
+# Robot origin = Kobuki centre (midpoint between the drive wheels); camera_yaw_deg = the direction the ZED 2 looks.
+# Template (not measured): rect table 0.60 x 0.80 m straight ahead, near edge 1.20 m from the Kobuki centre;
+# bottle 8 cm in from the edge, on the camera line.
+
+robot_start: {x: 0.0, y: 0.0, camera_yaw_deg: 0.0}
+table:
+  shape: rect
+  size: [0.6, 0.8]
+  top_height: 0.5
+  center: {x: 1.5, y: 0.0, yaw_deg: 0.0}
+bottle: {x: 1.28, y: 0.0}
+room: none
+obstacles: []

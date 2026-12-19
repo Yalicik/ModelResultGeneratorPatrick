@@ -1,0 +1,63 @@
+arch: two_gated
+seed: 3
+device: cuda:0
+n_envs: 1024
+buffer_steps: 1000
+total_env_steps: 40000000
+updates_per_iter: 2
+batch: 8192
+demo_batch: 1024
+gamma: 0.99
+n_step: 5
+tau: 0.005
+lr_actor: 0.0001
+lr_critic: 0.0003
+policy_delay: 2
+target_noise: 0.2
+target_clip: 0.5
+explore_noise: 0.1
+random_eps: 0.0
+actor_freeze_iters: 3000
+update_normalizer: false
+lambda_anchor: 1.0
+anchor_decay_iters: 0
+anchor_floor: 1.0
+her_p: 0.8
+shaping: 1.0
+lambda_q: 0.1
+lambda_bc: 1.0
+q_filter: true
+action_l2: 0.01
+actor_hidden:
+- 256
+- 256
+- 256
+critic_hidden:
+- 512
+- 512
+- 512
+match_params: true
+gate:
+  d_near: 0.006
+  d_far: 0.35
+  w_base: 0.03
+  w_arm: 0.1
+  base_floor: 0.25
+gate_lr: 0.001
+demo_episodes: 2048
+demo_noise:
+- 0.0
+- 0.1
+- 0.2
+demo_seed: 1000
+bc_pretrain_updates: 20000
+critic_warmup_updates: 2000
+warmup_iters: 50
+eval_every_iters: 500
+eval_episodes: 256
+val_seed: 777
+obs_noise: 0.0
+start_curriculum: null
+curriculum_iters: []
+save_every_iters: 1000
+dr: null

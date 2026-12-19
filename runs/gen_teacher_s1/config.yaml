@@ -1,0 +1,324 @@
+arch: two_gated
+seed: 1
+device: cuda:0
+n_envs: 1024
+buffer_steps: 1000
+total_env_steps: 15000000
+updates_per_iter: 2
+batch: 8192
+demo_batch: 1024
+gamma: 0.99
+n_step: 5
+tau: 0.005
+lr_actor: 0.0001
+lr_critic: 0.0003
+policy_delay: 2
+target_noise: 0.2
+target_clip: 0.5
+explore_noise: 0.1
+random_eps: 0.0
+actor_freeze_iters: 3000
+update_normalizer: false
+lambda_anchor: 1.0
+anchor_decay_iters: 0
+anchor_floor: 1.0
+her_p: 0.8
+shaping: 1.0
+lambda_q: 0.1
+lambda_bc: 1.0
+q_filter: true
+action_l2: 0.01
+actor_hidden:
+- 256
+- 256
+- 256
+critic_hidden:
+- 512
+- 512
+- 512
+match_params: true
+gate:
+  d_near: 0.006
+  d_far: 0.35
+  w_base: 0.03
+  w_arm: 0.1
+  base_floor: 0.25
+gate_lr: 0.001
+demo_episodes: 2048
+demo_noise:
+- 0.0
+- 0.1
+- 0.2
+demo_seed: 1000
+bc_pretrain_updates: 20000
+critic_warmup_updates: 2000
+warmup_iters: 50
+eval_every_iters: 1000
+eval_episodes: 256
+val_seed: 777
+obs_noise: 0.0
+start_curriculum: null
+curriculum_iters: []
+save_every_iters: 1000
+dr: null
+camfwd: null
+bank_size: 65536
+gen:
+  schema_version: 1
+  episode:
+    time_limit: 60.0
+  drive:
+    enabled: true
+    v_back_max: 0.05
+  stow:
+    enabled: true
+    shoulder_yaw: -1.9
+    tcp_z: 0.75
+  table:
+    thickness: 0.03
+    leg: 0.025
+    friction: 0.8
+    height:
+    - 0.42
+    - 0.55
+    shapes:
+      rect: 0.65
+      round: 0.35
+    rect:
+      side:
+      - 0.5
+      - 1.2
+    round:
+      diameter:
+      - 0.6
+      - 1.0
+    desk:
+      size:
+      - 1.6
+      - 0.45
+    oval:
+      length:
+      - 1.2
+      - 1.5
+      width:
+      - 0.6
+      - 0.8
+  object:
+    edge_margin: 0.05
+    max_depth: 0.2
+    normal_radius: 0.35
+  room:
+    walls_p: 0.7
+    size:
+    - 4.5
+    - 8.0
+    wall_height: 1.2
+    wall_thickness: 0.1
+    table_margin: 1.2
+    open_half: 4.6
+    narrow_width:
+    - 3.0
+    - 3.4
+    narrow_margin: 0.85
+  start:
+    dist:
+    - 0.6
+    - 3.5
+    wall_clear: 0.55
+    min_px: 8
+    max_heading_offset: 0.6
+    far_side_deg: 120
+  obstacles:
+    count:
+    - 0
+    - 5
+    slots: 7
+    park_z: -6.0
+    kinds:
+      box: 0.18
+      cabinet: 0.1
+      bin: 0.14
+      pole: 0.12
+      chair: 0.16
+      stool: 0.1
+      side_table: 0.1
+      bench: 0.1
+    heldout_kinds:
+      sofa_l: 0.34
+      tripod: 0.33
+      partition: 0.33
+    sizes:
+      box:
+        w:
+        - 0.2
+        - 0.6
+        d:
+        - 0.2
+        - 0.6
+        h:
+        - 0.2
+        - 1.0
+      cabinet:
+        w:
+        - 0.4
+        - 1.0
+        d:
+        - 0.3
+        - 0.5
+        h:
+        - 1.0
+        - 1.8
+      bin:
+        r:
+        - 0.1
+        - 0.25
+        h:
+        - 0.3
+        - 0.9
+      pole:
+        r:
+        - 0.025
+        - 0.06
+        h:
+        - 1.0
+        - 1.6
+        base_r:
+        - 0.12
+        - 0.18
+      chair:
+        w:
+        - 0.38
+        - 0.48
+        seat:
+        - 0.4
+        - 0.48
+        back:
+        - 0.75
+        - 0.95
+      stool:
+        r:
+        - 0.15
+        - 0.2
+        h:
+        - 0.45
+        - 0.75
+      side_table:
+        w:
+        - 0.35
+        - 0.6
+        d:
+        - 0.35
+        - 0.6
+        h:
+        - 0.4
+        - 0.7
+      bench:
+        l:
+        - 0.8
+        - 1.4
+        d:
+        - 0.3
+        - 0.4
+        h:
+        - 0.4
+        - 0.48
+      sofa_l:
+        l1:
+        - 1.2
+        - 1.8
+        l2:
+        - 0.8
+        - 1.2
+        d:
+        - 0.6
+        - 0.8
+        seat:
+        - 0.4
+        - 0.45
+        back:
+        - 0.75
+        - 0.85
+      tripod:
+        r:
+        - 0.15
+        - 0.22
+        h:
+        - 0.6
+        - 1.0
+      partition:
+        w:
+        - 1.0
+        - 1.6
+        h:
+        - 1.3
+        - 1.7
+    tall_z: 0.53
+    placement:
+      route_p: 0.7
+      along:
+      - 0.0
+      - 1.0
+      lateral_std: 0.5
+      lateral_max: 1.0
+      start_clear: 0.55
+      dock_clear: 0.55
+      table_gap: 0.65
+      pair_gap: 0.75
+      wall_gap: 0.05
+      tries: 64
+    dense_pair_gap: 0.65
+  expert:
+    r_low: 0.25
+    r_tall: 0.46
+    margin: 0.08
+    lookahead: 0.4
+    predock: 0.45
+    full_grid: 0.05
+    full_extent: 5.0
+  map:
+    res: 0.05
+    size: 192
+    ahead: 1.8
+    z_floor: 0.04
+    z_max: 1.9
+    self_radius: 0.42
+    max_range: 4.0
+    min_hits: 2
+    shadow_fill: 0.0
+    pix_stride: 1
+    plan_pool: 3
+    replan_every: 5
+    table_band: 0.04
+    crop: 40
+    crop_res: 0.1
+  perception:
+    table_gate: false
+  families:
+    train: {}
+    ho_desk:
+      table_shape: desk
+    ho_oval:
+      table_shape: oval
+    ho_h040:
+      table_height: 0.4
+    ho_h057:
+      table_height: 0.57
+      bottle_depth:
+      - 0.05
+      - 0.1
+    ho_shapes:
+      obstacle_kinds: heldout
+      obstacle_count:
+      - 2
+      - 4
+    ho_dense:
+      obstacle_count:
+      - 7
+      - 7
+      pair_gap: 0.65
+    ho_narrow:
+      room: narrow
+    ho_far:
+      start_side: far
+gen_family: train
+demo_envs: 512

@@ -1,0 +1,30 @@
+# Python / tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+.venv/
+
+# Build output: scripts/py.sh deploy/make_package.py rebuilds it
+dist/
+
+# Training outputs (1.2 GB). Kept in git: each run's small description files, and for the models the Scene Lab
+# offers (cmrl/scene_lab.py MODELS) the best checkpoint and its saved test results.
+runs/*
+!runs/*/
+runs/*/*
+!runs/*/config.yaml
+!runs/*/best.json
+!runs/*/kind.json
+!runs/gen_*/best.pt
+!runs/gen_*/gentest_*_s2026_cam-nominal_best.json
+!runs/fwd2_vis_gated_s1/best.pt
+!runs/fwd2_vis_mono_s1/best.pt
+!runs/fwd_route_two_gated_s1/best.pt
+!runs/gen_eval/*/
+!runs/gen_eval/*/gentest_*_s2026_cam-nominal_best.json
+runs/gen_gnoroute_gated_s1_killed_0450/
+
+# Scene Lab results: videos and camera frames are large and can be produced again by running the scene
+scenes/lab/**/*.mp4
+scenes/lab/**/*_frames.npz

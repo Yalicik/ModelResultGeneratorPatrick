@@ -1,0 +1,146 @@
+# Generalisation phase (2026-12-13): random tables (shape, size, height, pose), random obstacles (kind, size, count,
+# placement), optional walls, random visible starts. Used by cmrl.gen (scene generator), cmrl.genenv (environment),
+# cmrl.genmap (depth map + planner), cmrl.expert_gen (expert). Every switch lives here; with it absent the earlier
+# phases evaluate exactly as before.
+#
+# Orientation as in configs/camfwd.yaml: the arm and the ZED 2 are at the Kobuki rear; camera-first = base_v < 0.
+schema_version: 1
+
+episode:
+  # 45 s in the earlier phases (starts <= 3 m from the table, no detours). Larger rooms, starts up to 3.5 m from the
+  # table and detours around up to 7 obstacles: the seen-only expert timed out in 22/512 dense scenes at 45 s with
+  # 6-9 m paths, most of them while already grasping.
+  time_limit: 60.0
+
+drive:                        # as configs/camfwd.yaml
+  enabled: true
+  v_back_max: 0.05            # m/s, bumper-first (Kobuki +x) command limit
+
+stow:
+  enabled: true
+  shoulder_yaw: -1.9          # arm along the robot's left side (camfwd)
+  tcp_z: 0.75                 # m, stow TCP height, fixed for every table (camfwd: table 0.50 + 0.25); lowest arm point 0.549 m
+
+table:
+  thickness: 0.03
+  leg: 0.025                  # leg half width (m)
+  friction: 0.8
+  # m, table-top height. The grasp band exists for 0.40-0.60 (cmrl.kin), but the forearm's lowest point stays at
+  # 0.549-0.554 m for every grasp pitch, 0.15-0.28 m inward of the TCP: above ~0.55 m it strikes the table edge when the
+  # bottle stands deep. Expert, 64 layouts per cell, no obstacles: 64/64 at every depth 0.05-0.20 for 0.40-0.55;
+  # 0.56: 57/64 at depth 0.15-0.20; 0.58: 63, 45, 0 / 64 at depth 0.05-0.10, 0.10-0.15, 0.15-0.20; 0.60: 59, 15, 0.
+  height: [0.42, 0.55]
+  # shape probabilities and size ranges (training). Sizes in metres (full side / diameter).
+  shapes: {rect: 0.65, round: 0.35}
+  rect: {side: [0.5, 1.2]}    # each side independently
+  round: {diameter: [0.6, 1.0]}
+  # held-out shapes (never in training): narrow desk and oval (stadium) top
+  desk: {size: [1.6, 0.45]}
+  oval: {length: [1.2, 1.5], width: [0.6, 0.8]}
+
+object:
+  # bottle on the table: inside the top, depth from the boundary in [edge_margin, max_depth] (configs/task.yaml)
+  edge_margin: 0.05
+  max_depth: 0.20
+  normal_radius: 0.35         # m, radius of the disc that defines the local table normal at the bottle (cmrl.gen)
+
+room:
+  walls_p: 0.7                # probability of a walled room
+  size: [4.5, 8.0]            # m, each side of the rectangular room
+  wall_height: 1.2
+  wall_thickness: 0.10
+  table_margin: 1.2           # m, table bounding circle to each wall
+  open_half: 4.6              # m, sampling area half width around the table without walls (no physical boundary)
+  # held-out narrow room: walls always, width in narrow_width, length in size
+  narrow_width: [3.0, 3.4]
+  narrow_margin: 0.85
+
+start:
+  dist: [0.6, 3.5]            # m, base centre to the table boundary
+  wall_clear: 0.55            # m, base centre to walls (in-place turn with the arm out)
+  min_px: 8                   # bottle pixels in the 160 x 90 ZED render (visible start), beyond 0.3 m
+  max_heading_offset: 0.6     # rad, heading = camera toward the bottle + U[-, +]
+  far_side_deg: 120           # held-out "far side": angle between (start - table centre) and the bottle's normal
+
+obstacles:
+  count: [0, 5]               # per episode, uniform integer (evaluation may fix it)
+  slots: 7                    # mocap bodies in the scene (held-out dense family uses 7)
+  park_z: -6.0
+  # kinds and their probabilities in training; held-out kinds are used only by the held-out families
+  kinds: {box: 0.18, cabinet: 0.10, bin: 0.14, pole: 0.12, chair: 0.16, stool: 0.10, side_table: 0.10, bench: 0.10}
+  heldout_kinds: {sofa_l: 0.34, tripod: 0.33, partition: 0.33}
+  sizes:                      # metres; [lo, hi] uniform per episode
+    box: {w: [0.2, 0.6], d: [0.2, 0.6], h: [0.2, 1.0]}
+    cabinet: {w: [0.4, 1.0], d: [0.3, 0.5], h: [1.0, 1.8]}
+    bin: {r: [0.10, 0.25], h: [0.3, 0.9]}
+    pole: {r: [0.025, 0.06], h: [1.0, 1.6], base_r: [0.12, 0.18]}
+    chair: {w: [0.38, 0.48], seat: [0.40, 0.48], back: [0.75, 0.95]}
+    stool: {r: [0.15, 0.20], h: [0.45, 0.75]}
+    side_table: {w: [0.35, 0.6], d: [0.35, 0.6], h: [0.40, 0.70]}
+    bench: {l: [0.8, 1.4], d: [0.30, 0.40], h: [0.40, 0.48]}
+    sofa_l: {l1: [1.2, 1.8], l2: [0.8, 1.2], d: [0.6, 0.8], seat: [0.40, 0.45], back: [0.75, 0.85]}
+    tripod: {r: [0.15, 0.22], h: [0.6, 1.0]}
+    partition: {w: [1.0, 1.6], h: [1.3, 1.7]}
+  tall_z: 0.53                # obstacles (or tables) higher than this are "tall": above the stowed arm's lowest point
+                              # (0.549 m) minus 2 cm; the planner inflates them by the arm's reach
+  placement:
+    route_p: 0.7              # share placed near the start -> pre-dock segment, the rest anywhere in the room
+    along: [0.0, 1.0]
+    lateral_std: 0.5
+    lateral_max: 1.0
+    start_clear: 0.55         # m, footprint (bounding circle) to the start
+    dock_clear: 0.55          # m, to the dock and the pre-dock point
+    table_gap: 0.65           # m, to the table boundary
+    pair_gap: 0.75            # m, between obstacles
+    wall_gap: 0.05            # m, inside the walls
+    tries: 64
+  dense_pair_gap: 0.65        # held-out dense family
+
+expert:
+  r_low: 0.25                 # m, robot radius vs low obstacles / low tables
+  r_tall: 0.46                # m, vs tall obstacles / tables above tall_z (stowed arm reach 0.447 m)
+  margin: 0.08
+  lookahead: 0.40
+  predock: 0.45
+  full_grid: 0.05             # m, grid of the full-knowledge expert planner
+  full_extent: 5.0            # m, half width of its grid, centred at the table
+
+map:
+  # depth map in the odometry frame of the episode start (cmrl.genmap); the same code runs on the robot
+  res: 0.05                   # m, map cell
+  size: 192                   # cells per side (9.6 m)
+  ahead: 1.8                  # m, map centre = start + ahead along the camera direction
+  z_floor: 0.04               # m, points below = floor
+  z_max: 1.9                  # m, points above = ignored (ceiling, lamps above the robot)
+  self_radius: 0.42           # m, points within this horizontal radius of the base centre are the robot itself
+  max_range: 4.0              # m, depth points beyond are not mapped
+  min_hits: 2                 # points per cell to mark it occupied
+  # planner only: never-observed cells within shadow_fill of an occupied cell count as occupied. Tried 0.25 m against
+  # the seen-only expert's 7 arm contacts / 4608 test episodes (sides of seen tall obstacles the ZED never saw): 6
+  # contacts, but table collisions 1 -> 10 (the floor hidden behind a table top is where far-side pre-dock points
+  # are) and heading error +6 deg. Off.
+  shadow_fill: 0.0
+  pix_stride: 1               # use every pixel of the 160 x 90 depth
+  plan_pool: 3                # planner cell = pool x res (0.15 m)
+  replan_every: 5             # ticks; worlds replan staggered (1/replan_every of them per tick)
+  table_band: 0.04            # m, table cells: observed top within +- band of the table height estimate
+  crop: 40                    # egocentric map crop for the student, cells
+  crop_res: 0.10              # m per crop cell (4 m x 4 m around the robot)
+
+perception:                   # overrides of configs/camera.yaml perception
+  table_gate: false           # the square table detector is not used in this phase (local normal from the map)
+  bottle_accum_frames: 0      # bottle acquisition: until the first detection, pool the bottle-mask points of the last
+                              # k frames (odometry frame) when this frame alone has < min_bottle_px; 0 = off (as trained).
+                              # Evaluation rows "RUN+acc" (cmrl.gen_evaluate) use ACC_FRAMES = 10
+
+families:
+  # test / evaluation families: overrides of the training sampler. "train" = the training distribution.
+  train: {}
+  ho_desk: {table_shape: desk}
+  ho_oval: {table_shape: oval}
+  ho_h040: {table_height: 0.40}
+  ho_h057: {table_height: 0.57, bottle_depth: [0.05, 0.10]}   # above the training range, bottle near the edge (reachable)
+  ho_shapes: {obstacle_kinds: heldout, obstacle_count: [2, 4]}
+  ho_dense: {obstacle_count: [7, 7], pair_gap: 0.65}
+  ho_narrow: {room: narrow}
+  ho_far: {start_side: far}

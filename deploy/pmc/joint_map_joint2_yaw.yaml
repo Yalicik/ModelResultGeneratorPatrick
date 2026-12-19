@@ -1,0 +1,46 @@
+# EARLIER LAYOUT, kept for the record and the tests (2026-12-16: on the robot it moved the wrong joints; see joint_map.yaml).
+# Teacher (simulation) joints -> PatrickMovementControllers joints (deploy/pmc/teacher_policy.py).
+#
+#   hw = offset + sign * sim          (radians)
+#
+# Measured 2026-12-16 against the controller's HOME pose (docs/REAL_TEACHER_TEST.md section 5.1, docs/sim_arm_home.png):
+#   HOME = [pi/4, 0, pi/2, 0]: red shoulder link straight out from the robot, green forearm hanging vertically, hand in
+#   line (user, 2026-12-15). In the simulation that pose is shoulder_yaw -0.2035, elbow_pitch -0.6921, wrist_roll 0.
+#   offset = HOME reading - sign * simulation angle at HOME.
+#   signs: `tools/arm_cli.py move 2|3|4 10` turn the same way as the simulation's + (user, 2026-12-16): Joint2 swings
+#   the arm to the robot's left, Joint3 swings the hanging forearm forward, Joint4 turns the gripper counter-clockwise
+#   seen from above.
+#   ASSUMED, not yet checked: Joint4 offset 0 = the fingers sit left and right of each other at HOME (as in the
+#   simulation at wrist_roll 0); it is +-pi/2 if they sit front and back. Tape check of the model at HOME (section 5.1
+#   step 1) not done yet.
+# Today's limits clip the teacher: Joint3 <= 3.28 = forearm at most 8 deg above level (the teacher lifts it ~40 deg on
+# the approach), Joint2 >= -1.48 (stow -1.9 -> -1.70), Joint4 >= 0.16 (teacher 0). Refit the elbow horn (PMC README
+# section 6) before expecting grasps.
+# With `verified: false` the policy runs with `arm: virtual` (the arm holds still; the teacher sees a simulated arm).
+verified: true
+
+arm: real            # real: command the arm through this map | virtual: arm holds, simulated arm for the teacher
+
+joints:
+  Joint2: {sim: shoulder_yaw, sign: 1, offset: 0.2035}
+  Joint3: {sim: elbow_pitch,  sign: 1, offset: 2.2629}
+  Joint4: {sim: wrist_roll,   sign: 1, offset: 0.0}     # ASSUMED (see header)
+joint1_hold: 0.7854  # Joint1 is pinned at 45 deg
+
+fingers:             # hardware open / closed angles (config.py JOINT_LIMITS, verified 2026-06-11)
+  Joint5R: {open: -0.93, closed: -0.30}
+  Joint5L: {open: 0.93, closed: 0.30}
+finger_full_torque_nm: 1.8   # AX-18A stall torque: gripper_load 1.0 = this many N m (simulation: 1.0 N m)
+
+# The real shoulder is capped at 0.12 rad/s (teacher: 0.8). Time scaling: while a joint is more than max_lag_rad
+# behind the teacher's (clamped) target, the teacher is not stepped and the base stops; it continues once the arm
+# has caught up. A pause longer than max_pause_s is ended anyway (logged).
+time_scaling: {enabled: true, max_lag_rad: {Joint2: 0.05, Joint3: 0.05, Joint4: 0.08}, max_pause_s: 20.0}
+
+# Real-arm mode: a teacher target beyond a joint limit is moved to the limit (other joints unchanged), and the teacher's
+# target state is clamped with it, so commands_pmc.csv and the arm commands stay inside JOINT_LIMITS (2026-12-16).
+clamp_targets_to_limits: true
+
+# Wheel saturation of the simulation (v and w scaled together above 0.2805 m/s per wheel), as in training.
+match_sim_wheel_limit: true
+wheel_separation: 0.23

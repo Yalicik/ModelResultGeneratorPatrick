@@ -1,0 +1,5518 @@
+{
+ "nominal_o0_expert_fwd": {
+  "n": 512,
+  "success": 512,
+  "success_rate": 1.0,
+  "ci95": [
+   0.9925527526279385,
+   1.0
+  ],
+  "collision": 0,
+  "fell_or_tipped": 0,
+  "timeout": 0,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.6626801118306291,
+   "bottle_in_view_approach_ep_mean": 0.6892257928848267,
+   "bottle_in_view_far": 0.6244968372627947,
+   "bottle_in_view_gray": 0.7317801873174662,
+   "camera_first_dist_frac": 0.9998936435578971,
+   "bumper_first_dist_frac": 0.00010642849532303484,
+   "bumper_first_dist_m_mean": 0.00027770723681896925,
+   "bumper_first_dist_m_max": 0.0032853614538908005,
+   "bumper_first_speed_max": 0.0263842660933733,
+   "bumper_first_speed_p99": 0.0023032582830637693,
+   "path_m_mean": 2.6093316078186035
+  },
+  "time_to_success_s": 20.100000381469727,
+  "both_active_frac": 0.2481687217950821,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0,
+  "base_active_in_near_true": 0.0,
+  "wait_steps_mean": 2.625,
+  "est": {
+   "track_xy_far_med_mm": 4.857167601585388,
+   "track_xy_far_p90_mm": 21.035879850387573,
+   "track_xy_gray_med_mm": 1.6253840876743197,
+   "track_xy_gray_p90_mm": 8.841871283948421,
+   "track_xy_near_med_mm": 1.3409021776169538,
+   "track_xy_near_p90_mm": 2.5497006718069315,
+   "d_err_gray_p90_mm": 4.02909517288208,
+   "d_err_near_p90_mm": 1.6988393617793918,
+   "table_xy_med_cm": 1.8464405089616776,
+   "table_xy_p90_cm": 8.83081927895546,
+   "table_yaw_p90_deg": 6.110461828204065,
+   "bottle_measured_far": 0.4729200005531311,
+   "bottle_measured_gray": 0.6877958178520203,
+   "bottle_measured_near": 0.8703060150146484,
+   "bottle_measured_held": 0.9333333373069763,
+   "grasp_det_hit": 0.9566029723991507,
+   "grasp_det_false": 0.0
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.06367353787936736,
+    "median": 0.0616555530577898,
+    "p90": 0.08223977237939835,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.03560447136425182,
+    "median": 0.034284867346286774,
+    "p90": 0.049175902456045154,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.15483872710346913,
+    "median": 0.14492753623188406,
+    "p90": 0.21866302578375268,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.038838658643073384,
+    "median": 0.034013605442176874,
+    "p90": 0.0707070707070707,
+    "n": 511
+   },
+   "arm_onset_acc": {
+    "mean": 4.617578797973692,
+    "median": 4.295530557632446,
+    "p90": 5.929633760452271,
+    "n": 512
+   },
+   "base_jerk": {
+    "mean": 1.1257455287268385,
+    "median": 0.8740099370479584,
+    "p90": 2.1501108169555665,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.007147852446882619,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "base_rev": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 19.30626506327826,
+    "median": 19.396347925066948,
+    "p90": 19.592816941440105,
+    "n": 512
+   },
+   "gray_both": {
+    "mean": 0.6876701638371625,
+    "median": 0.65,
+    "p90": 0.8232817337461301,
+    "n": 512
+   },
+   "gray_overlap_s": {
+    "mean": 4.155078125,
+    "median": 2.6,
+    "p90": 7.6,
+    "n": 512
+   },
+   "gray_restarts": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "handover_acc": {
+    "mean": 0.16515937834628858,
+    "median": 0.15542185306549072,
+    "p90": 0.16324888914823532,
+    "n": 512
+   },
+   "hold_tilt": {
+    "mean": 16.08289448916912,
+    "median": 16.13301944732666,
+    "p90": 16.193555068969726,
+    "n": 512
+   },
+   "joint_jerk_arm": {
+    "mean": 8.23350116237998,
+    "median": 8.068514823913574,
+    "p90": 9.36264762878418,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 10.567067666670482,
+    "median": 8.961079642176628,
+    "p90": 20.385501347482204,
+    "n": 512
+   },
+   "near_to_grasp_s": {
+    "mean": 1.1355468750000002,
+    "median": 1.0,
+    "p90": 1.0,
+    "n": 512
+   },
+   "slip_mm": {
+    "mean": 0.7310684486583341,
+    "median": 0.6522741168737411,
+    "p90": 0.9950578212738038,
+    "n": 512
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 89.66657812579749,
+    "base_rev": 100.0,
+    "arm_flips": 100.0,
+    "grasp_err_mm": 100.0,
+    "extra_closes": 100.0,
+    "slip_mm": 100.0,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 99.92910777776505,
+    "near_to_grasp_s": 94.32117114908431,
+    "gray_both": 100.0,
+    "gray_restarts": 100.0,
+    "handover_acc": 98.2735599456777,
+    "arm_onset_acc": 96.38950914905388,
+    "arm_move_far": 99.36023222702713,
+    "base_move_near": 98.96207588441911
+   },
+   "category": {
+    "smoothness": 98.27776302096625,
+    "grasp": 99.0417131544749,
+    "coordination": 98.83089620102965
+   },
+   "composite": 98.71108552171329
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o0"
+ },
+ "nominal_o0_fwd_route_two_gated_s1": {
+  "n": 512,
+  "success": 512,
+  "success_rate": 1.0,
+  "ci95": [
+   0.9925527526279385,
+   1.0
+  ],
+  "collision": 0,
+  "fell_or_tipped": 0,
+  "timeout": 0,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.6630737499563024,
+   "bottle_in_view_approach_ep_mean": 0.6900649070739746,
+   "bottle_in_view_far": 0.6183403476324382,
+   "bottle_in_view_gray": 0.7352726165092903,
+   "camera_first_dist_frac": 0.9997921767452278,
+   "bumper_first_dist_frac": 0.00020782701818794743,
+   "bumper_first_dist_m_mean": 0.0005335904425010085,
+   "bumper_first_dist_m_max": 0.013660064898431301,
+   "bumper_first_speed_max": 0.07562509179115295,
+   "bumper_first_speed_p99": 0.007185300346463919,
+   "path_m_mean": 2.567473888397217
+  },
+  "time_to_success_s": 19.200000762939453,
+  "both_active_frac": 0.299371600151062,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0,
+  "base_active_in_near_true": 0.0,
+  "wait_steps_mean": 2.625,
+  "est": {
+   "track_xy_far_med_mm": 5.038402508944273,
+   "track_xy_far_p90_mm": 21.348323673009872,
+   "track_xy_gray_med_mm": 1.5703742392361164,
+   "track_xy_gray_p90_mm": 8.68701096624136,
+   "track_xy_near_med_mm": 1.138247549533844,
+   "track_xy_near_p90_mm": 3.955004271119833,
+   "d_err_gray_p90_mm": 3.7864260375499725,
+   "d_err_near_p90_mm": 1.9128888379782438,
+   "table_xy_med_cm": 1.893596537411213,
+   "table_xy_p90_cm": 8.603949099779129,
+   "table_yaw_p90_deg": 7.458955894436615,
+   "bottle_measured_far": 0.4651140868663788,
+   "bottle_measured_gray": 0.6867539882659912,
+   "bottle_measured_near": 0.634615421295166,
+   "bottle_measured_held": 0.9221033453941345,
+   "grasp_det_hit": 0.9902310567448183,
+   "grasp_det_false": 2.3218286722622736e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.029853920483219554,
+    "median": 0.02612209040671587,
+    "p90": 0.04685959294438362,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.020117019977305972,
+    "median": 0.019162283279001713,
+    "p90": 0.03126186858862639,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.760196321471869,
+    "median": 0.6970959157699872,
+    "p90": 1.103335908892399,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03700461760451514,
+    "median": 0.032679738562091505,
+    "p90": 0.06818181818181818,
+    "n": 509
+   },
+   "arm_onset_acc": {
+    "mean": 5.549075057264417,
+    "median": 5.548025608062744,
+    "p90": 6.899575805664063,
+    "n": 512
+   },
+   "base_jerk": {
+    "mean": 1.0139169620233588,
+    "median": 0.8455603122711182,
+    "p90": 1.6638489007949833,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 22
+   },
+   "base_rev": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 17.92180380653008,
+    "median": 18.085909076035023,
+    "p90": 20.63306476920843,
+    "n": 512
+   },
+   "gray_both": {
+    "mean": 0.6843675448599817,
+    "median": 0.6818181818181818,
+    "p90": 0.7978808812546678,
+    "n": 512
+   },
+   "gray_overlap_s": {
+    "mean": 4.370898437499999,
+    "median": 3.1,
+    "p90": 7.8,
+    "n": 512
+   },
+   "gray_restarts": {
+    "mean": 0.0859375,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "handover_acc": {
+    "mean": 0.08533674291538773,
+    "median": 0.06688842549920082,
+    "p90": 0.1111503377556801,
+    "n": 512
+   },
+   "hold_tilt": {
+    "mean": 15.15980908088386,
+    "median": 15.155489921569824,
+    "p90": 15.866993427276611,
+    "n": 512
+   },
+   "joint_jerk_arm": {
+    "mean": 6.895335511304438,
+    "median": 6.712831497192383,
+    "p90": 8.207421112060548,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 8.078183993575294,
+    "median": 7.0277974009513855,
+    "p90": 15.676069632172585,
+    "n": 512
+   },
+   "near_to_grasp_s": {
+    "mean": 0.0552734375,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "slip_mm": {
+    "mean": 0.46894261686247773,
+    "median": 0.41370000690221786,
+    "p90": 0.5672978237271309,
+    "n": 512
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 95.6599424492793,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 100.0,
+    "extra_closes": 100.0,
+    "slip_mm": 100.0,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 91.40625,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 85.57475668434013,
+    "arm_move_far": 99.75538838423851,
+    "base_move_near": 100.0
+   },
+   "category": {
+    "smoothness": 82.60999040821322,
+    "grasp": 100.0,
+    "coordination": 96.12273251142977
+   },
+   "composite": 92.75031639630356
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o0"
+ },
+ "nominal_o0_fwd2_vis_gated_s1": {
+  "n": 512,
+  "success": 452,
+  "success_rate": 0.8828125,
+  "ci95": [
+   0.8520585622567599,
+   0.9078646389740056
+  ],
+  "collision": 21,
+  "fell_or_tipped": 7,
+  "timeout": 32,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.7202513924880112,
+   "bottle_in_view_approach_ep_mean": 0.7307700514793396,
+   "bottle_in_view_far": 0.7105450099948787,
+   "bottle_in_view_gray": 0.7348711058027272,
+   "camera_first_dist_frac": 0.999322207267093,
+   "bumper_first_dist_frac": 0.0006778933327921565,
+   "bumper_first_dist_m_mean": 0.0016458092723041773,
+   "bumper_first_dist_m_max": 0.106214240193367,
+   "bumper_first_speed_max": 0.012910833582282066,
+   "bumper_first_speed_p99": 0.008326409384608269,
+   "path_m_mean": 2.4278292655944824
+  },
+  "time_to_success_s": 21.0,
+  "both_active_frac": 0.3087305426597595,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0003231565933674574,
+  "base_active_in_near_true": 0.023844264447689056,
+  "wait_steps_mean": 2.625,
+  "est": {
+   "track_xy_far_med_mm": 4.206746816635132,
+   "track_xy_far_p90_mm": 17.573019489645958,
+   "track_xy_gray_med_mm": 1.699731801636517,
+   "track_xy_gray_p90_mm": 9.89953801035881,
+   "track_xy_near_med_mm": 2.323633059859276,
+   "track_xy_near_p90_mm": 6.496351212263107,
+   "d_err_gray_p90_mm": 5.223010666668415,
+   "d_err_near_p90_mm": 2.2350784856826067,
+   "table_xy_med_cm": 1.8962003290653229,
+   "table_xy_p90_cm": 12.480023503303528,
+   "table_yaw_p90_deg": 11.640761411891724,
+   "bottle_measured_far": 0.5518825054168701,
+   "bottle_measured_gray": 0.6746029853820801,
+   "bottle_measured_near": 0.7536436319351196,
+   "bottle_measured_held": 0.8828566074371338,
+   "grasp_det_hit": 0.9739478957915831,
+   "grasp_det_false": 3.877960580530699e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.05889980079270152,
+    "median": 0.021267369389533997,
+    "p90": 0.043050546944141385,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.10532612503129712,
+    "median": 0.061332352459430695,
+    "p90": 0.22461788356304171,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.0962116775733821,
+    "median": 0.48980407836865253,
+    "p90": 1.1749851455733813,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.029308246351874255,
+    "median": 0.024390243902439025,
+    "p90": 0.06371373307543521,
+    "n": 507
+   },
+   "arm_onset_acc": {
+    "mean": 5.0211824852487315,
+    "median": 5.1416895389556885,
+    "p90": 5.825854539871216,
+    "n": 506
+   },
+   "base_jerk": {
+    "mean": 2.031287768506445,
+    "median": 1.9419499635696411,
+    "p90": 3.0735894680023197,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.030816512589837943,
+    "median": 0.0,
+    "p90": 0.08809523809523816,
+    "n": 44
+   },
+   "base_rev": {
+    "mean": 0.00037131653992395435,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.515625,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 20.126390133028554,
+    "median": 19.898174330592155,
+    "p90": 23.504888638854027,
+    "n": 456
+   },
+   "gray_both": {
+    "mean": 0.6843831533823721,
+    "median": 0.709384164222874,
+    "p90": 0.8301886792452831,
+    "n": 506
+   },
+   "gray_overlap_s": {
+    "mean": 4.992094861660079,
+    "median": 3.9,
+    "p90": 8.6,
+    "n": 506
+   },
+   "gray_restarts": {
+    "mean": 0.43478260869565216,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 506
+   },
+   "handover_acc": {
+    "mean": 0.07217528614887621,
+    "median": 0.04864129424095154,
+    "p90": 0.08810176253318787,
+    "n": 467
+   },
+   "hold_tilt": {
+    "mean": 15.250235203875611,
+    "median": 15.41120719909668,
+    "p90": 15.996108436584473,
+    "n": 453
+   },
+   "joint_jerk_arm": {
+    "mean": 6.699795944674406,
+    "median": 6.169424772262573,
+    "p90": 8.19954423904419,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 9.144087072649958,
+    "median": 7.925868034362793,
+    "p90": 17.416086047887802,
+    "n": 453
+   },
+   "near_to_grasp_s": {
+    "mean": 0.14276315789473684,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 456
+   },
+   "slip_mm": {
+    "mean": 0.5090955169933127,
+    "median": 0.3792177885770798,
+    "p90": 0.7201790809631349,
+    "n": 453
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 6.115790667595887,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 41.134752016538904,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 95.96954933485723,
+    "extra_closes": 48.4375,
+    "slip_mm": 100.0,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 56.52173913043479,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 91.70363528945421,
+    "arm_move_far": 100.0,
+    "base_move_near": 94.20953548710406
+   },
+   "category": {
+    "smoothness": 57.875090447355795,
+    "grasp": 90.73450822247621,
+    "coordination": 90.40581831783216
+   },
+   "composite": 79.13510502979085
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o0"
+ },
+ "nominal_o0_fwd2_vis_mono_s1": {
+  "n": 512,
+  "success": 455,
+  "success_rate": 0.888671875,
+  "ci95": [
+   0.8584796178732639,
+   0.9130750609273601
+  ],
+  "collision": 14,
+  "fell_or_tipped": 25,
+  "timeout": 18,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.672425760932612,
+   "bottle_in_view_approach_ep_mean": 0.6894407272338867,
+   "bottle_in_view_far": 0.6695005623968331,
+   "bottle_in_view_gray": 0.6778806864614546,
+   "camera_first_dist_frac": 0.9993468433116458,
+   "bumper_first_dist_frac": 0.0006531332516273985,
+   "bumper_first_dist_m_mean": 0.001729187904857099,
+   "bumper_first_dist_m_max": 0.04070953652262688,
+   "bumper_first_speed_max": 0.040681082755327225,
+   "bumper_first_speed_p99": 0.012426658533513546,
+   "path_m_mean": 2.647526979446411
+  },
+  "time_to_success_s": 22.700000762939453,
+  "both_active_frac": 0.4175407290458679,
+  "arm_active_in_far_frac": 0.14435844123363495,
+  "base_active_in_near_frac": 0.1948956698179245,
+  "arm_active_in_far_true": 0.14460620284080505,
+  "base_active_in_near_true": 0.2065899521112442,
+  "wait_steps_mean": 2.625,
+  "est": {
+   "track_xy_far_med_mm": 4.271858371794224,
+   "track_xy_far_p90_mm": 18.328629434108734,
+   "track_xy_gray_med_mm": 1.6135795740410686,
+   "track_xy_gray_p90_mm": 10.86021214723587,
+   "track_xy_near_med_mm": 1.5345222782343626,
+   "track_xy_near_p90_mm": 3.810425288975239,
+   "d_err_gray_p90_mm": 6.013639271259308,
+   "d_err_near_p90_mm": 2.063065767288208,
+   "table_xy_med_cm": 1.934201456606388,
+   "table_xy_p90_cm": 13.126759231090546,
+   "table_yaw_p90_deg": 13.461481523847437,
+   "bottle_measured_far": 0.5127075910568237,
+   "bottle_measured_gray": 0.6333367824554443,
+   "bottle_measured_near": 0.8611898422241211,
+   "bottle_measured_held": 0.9474731087684631,
+   "grasp_det_hit": 0.9705270771178013,
+   "grasp_det_false": 2.735329516029031e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.02785829436461995,
+    "median": 0.018706629052758217,
+    "p90": 0.033702651411294936,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.10591547045032712,
+    "median": 0.0678412914276123,
+    "p90": 0.24059789925813677,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.8597165919020923,
+    "median": 0.6841923721296935,
+    "p90": 1.328827280711804,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.043867423504168175,
+    "median": 0.0379746835443038,
+    "p90": 0.080819529206626,
+    "n": 507
+   },
+   "arm_onset_acc": {
+    "mean": 4.590336009595543,
+    "median": 4.692631483078003,
+    "p90": 6.046666431427002,
+    "n": 500
+   },
+   "base_jerk": {
+    "mean": 2.292455662274733,
+    "median": 2.2066646814346313,
+    "p90": 3.3608531713485723,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.18507928264189458,
+    "median": 0.1,
+    "p90": 0.47213622291021673,
+    "n": 226
+   },
+   "base_rev": {
+    "mean": 0.0019360535403794964,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.07421875,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 18.503417095286597,
+    "median": 18.37296411395073,
+    "p90": 22.538183256983757,
+    "n": 461
+   },
+   "gray_both": {
+    "mean": 0.7750439952248311,
+    "median": 0.7713815789473684,
+    "p90": 0.9655172413793104,
+    "n": 500
+   },
+   "gray_overlap_s": {
+    "mean": 5.7812,
+    "median": 5.2,
+    "p90": 8.9,
+    "n": 500
+   },
+   "gray_restarts": {
+    "mean": 0.496,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 500
+   },
+   "handover_acc": {
+    "mean": 0.13850867324162366,
+    "median": 0.10485107079148293,
+    "p90": 0.2615058243274689,
+    "n": 484
+   },
+   "hold_tilt": {
+    "mean": 15.381026636565096,
+    "median": 15.582903861999512,
+    "p90": 16.17210102081299,
+    "n": 458
+   },
+   "joint_jerk_arm": {
+    "mean": 6.255135815008543,
+    "median": 6.075983285903931,
+    "p90": 7.646014785766602,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 9.307663173615062,
+    "median": 8.030317723751068,
+    "p90": 17.448532208800316,
+    "n": 458
+   },
+   "near_to_grasp_s": {
+    "mean": 0.5162689804772235,
+    "median": 0.0,
+    "p90": 1.1,
+    "n": 461
+   },
+   "slip_mm": {
+    "mean": 0.8218081934401953,
+    "median": 0.5001695826649666,
+    "p90": 1.736437901854515,
+    "n": 458
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 5.3106948722271925,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 27.13766358831854,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 100.0,
+    "extra_closes": 92.578125,
+    "slip_mm": 99.2372157772454,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 50.4,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 96.70580028798192,
+    "arm_move_far": 98.27675189248025,
+    "base_move_near": 63.23439612365631
+   },
+   "category": {
+    "smoothness": 55.40805974342428,
+    "grasp": 98.6358901295409,
+    "coordination": 84.76949138401976
+   },
+   "composite": 79.34622987074374
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o0"
+ },
+ "nominal_o0_fwd_vis_gated_s1": {
+  "n": 512,
+  "success": 471,
+  "success_rate": 0.919921875,
+  "ci95": [
+   0.8931644234400444,
+   0.9404248023998258
+  ],
+  "collision": 17,
+  "fell_or_tipped": 5,
+  "timeout": 19,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.6977213641229546,
+   "bottle_in_view_approach_ep_mean": 0.7116003036499023,
+   "bottle_in_view_far": 0.6781993482261959,
+   "bottle_in_view_gray": 0.7274715660542432,
+   "camera_first_dist_frac": 0.9990538650977122,
+   "bumper_first_dist_frac": 0.0009460684652625548,
+   "bumper_first_dist_m_mean": 0.0023606549948453903,
+   "bumper_first_dist_m_max": 0.1924632340669632,
+   "bumper_first_speed_max": 0.011144452728331089,
+   "bumper_first_speed_p99": 0.009306683205068111,
+   "path_m_mean": 2.4952263832092285
+  },
+  "time_to_success_s": 21.299999237060547,
+  "both_active_frac": 0.3237670660018921,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.00036344255204312503,
+  "base_active_in_near_true": 0.03365562856197357,
+  "wait_steps_mean": 2.625,
+  "est": {
+   "track_xy_far_med_mm": 4.376637749373913,
+   "track_xy_far_p90_mm": 18.49413849413395,
+   "track_xy_gray_med_mm": 1.5909364446997643,
+   "track_xy_gray_p90_mm": 8.56295507401228,
+   "track_xy_near_med_mm": 1.9110850989818573,
+   "track_xy_near_p90_mm": 7.082707714289427,
+   "d_err_gray_p90_mm": 4.3800766579806805,
+   "d_err_near_p90_mm": 2.9019236098974943,
+   "table_xy_med_cm": 1.8939502537250519,
+   "table_xy_p90_cm": 7.085547596216202,
+   "table_yaw_p90_deg": 7.847464738389756,
+   "bottle_measured_far": 0.5162537097930908,
+   "bottle_measured_gray": 0.6548128128051758,
+   "bottle_measured_near": 0.8524861335754395,
+   "bottle_measured_held": 0.9258525967597961,
+   "grasp_det_hit": 0.968865292900207,
+   "grasp_det_false": 2.9889409186011756e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.04552868661509622,
+    "median": 0.022878793999552727,
+    "p90": 0.041401095688343055,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.09271419312153739,
+    "median": 0.06174727901816368,
+    "p90": 0.1649388894438744,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.8394899682103392,
+    "median": 0.4901540177613797,
+    "p90": 1.0868581546330907,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03194837456420202,
+    "median": 0.026229790161678708,
+    "p90": 0.0647255969836615,
+    "n": 506
+   },
+   "arm_onset_acc": {
+    "mean": 4.99898887856237,
+    "median": 5.142241477966309,
+    "p90": 5.94803409576416,
+    "n": 507
+   },
+   "base_jerk": {
+    "mean": 2.03604075149633,
+    "median": 1.9147592186927795,
+    "p90": 2.9405807495117187,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.14480725136706374,
+    "median": 0.0,
+    "p90": 0.5336898395721928,
+    "n": 28
+   },
+   "base_rev": {
+    "mean": 0.0006893188290487373,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.451171875,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 20.463935534876747,
+    "median": 20.47055121511221,
+    "p90": 23.99739809334278,
+    "n": 476
+   },
+   "gray_both": {
+    "mean": 0.6929896298570964,
+    "median": 0.7169811320754716,
+    "p90": 0.8046919702460424,
+    "n": 507
+   },
+   "gray_overlap_s": {
+    "mean": 5.260946745562131,
+    "median": 4.1,
+    "p90": 8.6,
+    "n": 507
+   },
+   "gray_restarts": {
+    "mean": 0.8560157790927022,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 507
+   },
+   "handover_acc": {
+    "mean": 0.08114956915677442,
+    "median": 0.06549544632434845,
+    "p90": 0.10142675340175629,
+    "n": 483
+   },
+   "hold_tilt": {
+    "mean": 15.211825901282568,
+    "median": 15.319673538208008,
+    "p90": 15.862194061279297,
+    "n": 471
+   },
+   "joint_jerk_arm": {
+    "mean": 6.703146680505597,
+    "median": 6.3415350914001465,
+    "p90": 7.9663440704345705,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 9.40401202182418,
+    "median": 8.318421430885792,
+    "p90": 17.662588506937027,
+    "n": 471
+   },
+   "near_to_grasp_s": {
+    "mean": 0.09432773109243697,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 476
+   },
+   "slip_mm": {
+    "mean": 0.5229372875231086,
+    "median": 0.35236217081546783,
+    "p90": 0.9541306644678116,
+    "n": 471
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 23.3447586448748,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 40.880019621039054,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 94.28182232561626,
+    "extra_closes": 54.8828125,
+    "slip_mm": 100.0,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 14.39842209072978,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 91.96130499045223,
+    "arm_move_far": 100.0,
+    "base_move_near": 71.32080466387674
+   },
+   "category": {
+    "smoothness": 60.70412971098565,
+    "grasp": 91.52743913760271,
+    "coordination": 79.6134219575098
+   },
+   "composite": 77.16507568425887
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o0"
+ },
+ "nominal_o0_fwd_vis_mono_s1": {
+  "n": 512,
+  "success": 412,
+  "success_rate": 0.8046875,
+  "ci95": [
+   0.7681314032545719,
+   0.8367054303780781
+  ],
+  "collision": 13,
+  "fell_or_tipped": 62,
+  "timeout": 25,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.6920278630035678,
+   "bottle_in_view_approach_ep_mean": 0.7122665643692017,
+   "bottle_in_view_far": 0.68352998716146,
+   "bottle_in_view_gray": 0.7080818872173938,
+   "camera_first_dist_frac": 0.9986225077517944,
+   "bumper_first_dist_frac": 0.0013774948582674926,
+   "bumper_first_dist_m_mean": 0.0034406250342726707,
+   "bumper_first_dist_m_max": 0.16785481572151184,
+   "bumper_first_speed_max": 0.012683084234595299,
+   "bumper_first_speed_p99": 0.011332805268466473,
+   "path_m_mean": 2.4977407455444336
+  },
+  "time_to_success_s": 21.700000762939453,
+  "both_active_frac": 0.551005482673645,
+  "arm_active_in_far_frac": 0.30158719420433044,
+  "base_active_in_near_frac": 0.4169246554374695,
+  "arm_active_in_far_true": 0.3016340732574463,
+  "base_active_in_near_true": 0.4049491882324219,
+  "wait_steps_mean": 2.625,
+  "est": {
+   "track_xy_far_med_mm": 4.594816360622644,
+   "track_xy_far_p90_mm": 20.36343701183796,
+   "track_xy_gray_med_mm": 1.6662453999742866,
+   "track_xy_gray_p90_mm": 10.940016247332096,
+   "track_xy_near_med_mm": 1.8280043732374907,
+   "track_xy_near_p90_mm": 6.801452022045851,
+   "d_err_gray_p90_mm": 5.637155380100012,
+   "d_err_near_p90_mm": 2.9840164352208376,
+   "table_xy_med_cm": 1.958777755498886,
+   "table_xy_p90_cm": 11.294076591730118,
+   "table_yaw_p90_deg": 10.105088999662737,
+   "bottle_measured_far": 0.5023384690284729,
+   "bottle_measured_gray": 0.6554962396621704,
+   "bottle_measured_near": 0.8354330658912659,
+   "bottle_measured_held": 0.9442295432090759,
+   "grasp_det_hit": 0.9723506652826271,
+   "grasp_det_false": 2.7970723975572236e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.04418548766187769,
+    "median": 0.021213827654719353,
+    "p90": 0.06648262143135078,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.11674657583444059,
+    "median": 0.07297295331954956,
+    "p90": 0.23446963280439406,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.2759307034319165,
+    "median": 0.9042190775681342,
+    "p90": 2.402823240589198,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03885147358492083,
+    "median": 0.03367003367003367,
+    "p90": 0.07396514161220044,
+    "n": 503
+   },
+   "arm_onset_acc": {
+    "mean": 4.323026376962662,
+    "median": 4.047736167907715,
+    "p90": 5.843130016326905,
+    "n": 505
+   },
+   "base_jerk": {
+    "mean": 2.37118360446766,
+    "median": 2.260101318359375,
+    "p90": 3.4271153450012206,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.36324927702943416,
+    "median": 0.25,
+    "p90": 1.0,
+    "n": 316
+   },
+   "base_rev": {
+    "mean": 0.002682612833581572,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.150390625,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 14.78398260649356,
+    "median": 14.765172265470028,
+    "p90": 19.424747675657272,
+    "n": 419
+   },
+   "gray_both": {
+    "mean": 0.787164363300343,
+    "median": 0.8089887640449438,
+    "p90": 0.936968085106383,
+    "n": 505
+   },
+   "gray_overlap_s": {
+    "mean": 5.6558415841584155,
+    "median": 4.7,
+    "p90": 9.2,
+    "n": 505
+   },
+   "gray_restarts": {
+    "mean": 0.8653465346534653,
+    "median": 0.0,
+    "p90": 2.0,
+    "n": 505
+   },
+   "handover_acc": {
+    "mean": 0.16104193438608277,
+    "median": 0.12603306025266647,
+    "p90": 0.27649023532867434,
+    "n": 478
+   },
+   "hold_tilt": {
+    "mean": 14.681663456882339,
+    "median": 14.994353294372559,
+    "p90": 15.912828063964843,
+    "n": 415
+   },
+   "joint_jerk_arm": {
+    "mean": 6.977661090524634,
+    "median": 6.4482197761535645,
+    "p90": 8.998491668701174,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 7.851566209076309,
+    "median": 6.70468807220459,
+    "p90": 14.420960843563082,
+    "n": 415
+   },
+   "near_to_grasp_s": {
+    "mean": 0.7947494033412887,
+    "median": 0.9,
+    "p90": 1.3,
+    "n": 419
+   },
+   "slip_mm": {
+    "mean": 1.5760492297809525,
+    "median": 0.6319098174571991,
+    "p90": 3.7909153848886494,
+    "n": 415
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 22.9183012741135,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 100.0,
+    "extra_closes": 84.9609375,
+    "slip_mm": 91.69478278653884,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 13.465346534653467,
+    "handover_acc": 99.48200315620525,
+    "arm_onset_acc": 99.80928833694028,
+    "arm_move_far": 99.35747116385087,
+    "base_move_near": 27.458813948667576
+   },
+   "category": {
+    "smoothness": 53.81971687901892,
+    "grasp": 96.10928671442313,
+    "coordination": 73.26215385671956
+   },
+   "composite": 74.45379741472058
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o0"
+ },
+ "nominal_o0_cam_vis_gated_s1": {
+  "n": 512,
+  "success": 419,
+  "success_rate": 0.818359375,
+  "ci95": [
+   0.7826322984193278,
+   0.8493446495429925
+  ],
+  "collision": 53,
+  "fell_or_tipped": 0,
+  "timeout": 40,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.31124734732374437,
+   "bottle_in_view_approach_ep_mean": 0.37059229612350464,
+   "bottle_in_view_far": 0.1447060193873193,
+   "bottle_in_view_gray": 0.9458966265535609,
+   "camera_first_dist_frac": 0.15516032342016428,
+   "bumper_first_dist_frac": 0.844839653583783,
+   "bumper_first_dist_m_mean": 2.1897830963134766,
+   "bumper_first_dist_m_max": 6.807892799377441,
+   "bumper_first_speed_max": 0.248677060008049,
+   "bumper_first_speed_p99": 0.24862289428710938,
+   "path_m_mean": 2.5919511318206787
+  },
+  "time_to_success_s": 21.5,
+  "both_active_frac": 0.16307735443115234,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.00015197967877611518,
+  "base_active_in_near_true": 0.013797745108604431,
+  "wait_steps_mean": 2.140625,
+  "est": {
+   "track_xy_far_med_mm": 23.82514998316765,
+   "track_xy_far_p90_mm": 64.29746747016907,
+   "track_xy_gray_med_mm": 1.3691537315025926,
+   "track_xy_gray_p90_mm": 2.9204459860920906,
+   "track_xy_near_med_mm": 0.5913657369092107,
+   "track_xy_near_p90_mm": 2.2284556180238724,
+   "d_err_gray_p90_mm": 1.9884577486664057,
+   "d_err_near_p90_mm": 1.0190128814429045,
+   "table_xy_med_cm": 2.508849650621414,
+   "table_xy_p90_cm": 10.701365768909454,
+   "table_yaw_p90_deg": 9.272243053028063,
+   "bottle_measured_far": 0.10802800953388214,
+   "bottle_measured_gray": 0.8630615472793579,
+   "bottle_measured_near": 0.8878594636917114,
+   "bottle_measured_held": 0.9463384747505188,
+   "grasp_det_hit": 0.9579771346173653,
+   "grasp_det_false": 1.7987390839021844e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.04622578164964586,
+    "median": 0.028032725676894188,
+    "p90": 0.10282353907823576,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.007435005103218373,
+    "median": 0.004862633533775806,
+    "p90": 0.012660276982933283,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.9861873413619697,
+    "median": 1.005790156733553,
+    "p90": 4.060118869457392,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.026576467383509002,
+    "median": 0.0234375,
+    "p90": 0.04868576841108217,
+    "n": 495
+   },
+   "arm_onset_acc": {
+    "mean": 3.615576470213849,
+    "median": 3.2947592735290527,
+    "p90": 5.983523845672607,
+    "n": 491
+   },
+   "base_jerk": {
+    "mean": 0.8374954318569507,
+    "median": 0.7787085771560669,
+    "p90": 1.19858820438385,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.02226765699807643,
+    "median": 0.0,
+    "p90": 0.09090909090909091,
+    "n": 255
+   },
+   "base_rev": {
+    "mean": 0.05160810557274248,
+    "median": 0.045558322955583236,
+    "p90": 0.10610737515158206,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 19.679105352996935,
+    "median": 19.446144811809063,
+    "p90": 24.120683036744595,
+    "n": 424
+   },
+   "gray_both": {
+    "mean": 0.3052752900365408,
+    "median": 0.2765957446808511,
+    "p90": 0.5,
+    "n": 491
+   },
+   "gray_overlap_s": {
+    "mean": 1.215274949083503,
+    "median": 1.1,
+    "p90": 1.9,
+    "n": 491
+   },
+   "gray_restarts": {
+    "mean": 0.1955193482688391,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 491
+   },
+   "handover_acc": {
+    "mean": 0.11244269013950785,
+    "median": 0.12563787400722504,
+    "p90": 0.1711021065711975,
+    "n": 451
+   },
+   "hold_tilt": {
+    "mean": 17.964726762184036,
+    "median": 17.806416511535645,
+    "p90": 19.259861564636232,
+    "n": 422
+   },
+   "joint_jerk_arm": {
+    "mean": 6.188524433178827,
+    "median": 6.287510871887207,
+    "p90": 8.161271190643312,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 7.800186403819594,
+    "median": 6.611269665881991,
+    "p90": 14.52238317579031,
+    "n": 422
+   },
+   "near_to_grasp_s": {
+    "mean": 1.4408018867924528,
+    "median": 0.8,
+    "p90": 3.669999999999999,
+    "n": 424
+   },
+   "slip_mm": {
+    "mean": 3.3444571860523022,
+    "median": 3.283323720097542,
+    "p90": 4.654468782246113,
+    "n": 422
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 100.0,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 98.20597323501532,
+    "extra_closes": 100.0,
+    "slip_mm": 74.0106501714275,
+    "hold_tilt": 86.82643935140257,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 79.35365481907118,
+    "gray_both": 67.12474604355013,
+    "gray_restarts": 80.44806517311609,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 100.0,
+    "arm_move_far": 100.0,
+    "base_move_near": 95.92609997809201
+   },
+   "category": {
+    "smoothness": 83.33333333333333,
+    "grasp": 89.73278626281943,
+    "coordination": 90.58315186579303
+   },
+   "composite": 87.74808741839138
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o0_obstonly"
+ },
+ "nominal_o3_expert_fwd": {
+  "n": 512,
+  "success": 512,
+  "success_rate": 1.0,
+  "ci95": [
+   0.9925527526279385,
+   1.0
+  ],
+  "collision": 0,
+  "fell_or_tipped": 0,
+  "timeout": 0,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.579823164369268,
+   "bottle_in_view_approach_ep_mean": 0.6022310853004456,
+   "bottle_in_view_far": 0.5490609833298165,
+   "bottle_in_view_gray": 0.649596171103799,
+   "camera_first_dist_frac": 0.9999109878156063,
+   "bumper_first_dist_frac": 8.906776746238754e-05,
+   "bumper_first_dist_m_mean": 0.00033065449679270387,
+   "bumper_first_dist_m_max": 0.005764645058661699,
+   "bumper_first_speed_max": 0.04766402766108513,
+   "bumper_first_speed_p99": 0.0044034975580871105,
+   "path_m_mean": 3.7123923301696777
+  },
+  "time_to_success_s": 25.100000381469727,
+  "both_active_frac": 0.2283557653427124,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0,
+  "base_active_in_near_true": 0.0,
+  "wait_steps_mean": 4.0,
+  "est": {
+   "track_xy_far_med_mm": 6.258431822061539,
+   "track_xy_far_p90_mm": 26.593010872602463,
+   "track_xy_gray_med_mm": 1.7807807307690382,
+   "track_xy_gray_p90_mm": 12.971901334822178,
+   "track_xy_near_med_mm": 1.3419610913842916,
+   "track_xy_near_p90_mm": 2.7988888323307037,
+   "d_err_gray_p90_mm": 8.168243803083897,
+   "d_err_near_p90_mm": 1.828894019126892,
+   "table_xy_med_cm": 8.238013088703156,
+   "table_xy_p90_cm": 117.47312545776367,
+   "table_yaw_p90_deg": 35.99142228419373,
+   "bottle_measured_far": 0.4077708125114441,
+   "bottle_measured_gray": 0.6100063920021057,
+   "bottle_measured_near": 0.8508439660072327,
+   "bottle_measured_held": 0.9257875680923462,
+   "grasp_det_hit": 0.9566103421924089,
+   "grasp_det_false": 1.722133723683644e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.05500557693449082,
+    "median": 0.05259669944643974,
+    "p90": 0.0698068805038929,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.0358951474818241,
+    "median": 0.034446995705366135,
+    "p90": 0.043157736957073214,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.1405162710417378,
+    "median": 0.1276595744680851,
+    "p90": 0.21731282373253807,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03830252557928531,
+    "median": 0.0375,
+    "p90": 0.06184294259895635,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 4.789171216078103,
+    "median": 4.335354566574097,
+    "p90": 6.243861579895021,
+    "n": 512
+   },
+   "base_jerk": {
+    "mean": 1.3005941323935986,
+    "median": 1.0378206968307495,
+    "p90": 2.1843226194381713,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.013011757398835934,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "base_rev": {
+    "mean": 6.220143312101911e-05,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 19.285460759419948,
+    "median": 19.38200742006302,
+    "p90": 19.593347795307636,
+    "n": 512
+   },
+   "gray_both": {
+    "mean": 0.695974149927707,
+    "median": 0.6764705882352942,
+    "p90": 0.8288030888030888,
+    "n": 512
+   },
+   "gray_overlap_s": {
+    "mean": 4.7392578125,
+    "median": 4.35,
+    "p90": 7.9,
+    "n": 512
+   },
+   "gray_restarts": {
+    "mean": 0.001953125,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "handover_acc": {
+    "mean": 0.17114134336588904,
+    "median": 0.1554262861609459,
+    "p90": 0.16336138397455216,
+    "n": 512
+   },
+   "hold_tilt": {
+    "mean": 16.060252651572227,
+    "median": 16.129841804504395,
+    "p90": 16.197162055969237,
+    "n": 512
+   },
+   "joint_jerk_arm": {
+    "mean": 7.716474648565054,
+    "median": 7.460594654083252,
+    "p90": 8.706560325622561,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 10.660499669484125,
+    "median": 9.131035301834345,
+    "p90": 20.661201886832714,
+    "n": 512
+   },
+   "near_to_grasp_s": {
+    "mean": 1.243359375,
+    "median": 1.0,
+    "p90": 1.0,
+    "n": 512
+   },
+   "slip_mm": {
+    "mean": 0.7340224074141588,
+    "median": 0.6543826311826706,
+    "p90": 1.0018983855843544,
+    "n": 512
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 80.29570434892415,
+    "base_rev": 100.0,
+    "arm_flips": 100.0,
+    "grasp_err_mm": 100.0,
+    "extra_closes": 100.0,
+    "slip_mm": 100.0,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 99.61766776838626,
+    "near_to_grasp_s": 89.0348194366128,
+    "gray_both": 100.0,
+    "gray_restarts": 99.8046875,
+    "handover_acc": 96.51789184590149,
+    "arm_onset_acc": 94.39730627318417,
+    "arm_move_far": 99.47574560801831,
+    "base_move_near": 97.7846351251259
+   },
+   "category": {
+    "smoothness": 96.71595072482069,
+    "grasp": 98.10874786749984,
+    "coordination": 97.99671105870497
+   },
+   "composite": 97.58765782492367
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o3"
+ },
+ "nominal_o3_fwd_route_two_gated_s1": {
+  "n": 512,
+  "success": 484,
+  "success_rate": 0.9453125,
+  "ci95": [
+   0.9220964772529379,
+   0.96189581805632
+  ],
+  "collision": 0,
+  "fell_or_tipped": 13,
+  "timeout": 15,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.5736743985946294,
+   "bottle_in_view_approach_ep_mean": 0.5929761528968811,
+   "bottle_in_view_far": 0.5417124112114919,
+   "bottle_in_view_gray": 0.6408495732673543,
+   "camera_first_dist_frac": 0.9996004355759976,
+   "bumper_first_dist_frac": 0.00039965218395555827,
+   "bumper_first_dist_m_mean": 0.0014637346612289548,
+   "bumper_first_dist_m_max": 0.08878086507320404,
+   "bumper_first_speed_max": 0.02042420580983162,
+   "bumper_first_speed_p99": 0.009536859579384327,
+   "path_m_mean": 3.6625213623046875
+  },
+  "time_to_success_s": 24.5,
+  "both_active_frac": 0.2698076069355011,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0,
+  "base_active_in_near_true": 0.0,
+  "wait_steps_mean": 4.0,
+  "est": {
+   "track_xy_far_med_mm": 6.377639714628458,
+   "track_xy_far_p90_mm": 26.615722104907036,
+   "track_xy_gray_med_mm": 1.7600052524358034,
+   "track_xy_gray_p90_mm": 13.593689538538456,
+   "track_xy_near_med_mm": 1.4372759032994509,
+   "track_xy_near_p90_mm": 5.243817809969187,
+   "d_err_gray_p90_mm": 8.31294059753418,
+   "d_err_near_p90_mm": 1.8646717071533203,
+   "table_xy_med_cm": 8.754750341176987,
+   "table_xy_p90_cm": 122.68017530441284,
+   "table_yaw_p90_deg": 36.02081258819229,
+   "bottle_measured_far": 0.3999047875404358,
+   "bottle_measured_gray": 0.5934523940086365,
+   "bottle_measured_near": 0.6173933148384094,
+   "bottle_measured_held": 0.936593234539032,
+   "grasp_det_hit": 0.9692817481640695,
+   "grasp_det_false": 5.166000826560132e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.03296313216435465,
+    "median": 0.026464145630598068,
+    "p90": 0.04767788983881479,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.02117960458735979,
+    "median": 0.020692799240350723,
+    "p90": 0.029205813817679886,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.8754881061604589,
+    "median": 0.7385022644638644,
+    "p90": 1.3476588628762542,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03916532782929087,
+    "median": 0.036540858109311014,
+    "p90": 0.06519971721456345,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 5.292948610408633,
+    "median": 5.301912307739258,
+    "p90": 6.899461317062378,
+    "n": 510
+   },
+   "base_jerk": {
+    "mean": 1.1587025799090043,
+    "median": 0.9325540959835052,
+    "p90": 2.0292899370193487,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.0019390383179131118,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 160
+   },
+   "base_rev": {
+    "mean": 0.0009065865929705214,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.041015625,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 20.319131417180845,
+    "median": 20.23707516491413,
+    "p90": 25.305693969130516,
+    "n": 487
+   },
+   "gray_both": {
+    "mean": 0.7273033094035877,
+    "median": 0.7228132387706856,
+    "p90": 0.9142857142857143,
+    "n": 510
+   },
+   "gray_overlap_s": {
+    "mean": 5.020980392156863,
+    "median": 4.1,
+    "p90": 8.4,
+    "n": 510
+   },
+   "gray_restarts": {
+    "mean": 0.19019607843137254,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 510
+   },
+   "handover_acc": {
+    "mean": 0.18113614805598205,
+    "median": 0.12849682569503784,
+    "p90": 0.4240162014961243,
+    "n": 503
+   },
+   "hold_tilt": {
+    "mean": 15.865121642830445,
+    "median": 15.91706657409668,
+    "p90": 17.022345352172852,
+    "n": 485
+   },
+   "joint_jerk_arm": {
+    "mean": 6.77103038970381,
+    "median": 6.503373146057129,
+    "p90": 8.172035884857179,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 10.128902286031888,
+    "median": 9.247928857803345,
+    "p90": 18.993560224771503,
+    "n": 485
+   },
+   "near_to_grasp_s": {
+    "mean": 0.36817248459958934,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 487
+   },
+   "slip_mm": {
+    "mean": 1.3687798158102429,
+    "median": 0.642014667391777,
+    "p90": 3.4250009804964066,
+    "n": 485
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 87.90027081644868,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 95.00584291409578,
+    "extra_closes": 95.8984375,
+    "slip_mm": 93.76748314434701,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 80.98039215686275,
+    "handover_acc": 93.58448121906005,
+    "arm_onset_acc": 88.54840697523996,
+    "arm_move_far": 99.28984921073075,
+    "base_move_near": 100.0
+   },
+   "category": {
+    "smoothness": 81.31671180274145,
+    "grasp": 97.44529392640713,
+    "coordination": 93.73385492698226
+   },
+   "composite": 90.68685848329667
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o3"
+ },
+ "nominal_o3_fwd2_vis_gated_s1": {
+  "n": 512,
+  "success": 267,
+  "success_rate": 0.521484375,
+  "ci95": [
+   0.47821521231295827,
+   0.5644335387765235
+  ],
+  "collision": 43,
+  "fell_or_tipped": 12,
+  "timeout": 85,
+  "obstacle_collision": 105,
+  "safety": {
+   "bottle_in_view_approach": 0.6940275394466998,
+   "bottle_in_view_approach_ep_mean": 0.7164422273635864,
+   "bottle_in_view_far": 0.7171926364234057,
+   "bottle_in_view_gray": 0.6190746321574189,
+   "camera_first_dist_frac": 0.9962662609182291,
+   "bumper_first_dist_frac": 0.003733787850405894,
+   "bumper_first_dist_m_mean": 0.00898420624434948,
+   "bumper_first_dist_m_max": 0.2705672085285187,
+   "bumper_first_speed_max": 0.014769094064831734,
+   "bumper_first_speed_p99": 0.012550784274935722,
+   "path_m_mean": 2.406190872192383
+  },
+  "time_to_success_s": 24.600000381469727,
+  "both_active_frac": 0.20068715512752533,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0016582082025706768,
+  "base_active_in_near_true": 0.01939096674323082,
+  "wait_steps_mean": 4.0078125,
+  "est": {
+   "track_xy_far_med_mm": 5.712796933948994,
+   "track_xy_far_p90_mm": 22.662151604890823,
+   "track_xy_gray_med_mm": 1.8865976016968489,
+   "track_xy_gray_p90_mm": 12.889738194644451,
+   "track_xy_near_med_mm": 2.057980978861451,
+   "track_xy_near_p90_mm": 12.474162504076958,
+   "d_err_gray_p90_mm": 7.517730817198753,
+   "d_err_near_p90_mm": 2.421753713861108,
+   "table_xy_med_cm": 2.156674675643444,
+   "table_xy_p90_cm": 131.35477304458618,
+   "table_yaw_p90_deg": 17.577647215831433,
+   "bottle_measured_far": 0.49358972907066345,
+   "bottle_measured_gray": 0.5692302584648132,
+   "bottle_measured_near": 0.6340882182121277,
+   "bottle_measured_held": 0.892139732837677,
+   "grasp_det_hit": 0.9771470160116449,
+   "grasp_det_false": 1.6343875132793986e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.02696320379318822,
+    "median": 0.012994838878512383,
+    "p90": 0.032427900657057765,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.29646127148589585,
+    "median": 0.19416040927171707,
+    "p90": 0.6965577185153962,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.6052624514416824,
+    "median": 0.3240810202550638,
+    "p90": 1.0183027179785555,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.021374167859073236,
+    "median": 0.01639344262295082,
+    "p90": 0.045454545454545456,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 4.8001322100702195,
+    "median": 5.124762058258057,
+    "p90": 5.88295612335205,
+    "n": 349
+   },
+   "base_jerk": {
+    "mean": 2.9611539330799133,
+    "median": 2.854738473892212,
+    "p90": 4.550658082962036,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.07439282743628849,
+    "median": 0.0,
+    "p90": 0.18181818181818182,
+    "n": 61
+   },
+   "base_rev": {
+    "mean": 0.00820913410628361,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.314453125,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 19.932098362091793,
+    "median": 19.966124556958675,
+    "p90": 24.061603471636776,
+    "n": 274
+   },
+   "gray_both": {
+    "mean": 0.709702291893746,
+    "median": 0.717391304347826,
+    "p90": 0.8941022280471822,
+    "n": 349
+   },
+   "gray_overlap_s": {
+    "mean": 5.616332378223495,
+    "median": 4.9,
+    "p90": 8.9,
+    "n": 349
+   },
+   "gray_restarts": {
+    "mean": 0.7593123209169055,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 349
+   },
+   "handover_acc": {
+    "mean": 0.11395433631844025,
+    "median": 0.05386720597743988,
+    "p90": 0.38612815737724304,
+    "n": 291
+   },
+   "hold_tilt": {
+    "mean": 15.255705504947239,
+    "median": 15.415499687194824,
+    "p90": 16.116820907592775,
+    "n": 270
+   },
+   "joint_jerk_arm": {
+    "mean": 4.7004812380473595,
+    "median": 5.127736806869507,
+    "p90": 6.663472270965576,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 8.974950340214289,
+    "median": 7.678325520828366,
+    "p90": 16.93506482988596,
+    "n": 270
+   },
+   "near_to_grasp_s": {
+    "mean": 0.19963503649635037,
+    "median": 0.0,
+    "p90": 0.8,
+    "n": 274
+   },
+   "slip_mm": {
+    "mean": 0.5718466118667964,
+    "median": 0.408724881708622,
+    "p90": 1.092398539185524,
+    "n": 270
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 0.0,
+    "base_rev": 100.0,
+    "arm_flips": 12.78899264104333,
+    "grasp_err_mm": 96.94100818954104,
+    "extra_closes": 68.5546875,
+    "slip_mm": 100.0,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 24.068767908309454,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 94.27004818104517,
+    "arm_move_far": 100.0,
+    "base_move_near": 85.45964447413446
+   },
+   "category": {
+    "smoothness": 52.13149877350722,
+    "grasp": 94.2492826149235,
+    "coordination": 83.96641009391485
+   },
+   "composite": 76.42319651412521
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o3"
+ },
+ "nominal_o3_fwd2_vis_mono_s1": {
+  "n": 512,
+  "success": 304,
+  "success_rate": 0.59375,
+  "ci95": [
+   0.5506626123220859,
+   0.6354410287956527
+  ],
+  "collision": 41,
+  "fell_or_tipped": 24,
+  "timeout": 64,
+  "obstacle_collision": 79,
+  "safety": {
+   "bottle_in_view_approach": 0.6710324559161769,
+   "bottle_in_view_approach_ep_mean": 0.6919444799423218,
+   "bottle_in_view_far": 0.6903085352388492,
+   "bottle_in_view_gray": 0.6076880947490929,
+   "camera_first_dist_frac": 0.9979574972887303,
+   "bumper_first_dist_frac": 0.0020425652820252977,
+   "bumper_first_dist_m_mean": 0.005670005921274424,
+   "bumper_first_dist_m_max": 0.20864292979240417,
+   "bumper_first_speed_max": 0.018920009955763817,
+   "bumper_first_speed_p99": 0.01307841669768095,
+   "path_m_mean": 2.77592396736145
+  },
+  "time_to_success_s": 25.799999237060547,
+  "both_active_frac": 0.4320182800292969,
+  "arm_active_in_far_frac": 0.257307767868042,
+  "base_active_in_near_frac": 0.17008164525032043,
+  "arm_active_in_far_true": 0.2579335570335388,
+  "base_active_in_near_true": 0.17594105005264282,
+  "wait_steps_mean": 3.9921875,
+  "est": {
+   "track_xy_far_med_mm": 5.9539442881941795,
+   "track_xy_far_p90_mm": 24.46735091507435,
+   "track_xy_gray_med_mm": 1.754896016791463,
+   "track_xy_gray_p90_mm": 12.121754698455334,
+   "track_xy_near_med_mm": 1.711493358016014,
+   "track_xy_near_p90_mm": 4.238378256559372,
+   "d_err_gray_p90_mm": 7.2920061647892,
+   "d_err_near_p90_mm": 2.672344446182251,
+   "table_xy_med_cm": 2.19886377453804,
+   "table_xy_p90_cm": 44.59621012210846,
+   "table_yaw_p90_deg": 17.048923979728038,
+   "bottle_measured_far": 0.4768144488334656,
+   "bottle_measured_gray": 0.5692440271377563,
+   "bottle_measured_near": 0.8456578254699707,
+   "bottle_measured_held": 0.9436116218566895,
+   "grasp_det_hit": 0.960803190757805,
+   "grasp_det_false": 1.5414971019854484e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.022649448040070297,
+    "median": 0.01353586046025157,
+    "p90": 0.028694365918636323,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.20130416454594524,
+    "median": 0.14166176319122314,
+    "p90": 0.42535876929760014,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.7377208340904382,
+    "median": 0.5735498786533397,
+    "p90": 1.4401515151515165,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.035293224269794206,
+    "median": 0.030573298021498677,
+    "p90": 0.06784686240644791,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 4.53210639544716,
+    "median": 4.815580368041992,
+    "p90": 6.040792942047119,
+    "n": 379
+   },
+   "base_jerk": {
+    "mean": 2.886233519529924,
+    "median": 2.818927764892578,
+    "p90": 4.259408903121948,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.24387666438720976,
+    "median": 0.1111111111111111,
+    "p90": 1.0,
+    "n": 178
+   },
+   "base_rev": {
+    "mean": 0.006075951880804058,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.15234375,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 18.637458337084077,
+    "median": 18.277153372764587,
+    "p90": 24.053873494267464,
+    "n": 313
+   },
+   "gray_both": {
+    "mean": 0.7692619313481075,
+    "median": 0.7727272727272727,
+    "p90": 0.9405714285714285,
+    "n": 379
+   },
+   "gray_overlap_s": {
+    "mean": 6.157519788918205,
+    "median": 6.3,
+    "p90": 9.5,
+    "n": 379
+   },
+   "gray_restarts": {
+    "mean": 0.7440633245382586,
+    "median": 0.0,
+    "p90": 2.0,
+    "n": 379
+   },
+   "handover_acc": {
+    "mean": 0.1506330194958561,
+    "median": 0.12386858463287354,
+    "p90": 0.27331987619400033,
+    "n": 333
+   },
+   "hold_tilt": {
+    "mean": 15.31487009182475,
+    "median": 15.542360782623291,
+    "p90": 16.304424285888672,
+    "n": 306
+   },
+   "joint_jerk_arm": {
+    "mean": 5.038532029138878,
+    "median": 5.344604730606079,
+    "p90": 7.168315935134888,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 9.382734264648866,
+    "median": 8.734886534512043,
+    "p90": 16.856546513736248,
+    "n": 306
+   },
+   "near_to_grasp_s": {
+    "mean": 0.8511182108626197,
+    "median": 0.3,
+    "p90": 1.2,
+    "n": 313
+   },
+   "slip_mm": {
+    "mean": 0.7024264203542783,
+    "median": 0.5450663156807423,
+    "p90": 1.3262433931231499,
+    "n": 306
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 0.0,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 100.0,
+    "extra_closes": 84.765625,
+    "slip_mm": 100.0,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 25.59366754617414,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 97.3818511651052,
+    "arm_move_far": 100.0,
+    "base_move_near": 51.42819626641021
+   },
+   "category": {
+    "smoothness": 50.0,
+    "grasp": 97.4609375,
+    "coordination": 79.06728582961493
+   },
+   "composite": 75.33151387388448
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o3"
+ },
+ "nominal_o3_fwd_vis_gated_s1": {
+  "n": 512,
+  "success": 284,
+  "success_rate": 0.5546875,
+  "ci95": [
+   0.5113884455124721,
+   0.5971720118062086
+  ],
+  "collision": 72,
+  "fell_or_tipped": 11,
+  "timeout": 63,
+  "obstacle_collision": 82,
+  "safety": {
+   "bottle_in_view_approach": 0.7159628018087194,
+   "bottle_in_view_approach_ep_mean": 0.7359821200370789,
+   "bottle_in_view_far": 0.7452995938484005,
+   "bottle_in_view_gray": 0.628966777183842,
+   "camera_first_dist_frac": 0.9979832659487187,
+   "bumper_first_dist_frac": 0.0020168477368332064,
+   "bumper_first_dist_m_mean": 0.00520449411123991,
+   "bumper_first_dist_m_max": 0.1478281319141388,
+   "bumper_first_speed_max": 0.03058185800909996,
+   "bumper_first_speed_p99": 0.01158544234931469,
+   "path_m_mean": 2.5805091857910156
+  },
+  "time_to_success_s": 25.0,
+  "both_active_frac": 0.20828071236610413,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0008888414595276117,
+  "base_active_in_near_true": 0.021297398954629898,
+  "wait_steps_mean": 3.9609375,
+  "est": {
+   "track_xy_far_med_mm": 5.232489667832851,
+   "track_xy_far_p90_mm": 21.52850851416588,
+   "track_xy_gray_med_mm": 1.7597466940060258,
+   "track_xy_gray_p90_mm": 11.295324191451073,
+   "track_xy_near_med_mm": 1.5006519388407469,
+   "track_xy_near_p90_mm": 6.862159352749586,
+   "d_err_gray_p90_mm": 6.321698427200317,
+   "d_err_near_p90_mm": 2.8466572985053062,
+   "table_xy_med_cm": 37.12502717971802,
+   "table_xy_p90_cm": 108.5909366607666,
+   "table_yaw_p90_deg": 36.994514110985556,
+   "bottle_measured_far": 0.5314231514930725,
+   "bottle_measured_gray": 0.5771684050559998,
+   "bottle_measured_near": 0.817598819732666,
+   "bottle_measured_held": 0.8834204077720642,
+   "grasp_det_hit": 0.9653019744483159,
+   "grasp_det_false": 8.301924386072691e-06
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.027161709333525935,
+    "median": 0.014476535376161337,
+    "p90": 0.03294833861291411,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.30530083095800364,
+    "median": 0.17798753082752228,
+    "p90": 0.7137058317661286,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.6518547162423486,
+    "median": 0.3429081913139087,
+    "p90": 1.0863183409641803,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.02263543602546752,
+    "median": 0.01796471600688468,
+    "p90": 0.04853780523683436,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 4.727725395544742,
+    "median": 4.942699193954468,
+    "p90": 6.070412111282348,
+    "n": 384
+   },
+   "base_jerk": {
+    "mean": 2.970048619026784,
+    "median": 2.903361439704895,
+    "p90": 4.369582605361939,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.07422479346682205,
+    "median": 0.0,
+    "p90": 0.20192307692307693,
+    "n": 46
+   },
+   "base_rev": {
+    "mean": 0.003009059558981543,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.267578125,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 20.424295363425692,
+    "median": 20.333856344223022,
+    "p90": 24.40611869096756,
+    "n": 289
+   },
+   "gray_both": {
+    "mean": 0.7058257557582706,
+    "median": 0.7222222222222222,
+    "p90": 0.8854605993340732,
+    "n": 384
+   },
+   "gray_overlap_s": {
+    "mean": 5.5046875,
+    "median": 4.9,
+    "p90": 9.069999999999999,
+    "n": 384
+   },
+   "gray_restarts": {
+    "mean": 0.6302083333333334,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 384
+   },
+   "handover_acc": {
+    "mean": 0.10486506207450061,
+    "median": 0.0654492899775505,
+    "p90": 0.2658883333206177,
+    "n": 301
+   },
+   "hold_tilt": {
+    "mean": 15.394773786718195,
+    "median": 15.464096069335938,
+    "p90": 16.233574867248535,
+    "n": 286
+   },
+   "joint_jerk_arm": {
+    "mean": 4.9285068375611445,
+    "median": 5.2096076011657715,
+    "p90": 7.293269014358521,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 9.834660114997256,
+    "median": 8.449137210845947,
+    "p90": 17.723480239510536,
+    "n": 286
+   },
+   "near_to_grasp_s": {
+    "mean": 0.18788927335640138,
+    "median": 0.0,
+    "p90": 0.7,
+    "n": 289
+   },
+   "slip_mm": {
+    "mean": 0.6295786144771984,
+    "median": 0.39732828736305237,
+    "p90": 1.2305518612265587,
+    "n": 286
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 0.0,
+    "base_rev": 100.0,
+    "arm_flips": 2.226679427647789,
+    "grasp_err_mm": 94.48002318287155,
+    "extra_closes": 73.2421875,
+    "slip_mm": 100.0,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 36.979166666666664,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 95.11069758574348,
+    "arm_move_far": 100.0,
+    "base_move_near": 85.49338479670394
+   },
+   "category": {
+    "smoothness": 50.3711132379413,
+    "grasp": 94.62036844714525,
+    "coordination": 86.26387484151901
+   },
+   "composite": 76.626181042236
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o3"
+ },
+ "nominal_o3_fwd_vis_mono_s1": {
+  "n": 512,
+  "success": 239,
+  "success_rate": 0.466796875,
+  "ci95": [
+   0.42398996256981103,
+   0.5100983312009899
+  ],
+  "collision": 56,
+  "fell_or_tipped": 51,
+  "timeout": 69,
+  "obstacle_collision": 97,
+  "safety": {
+   "bottle_in_view_approach": 0.6729112184000536,
+   "bottle_in_view_approach_ep_mean": 0.7131994962692261,
+   "bottle_in_view_far": 0.6827649248046662,
+   "bottle_in_view_gray": 0.639875957679679,
+   "camera_first_dist_frac": 0.9978445668789109,
+   "bumper_first_dist_frac": 0.0021553948404563553,
+   "bumper_first_dist_m_mean": 0.00579442223533988,
+   "bumper_first_dist_m_max": 0.1412259191274643,
+   "bumper_first_speed_max": 0.015085766091942787,
+   "bumper_first_speed_p99": 0.01292857713997364,
+   "path_m_mean": 2.6883344650268555
+  },
+  "time_to_success_s": 25.799999237060547,
+  "both_active_frac": 0.5951907634735107,
+  "arm_active_in_far_frac": 0.46819186210632324,
+  "base_active_in_near_frac": 0.3187275528907776,
+  "arm_active_in_far_true": 0.4681835174560547,
+  "base_active_in_near_true": 0.31793469190597534,
+  "wait_steps_mean": 3.95703125,
+  "est": {
+   "track_xy_far_med_mm": 5.301652941852808,
+   "track_xy_far_p90_mm": 22.03986793756485,
+   "track_xy_gray_med_mm": 1.8595736473798752,
+   "track_xy_gray_p90_mm": 13.597154058516026,
+   "track_xy_near_med_mm": 1.6676441300660372,
+   "track_xy_near_p90_mm": 3.8321898318827152,
+   "d_err_gray_p90_mm": 8.055126294493675,
+   "d_err_near_p90_mm": 2.144872909411788,
+   "table_xy_med_cm": 34.857699275016785,
+   "table_xy_p90_cm": 113.49167823791504,
+   "table_yaw_p90_deg": 36.61319147981292,
+   "bottle_measured_far": 0.49663522839546204,
+   "bottle_measured_gray": 0.6091277599334717,
+   "bottle_measured_near": 0.8693858981132507,
+   "bottle_measured_held": 0.9367846250534058,
+   "grasp_det_hit": 0.9329252062816077,
+   "grasp_det_false": 0.0
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.034985262884262625,
+    "median": 0.014126342255622149,
+    "p90": 0.03894891664385796,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.24502261243469547,
+    "median": 0.15625397861003876,
+    "p90": 0.5329196095466617,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.0683533987612355,
+    "median": 0.8023040866178122,
+    "p90": 2.1987500000000004,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.04009759785019554,
+    "median": 0.03482153960950131,
+    "p90": 0.07750937734433609,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 4.14804972183564,
+    "median": 3.9150195121765137,
+    "p90": 6.004596090316773,
+    "n": 382
+   },
+   "base_jerk": {
+    "mean": 3.0781110788229853,
+    "median": 3.0394623279571533,
+    "p90": 4.334207916259767,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.44018480281042727,
+    "median": 0.2928571428571428,
+    "p90": 1.0,
+    "n": 208
+   },
+   "base_rev": {
+    "mean": 0.008320285411090611,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.19140625,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 16.52368743607933,
+    "median": 15.425092075020075,
+    "p90": 21.926403231918812,
+    "n": 258
+   },
+   "gray_both": {
+    "mean": 0.7596722480558892,
+    "median": 0.7884339937932681,
+    "p90": 0.9245657568238214,
+    "n": 382
+   },
+   "gray_overlap_s": {
+    "mean": 5.862041884816753,
+    "median": 5.45,
+    "p90": 9.8,
+    "n": 382
+   },
+   "gray_restarts": {
+    "mean": 1.6047120418848169,
+    "median": 0.0,
+    "p90": 2.0,
+    "n": 382
+   },
+   "handover_acc": {
+    "mean": 0.17977423433238154,
+    "median": 0.12804152071475983,
+    "p90": 0.47627994418144215,
+    "n": 314
+   },
+   "hold_tilt": {
+    "mean": 14.818076009592733,
+    "median": 15.050496578216553,
+    "p90": 16.07651557922363,
+    "n": 242
+   },
+   "joint_jerk_arm": {
+    "mean": 5.099190508772153,
+    "median": 5.176516056060791,
+    "p90": 7.269576454162599,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 7.41291633101896,
+    "median": 6.620879517868161,
+    "p90": 13.21717007085681,
+    "n": 242
+   },
+   "near_to_grasp_s": {
+    "mean": 0.8833333333333332,
+    "median": 0.8,
+    "p90": 1.5,
+    "n": 258
+   },
+   "slip_mm": {
+    "mean": 1.447730584162449,
+    "median": 0.6309421733021736,
+    "p90": 3.8013897836208344,
+    "n": 242
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 0.0,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 100.0,
+    "extra_closes": 80.859375,
+    "slip_mm": 92.97797309229479,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 0.0,
+    "handover_acc": 93.98419410125481,
+    "arm_onset_acc": 100.0,
+    "arm_move_far": 99.08898552709495,
+    "base_move_near": 12.010571756062033
+   },
+   "category": {
+    "smoothness": 50.0,
+    "grasp": 95.63955801538248,
+    "coordination": 67.51395856406863
+   },
+   "composite": 71.22803287460445
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o3"
+ },
+ "nominal_o3_cam_vis_gated_s1": {
+  "n": 512,
+  "success": 63,
+  "success_rate": 0.123046875,
+  "ci95": [
+   0.09736754579593225,
+   0.154340730543161
+  ],
+  "collision": 121,
+  "fell_or_tipped": 0,
+  "timeout": 33,
+  "obstacle_collision": 295,
+  "safety": {
+   "bottle_in_view_approach": 0.15170608277382502,
+   "bottle_in_view_approach_ep_mean": 0.18693608045578003,
+   "bottle_in_view_far": 0.11337076538699191,
+   "bottle_in_view_gray": 0.681581878945414,
+   "camera_first_dist_frac": 0.03940356183846844,
+   "bumper_first_dist_frac": 0.9605963614897776,
+   "bumper_first_dist_m_mean": 1.866919755935669,
+   "bumper_first_dist_m_max": 5.688566207885742,
+   "bumper_first_speed_max": 0.24864451587200165,
+   "bumper_first_speed_p99": 0.24858711659908295,
+   "path_m_mean": 1.9435007572174072
+  },
+  "time_to_success_s": 25.799999237060547,
+  "both_active_frac": 0.03351786732673645,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0011332591529935598,
+  "base_active_in_near_true": 0.001702581299468875,
+  "wait_steps_mean": 3.62109375,
+  "est": {
+   "track_xy_far_med_mm": 24.7793048620224,
+   "track_xy_far_p90_mm": 62.719494104385376,
+   "track_xy_gray_med_mm": 1.6930411802604795,
+   "track_xy_gray_p90_mm": 39.71205651760101,
+   "track_xy_near_med_mm": 0.5468240706250072,
+   "track_xy_near_p90_mm": 1.9493033178150654,
+   "d_err_gray_p90_mm": 21.198919042944908,
+   "d_err_near_p90_mm": 0.8305516093969345,
+   "table_xy_med_cm": 87.22508549690247,
+   "table_xy_p90_cm": 263.676118850708,
+   "table_yaw_p90_deg": 39.412462548872604,
+   "bottle_measured_far": 0.06450313329696655,
+   "bottle_measured_gray": 0.6234923005104065,
+   "bottle_measured_near": 0.914383590221405,
+   "bottle_measured_held": 0.9415405988693237,
+   "grasp_det_hit": 0.9573590096286108,
+   "grasp_det_false": 0.0
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.004907949537037906,
+    "median": 0.0,
+    "p90": 0.01918299607932568,
+    "n": 505
+   },
+   "act_jerk_base": {
+    "mean": 0.015384621980328039,
+    "median": 0.009328790009021759,
+    "p90": 0.030935481190681458,
+    "n": 505
+   },
+   "arm_flips": {
+    "mean": 0.21513115407334812,
+    "median": 0.0,
+    "p90": 0.6793650793650798,
+    "n": 505
+   },
+   "arm_move_far": {
+    "mean": 0.03510649259158298,
+    "median": 0.030303030303030304,
+    "p90": 0.06578994775716088,
+    "n": 505
+   },
+   "arm_onset_acc": {
+    "mean": 3.119708158731849,
+    "median": 2.650196075439453,
+    "p90": 5.99304027557373,
+    "n": 133
+   },
+   "base_jerk": {
+    "mean": 1.891131757450576,
+    "median": 1.3288078308105469,
+    "p90": 3.530153322219849,
+    "n": 505
+   },
+   "base_move_near": {
+    "mean": 0.031155249889605333,
+    "median": 0.0,
+    "p90": 0.10777777777777776,
+    "n": 34
+   },
+   "base_rev": {
+    "mean": 0.06279351708166662,
+    "median": 0.0,
+    "p90": 0.19607843137254904,
+    "n": 505
+   },
+   "extra_closes": {
+    "mean": 0.005940594059405941,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 505
+   },
+   "grasp_err_mm": {
+    "mean": 19.488243211526424,
+    "median": 19.21933703124523,
+    "p90": 23.331606574356556,
+    "n": 64
+   },
+   "gray_both": {
+    "mean": 0.41848436410572326,
+    "median": 0.38461538461538464,
+    "p90": 0.7328205128205127,
+    "n": 133
+   },
+   "gray_overlap_s": {
+    "mean": 1.6804511278195489,
+    "median": 1.1,
+    "p90": 3.7599999999999993,
+    "n": 133
+   },
+   "gray_restarts": {
+    "mean": 0.19548872180451127,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 133
+   },
+   "handover_acc": {
+    "mean": 0.13812091986320035,
+    "median": 0.13317611068487167,
+    "p90": 0.2246540635824205,
+    "n": 68
+   },
+   "hold_tilt": {
+    "mean": 17.903986461578853,
+    "median": 17.845918655395508,
+    "p90": 19.1827751159668,
+    "n": 63
+   },
+   "joint_jerk_arm": {
+    "mean": 3.0545855313244434,
+    "median": 2.45259690284729,
+    "p90": 5.748269271850587,
+    "n": 505
+   },
+   "lift_err_mm": {
+    "mean": 8.057775759389477,
+    "median": 7.059201598167419,
+    "p90": 15.627741441130642,
+    "n": 63
+   },
+   "near_to_grasp_s": {
+    "mean": 1.0437500000000002,
+    "median": 0.0,
+    "p90": 3.2500000000000013,
+    "n": 64
+   },
+   "slip_mm": {
+    "mean": 3.196254845649477,
+    "median": 3.2265670597553253,
+    "p90": 4.34381663799286,
+    "n": 63
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 48.64630350240472,
+    "base_rev": 94.48652060605528,
+    "arm_flips": 100.0,
+    "grasp_err_mm": 99.16028394236788,
+    "extra_closes": 99.4059405940594,
+    "slip_mm": 75.49267802153929,
+    "hold_tilt": 87.26463995744372,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 98.82223148397851,
+    "gray_both": 92.01745958682358,
+    "gray_restarts": 80.45112781954887,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 100.0,
+    "arm_move_far": 100.0,
+    "base_move_near": 94.14151884858296
+   },
+   "category": {
+    "smoothness": 90.52213735141,
+    "grasp": 93.35762899989813,
+    "coordination": 94.43501770915923
+   },
+   "composite": 92.68842353570561
+  },
+  "tag": "s2026_cam-nominal_best_fwd-o3_obstonly"
+ },
+ "DR_o0_expert_fwd": {
+  "n": 512,
+  "success": 325,
+  "success_rate": 0.634765625,
+  "ci95": [
+   0.5921980184610391,
+   0.67532596564571
+  ],
+  "collision": 0,
+  "fell_or_tipped": 0,
+  "timeout": 187,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.7569885363695587,
+   "bottle_in_view_approach_ep_mean": 0.7325937151908875,
+   "bottle_in_view_far": 0.7658355091383812,
+   "bottle_in_view_gray": 0.7311692764887415,
+   "camera_first_dist_frac": 0.999817193302295,
+   "bumper_first_dist_frac": 0.00018259340936185558,
+   "bumper_first_dist_m_mean": 0.0004191271145828068,
+   "bumper_first_dist_m_max": 0.0022602854296565056,
+   "bumper_first_speed_max": 0.01715257577598095,
+   "bumper_first_speed_p99": 0.002763062948361039,
+   "path_m_mean": 2.295412063598633
+  },
+  "time_to_success_s": 19.299999237060547,
+  "both_active_frac": 0.18407820165157318,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0,
+  "base_active_in_near_true": 0.0,
+  "wait_steps_mean": 58.376953125,
+  "est": {
+   "track_xy_far_med_mm": 34.3976765871048,
+   "track_xy_far_p90_mm": 2769.0341472625732,
+   "track_xy_gray_med_mm": 8.369381539523602,
+   "track_xy_gray_p90_mm": 26.757588610053062,
+   "track_xy_near_med_mm": 6.2397741712629795,
+   "track_xy_near_p90_mm": 11.33620273321867,
+   "d_err_gray_p90_mm": 14.473183080554008,
+   "d_err_near_p90_mm": 6.942301522940397,
+   "table_xy_med_cm": 2.3022055625915527,
+   "table_xy_p90_cm": 253.5999298095703,
+   "table_yaw_p90_deg": 25.639608068689917,
+   "bottle_measured_far": 0.2696183919906616,
+   "bottle_measured_gray": 0.6677597761154175,
+   "bottle_measured_near": 0.8732944130897522,
+   "bottle_measured_held": 0.9193891286849976,
+   "grasp_det_hit": 0.9565737051792829,
+   "grasp_det_false": 2.1061647442062918e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.9848950863124628,
+    "median": 0.06360446289181709,
+    "p90": 4.028854513168335,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.027180257093846194,
+    "median": 0.02793267834931612,
+    "p90": 0.04388610422611237,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.6148919577520098,
+    "median": 0.15841646276428883,
+    "p90": 6.355555555555555,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03374209263278156,
+    "median": 0.0297029702970297,
+    "p90": 0.06818181818181818,
+    "n": 511
+   },
+   "arm_onset_acc": {
+    "mean": 5.058232330808453,
+    "median": 4.401331424713135,
+    "p90": 6.737520027160644,
+    "n": 459
+   },
+   "base_jerk": {
+    "mean": 0.8706082311172239,
+    "median": 0.8036400079727173,
+    "p90": 1.6241929531097414,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.005709412510968255,
+    "median": 0.0,
+    "p90": 0.004125429377954631,
+    "n": 455
+   },
+   "base_rev": {
+    "mean": 0.0003187305804466247,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 19.243569565447054,
+    "median": 19.355695694684982,
+    "p90": 20.015422627329826,
+    "n": 327
+   },
+   "gray_both": {
+    "mean": 0.7575067733815595,
+    "median": 0.7,
+    "p90": 0.9736842105263158,
+    "n": 459
+   },
+   "gray_overlap_s": {
+    "mean": 4.443355119825709,
+    "median": 3.5,
+    "p90": 8.0,
+    "n": 459
+   },
+   "gray_restarts": {
+    "mean": 0.010893246187363835,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 459
+   },
+   "handover_acc": {
+    "mean": 0.16600706181028388,
+    "median": 0.15567241609096527,
+    "p90": 0.16365578770637512,
+    "n": 455
+   },
+   "hold_tilt": {
+    "mean": 16.3738875096561,
+    "median": 16.48628330230713,
+    "p90": 16.95187473297119,
+    "n": 326
+   },
+   "joint_jerk_arm": {
+    "mean": 22.76339761840063,
+    "median": 8.286786079406738,
+    "p90": 73.60246887207032,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 11.811067021496171,
+    "median": 10.34566294401884,
+    "p90": 21.82439435273409,
+    "n": 326
+   },
+   "near_to_grasp_s": {
+    "mean": 1.1107033639143733,
+    "median": 1.0,
+    "p90": 1.0,
+    "n": 327
+   },
+   "slip_mm": {
+    "mean": 0.6476819023855624,
+    "median": 0.6104325875639915,
+    "p90": 0.9032962843775749,
+    "n": 326
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 0.0,
+    "joint_jerk_arm": 13.681335180980577,
+    "base_jerk": 100.0,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 100.0,
+    "extra_closes": 100.0,
+    "slip_mm": 100.0,
+    "hold_tilt": 98.303279565004,
+    "lift_err_mm": 95.78244326167943,
+    "near_to_grasp_s": 95.53931874209354,
+    "gray_both": 100.0,
+    "gray_restarts": 98.91067538126362,
+    "handover_acc": 98.0247703236107,
+    "arm_onset_acc": 91.27348336496944,
+    "arm_move_far": 100.0,
+    "base_move_near": 99.25090693202613
+   },
+   "category": {
+    "smoothness": 52.28022253016343,
+    "grasp": 98.27084026146282,
+    "coordination": 97.90997266697832
+   },
+   "composite": 82.06586377716268
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o0"
+ },
+ "DR_o0_fwd_route_two_gated_s1": {
+  "n": 512,
+  "success": 447,
+  "success_rate": 0.873046875,
+  "ci95": [
+   0.8414045108494284,
+   0.8991328944315726
+  ],
+  "collision": 0,
+  "fell_or_tipped": 1,
+  "timeout": 64,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.7517635268591222,
+   "bottle_in_view_approach_ep_mean": 0.7273536920547485,
+   "bottle_in_view_far": 0.7636438243742306,
+   "bottle_in_view_gray": 0.7188027910392949,
+   "camera_first_dist_frac": 0.9997917506693502,
+   "bumper_first_dist_frac": 0.00020829358260279556,
+   "bumper_first_dist_m_mean": 0.0004709767526946962,
+   "bumper_first_dist_m_max": 0.015197066590189934,
+   "bumper_first_speed_max": 0.05594809353351593,
+   "bumper_first_speed_p99": 0.008088438771665096,
+   "path_m_mean": 2.261119842529297
+  },
+  "time_to_success_s": 19.399999618530273,
+  "both_active_frac": 0.2473941445350647,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0,
+  "base_active_in_near_true": 0.0,
+  "wait_steps_mean": 58.37890625,
+  "est": {
+   "track_xy_far_med_mm": 34.83019396662712,
+   "track_xy_far_p90_mm": 2771.594762802124,
+   "track_xy_gray_med_mm": 8.3508575335145,
+   "track_xy_gray_p90_mm": 27.243807911872864,
+   "track_xy_near_med_mm": 6.036861799657345,
+   "track_xy_near_p90_mm": 12.401322834193707,
+   "d_err_gray_p90_mm": 14.792917296290398,
+   "d_err_near_p90_mm": 7.8611671924591064,
+   "table_xy_med_cm": 2.8655512258410454,
+   "table_xy_p90_cm": 265.9510612487793,
+   "table_yaw_p90_deg": 30.361287106068467,
+   "bottle_measured_far": 0.25967875123023987,
+   "bottle_measured_gray": 0.6438431143760681,
+   "bottle_measured_near": 0.7010243535041809,
+   "bottle_measured_held": 0.9117380380630493,
+   "grasp_det_hit": 0.9775036284470247,
+   "grasp_det_false": 5.569944579051438e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.11391048547284299,
+    "median": 0.04323227144777775,
+    "p90": 0.4063809871673588,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.021231314052329253,
+    "median": 0.022345745004713535,
+    "p90": 0.0333644837141037,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.9495398973793545,
+    "median": 1.6941019735356546,
+    "p90": 3.9244842129260227,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03469912506693901,
+    "median": 0.030303030303030304,
+    "p90": 0.072224712386075,
+    "n": 509
+   },
+   "arm_onset_acc": {
+    "mean": 6.3437485079360165,
+    "median": 5.903860092163086,
+    "p90": 9.340676116943358,
+    "n": 459
+   },
+   "base_jerk": {
+    "mean": 1.0175551399569287,
+    "median": 0.9569392502307892,
+    "p90": 1.6523439526557924,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.030932455991883174,
+    "median": 0.031754032258064516,
+    "p90": 0.06666666666666667,
+    "n": 162
+   },
+   "base_rev": {
+    "mean": 0.00026041666666666666,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.1015625,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 20.517993307447355,
+    "median": 18.86969618499279,
+    "p90": 31.056951731443405,
+    "n": 451
+   },
+   "gray_both": {
+    "mean": 0.7472947752188551,
+    "median": 0.7207207207207207,
+    "p90": 0.9223931623931625,
+    "n": 459
+   },
+   "gray_overlap_s": {
+    "mean": 4.43921568627451,
+    "median": 3.1,
+    "p90": 8.3,
+    "n": 459
+   },
+   "gray_restarts": {
+    "mean": 0.22657952069716775,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 459
+   },
+   "handover_acc": {
+    "mean": 0.1669205298384709,
+    "median": 0.09829336777329445,
+    "p90": 0.3950818538665771,
+    "n": 454
+   },
+   "hold_tilt": {
+    "mean": 17.000868587026616,
+    "median": 15.68843936920166,
+    "p90": 22.602519226074218,
+    "n": 449
+   },
+   "joint_jerk_arm": {
+    "mean": 10.243914351958665,
+    "median": 7.443898916244507,
+    "p90": 24.354443550109863,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 11.12117920354017,
+    "median": 9.669470600783825,
+    "p90": 20.500179007649418,
+    "n": 449
+   },
+   "near_to_grasp_s": {
+    "mean": 0.8175166297117517,
+    "median": 0.0,
+    "p90": 2.8,
+    "n": 451
+   },
+   "slip_mm": {
+    "mean": 0.6302288839207726,
+    "median": 0.4973597824573517,
+    "p90": 1.0448850691318505,
+    "n": 449
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 68.39287778481561,
+    "joint_jerk_arm": 88.65422684931585,
+    "base_jerk": 95.46495715641264,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 94.01153346276323,
+    "extra_closes": 89.84375,
+    "slip_mm": 100.0,
+    "hold_tilt": 93.7800308266424,
+    "lift_err_mm": 98.08206932153277,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 77.34204793028323,
+    "handover_acc": 97.75667335681158,
+    "arm_onset_acc": 76.3485289098591,
+    "arm_move_far": 100.0,
+    "base_move_near": 94.18625467193775
+   },
+   "category": {
+    "smoothness": 75.41867696509068,
+    "grasp": 95.95289726848974,
+    "coordination": 90.93891747814861
+   },
+   "composite": 87.26172622519772
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o0"
+ },
+ "DR_o0_fwd2_vis_gated_s1": {
+  "n": 512,
+  "success": 304,
+  "success_rate": 0.59375,
+  "ci95": [
+   0.5506626123220859,
+   0.6354410287956527
+  ],
+  "collision": 10,
+  "fell_or_tipped": 12,
+  "timeout": 186,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.784242249557057,
+   "bottle_in_view_approach_ep_mean": 0.7583749294281006,
+   "bottle_in_view_far": 0.8101340033500838,
+   "bottle_in_view_gray": 0.7212995549867659,
+   "camera_first_dist_frac": 0.9992836029981392,
+   "bumper_first_dist_frac": 0.0007163587962488349,
+   "bumper_first_dist_m_mean": 0.0015410555060952902,
+   "bumper_first_dist_m_max": 0.07333564758300781,
+   "bumper_first_speed_max": 0.01414218544960022,
+   "bumper_first_speed_p99": 0.007446733769029379,
+   "path_m_mean": 2.1512341499328613
+  },
+  "time_to_success_s": 20.600000381469727,
+  "both_active_frac": 0.2346031367778778,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0010848959209397435,
+  "base_active_in_near_true": 0.05697823315858841,
+  "wait_steps_mean": 58.376953125,
+  "est": {
+   "track_xy_far_med_mm": 28.590088710188866,
+   "track_xy_far_p90_mm": 2741.7540550231934,
+   "track_xy_gray_med_mm": 8.34800023585558,
+   "track_xy_gray_p90_mm": 25.614269077777863,
+   "track_xy_near_med_mm": 6.8425931967794895,
+   "track_xy_near_p90_mm": 15.01582097262144,
+   "d_err_gray_p90_mm": 13.63571546971798,
+   "d_err_near_p90_mm": 6.244346499443054,
+   "table_xy_med_cm": 2.601023018360138,
+   "table_xy_p90_cm": 264.53051567077637,
+   "table_yaw_p90_deg": 29.192983248537786,
+   "bottle_measured_far": 0.327434778213501,
+   "bottle_measured_gray": 0.6074683666229248,
+   "bottle_measured_near": 0.5778204202651978,
+   "bottle_measured_held": 0.8168842792510986,
+   "grasp_det_hit": 0.9721631744103654,
+   "grasp_det_false": 3.7511347182522715e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.2917095933246845,
+    "median": 0.02283036708831787,
+    "p90": 0.816999626159668,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.09144147117285684,
+    "median": 0.054024429991841316,
+    "p90": 0.2051223829388619,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 2.2544397095845383,
+    "median": 0.5817830817830818,
+    "p90": 7.864444444444445,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.026054817689285907,
+    "median": 0.021518238411277462,
+    "p90": 0.056127270818019534,
+    "n": 506
+   },
+   "arm_onset_acc": {
+    "mean": 5.081144923261837,
+    "median": 4.9465625286102295,
+    "p90": 7.611850547790529,
+    "n": 452
+   },
+   "base_jerk": {
+    "mean": 1.8104702714968262,
+    "median": 1.8268389701843262,
+    "p90": 3.06618549823761,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.11108299300136294,
+    "median": 0.05661881977671451,
+    "p90": 0.25,
+    "n": 184
+   },
+   "base_rev": {
+    "mean": 0.0005530069040697674,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.310546875,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 24.825701976979747,
+    "median": 20.755283534526825,
+    "p90": 41.406890004873276,
+    "n": 394
+   },
+   "gray_both": {
+    "mean": 0.704504483265306,
+    "median": 0.728219696969697,
+    "p90": 0.896551724137931,
+    "n": 452
+   },
+   "gray_overlap_s": {
+    "mean": 4.957300884955751,
+    "median": 3.7,
+    "p90": 8.590000000000003,
+    "n": 452
+   },
+   "gray_restarts": {
+    "mean": 0.47123893805309736,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 452
+   },
+   "handover_acc": {
+    "mean": 0.13346194902108596,
+    "median": 0.07047992944717407,
+    "p90": 0.3038863182067872,
+    "n": 422
+   },
+   "hold_tilt": {
+    "mean": 15.411994224124484,
+    "median": 15.592612743377686,
+    "p90": 16.658227157592773,
+    "n": 360
+   },
+   "joint_jerk_arm": {
+    "mean": 11.337021500585251,
+    "median": 6.440119743347168,
+    "p90": 30.808073997497566,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 12.014837027204017,
+    "median": 11.04374835267663,
+    "p90": 22.115319408476353,
+    "n": 360
+   },
+   "near_to_grasp_s": {
+    "mean": 0.9812182741116752,
+    "median": 0.0,
+    "p90": 2.7,
+    "n": 394
+   },
+   "slip_mm": {
+    "mean": 1.1794807182417975,
+    "median": 0.5138637498021126,
+    "p90": 3.4284405410289773,
+    "n": 360
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 25.08340470280575,
+    "act_jerk_arm": 0.0,
+    "joint_jerk_arm": 82.1081576472796,
+    "base_jerk": 52.96929257796076,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 72.47299011510127,
+    "extra_closes": 68.9453125,
+    "slip_mm": 95.66047979902142,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 95.10320990931994,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 52.876106194690266,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 91.00746617677709,
+    "arm_move_far": 100.0,
+    "base_move_near": 78.0924554157334
+   },
+   "category": {
+    "smoothness": 43.36014248800768,
+    "grasp": 88.69699872057377,
+    "coordination": 86.99600463120014
+   },
+   "composite": 72.31880081236355
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o0"
+ },
+ "DR_o0_fwd2_vis_mono_s1": {
+  "n": 512,
+  "success": 392,
+  "success_rate": 0.765625,
+  "ci95": [
+   0.7270370958383235,
+   0.8002565539952687
+  ],
+  "collision": 13,
+  "fell_or_tipped": 27,
+  "timeout": 80,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.7381434177432965,
+   "bottle_in_view_approach_ep_mean": 0.7166880369186401,
+   "bottle_in_view_far": 0.7647382920110193,
+   "bottle_in_view_gray": 0.6667471625211302,
+   "camera_first_dist_frac": 0.9993729973381322,
+   "bumper_first_dist_frac": 0.0006270094826045675,
+   "bumper_first_dist_m_mean": 0.0014982386492192745,
+   "bumper_first_dist_m_max": 0.03802990913391113,
+   "bumper_first_speed_max": 0.026222247630357742,
+   "bumper_first_speed_p99": 0.011871117167174816,
+   "path_m_mean": 2.3894991874694824
+  },
+  "time_to_success_s": 23.299999237060547,
+  "both_active_frac": 0.39935189485549927,
+  "arm_active_in_far_frac": 0.14748913049697876,
+  "base_active_in_near_frac": 0.25266727805137634,
+  "arm_active_in_far_true": 0.1485113501548767,
+  "base_active_in_near_true": 0.26895201206207275,
+  "wait_steps_mean": 58.341796875,
+  "est": {
+   "track_xy_far_med_mm": 28.751244768500328,
+   "track_xy_far_p90_mm": 2721.405267715454,
+   "track_xy_gray_med_mm": 8.710396476089954,
+   "track_xy_gray_p90_mm": 33.66633132100105,
+   "track_xy_near_med_mm": 6.139513570815325,
+   "track_xy_near_p90_mm": 12.157867662608624,
+   "d_err_gray_p90_mm": 15.366395935416222,
+   "d_err_near_p90_mm": 8.220338262617588,
+   "table_xy_med_cm": 3.2416701316833496,
+   "table_xy_p90_cm": 266.6964530944824,
+   "table_yaw_p90_deg": 30.87359227495444,
+   "bottle_measured_far": 0.30595749616622925,
+   "bottle_measured_gray": 0.6022291779518127,
+   "bottle_measured_near": 0.7801173329353333,
+   "bottle_measured_held": 0.8973011374473572,
+   "grasp_det_hit": 0.969675528151218,
+   "grasp_det_false": 3.899395593682979e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.024364501299146468,
+    "median": 0.01846667379140854,
+    "p90": 0.03936650007963182,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.10158960665171435,
+    "median": 0.07037128135561943,
+    "p90": 0.23304022252559667,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.978487484582603,
+    "median": 0.7811701520055312,
+    "p90": 1.821818181818182,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.04194731178973293,
+    "median": 0.03625065705489224,
+    "p90": 0.0847457627118644,
+    "n": 506
+   },
+   "arm_onset_acc": {
+    "mean": 4.622066491378678,
+    "median": 4.782162427902222,
+    "p90": 6.1087579250335695,
+    "n": 450
+   },
+   "base_jerk": {
+    "mean": 2.1541944580005055,
+    "median": 2.2398868799209595,
+    "p90": 3.3567372560501103,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.3409544216281454,
+    "median": 0.2,
+    "p90": 1.0,
+    "n": 266
+   },
+   "base_rev": {
+    "mean": 0.0019917184379447225,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.0390625,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 24.35109552936582,
+    "median": 20.143344067037106,
+    "p90": 41.193051636219025,
+    "n": 402
+   },
+   "gray_both": {
+    "mean": 0.7876702025931899,
+    "median": 0.7948717948717948,
+    "p90": 0.9411764705882353,
+    "n": 450
+   },
+   "gray_overlap_s": {
+    "mean": 6.137333333333333,
+    "median": 5.9,
+    "p90": 9.4,
+    "n": 450
+   },
+   "gray_restarts": {
+    "mean": 0.6155555555555555,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 450
+   },
+   "handover_acc": {
+    "mean": 0.17580784035859495,
+    "median": 0.1708442121744156,
+    "p90": 0.30789505243301396,
+    "n": 433
+   },
+   "hold_tilt": {
+    "mean": 17.593437655968003,
+    "median": 16.31256103515625,
+    "p90": 23.440682220458985,
+    "n": 395
+   },
+   "joint_jerk_arm": {
+    "mean": 5.818814511963865,
+    "median": 6.005550861358643,
+    "p90": 8.120660305023193,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 13.287413455663792,
+    "median": 11.560228653252125,
+    "p90": 24.741212651133537,
+    "n": 395
+   },
+   "near_to_grasp_s": {
+    "mean": 0.8915422885572138,
+    "median": 0.95,
+    "p90": 1.5,
+    "n": 402
+   },
+   "slip_mm": {
+    "mean": 0.620662472269769,
+    "median": 0.5243644118309021,
+    "p90": 0.7447294890880585,
+    "n": 395
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 11.220191481758874,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 34.54766439085053,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 74.8460223531709,
+    "extra_closes": 96.09375,
+    "slip_mm": 100.0,
+    "hold_tilt": 89.50504169184707,
+    "lift_err_mm": 90.8612884811207,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 38.44444444444445,
+    "handover_acc": 95.14830511629829,
+    "arm_onset_acc": 96.33740663889522,
+    "arm_move_far": 98.69045254068888,
+    "base_move_near": 31.935501699767826
+   },
+   "category": {
+    "smoothness": 57.627975978768234,
+    "grasp": 91.8843504210231,
+    "coordination": 76.75935174001577
+   },
+   "composite": 75.3571197619317
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o0"
+ },
+ "DR_o0_fwd_vis_gated_s1": {
+  "n": 512,
+  "success": 361,
+  "success_rate": 0.705078125,
+  "ci95": [
+   0.664168942483433,
+   0.7429327724616199
+  ],
+  "collision": 10,
+  "fell_or_tipped": 12,
+  "timeout": 129,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.774106193794395,
+   "bottle_in_view_approach_ep_mean": 0.7466307282447815,
+   "bottle_in_view_far": 0.7848783251172152,
+   "bottle_in_view_gray": 0.7489809114166034,
+   "camera_first_dist_frac": 0.9992669328774798,
+   "bumper_first_dist_frac": 0.0007330045428819,
+   "bumper_first_dist_m_mean": 0.0016253991052508354,
+   "bumper_first_dist_m_max": 0.1701560616493225,
+   "bumper_first_speed_max": 0.027545243501663208,
+   "bumper_first_speed_p99": 0.008696848526597023,
+   "path_m_mean": 2.217447519302368
+  },
+  "time_to_success_s": 21.600000381469727,
+  "both_active_frac": 0.24792656302452087,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0012406528694555163,
+  "base_active_in_near_true": 0.05368207022547722,
+  "wait_steps_mean": 58.37890625,
+  "est": {
+   "track_xy_far_med_mm": 30.559077858924866,
+   "track_xy_far_p90_mm": 2741.75763130188,
+   "track_xy_gray_med_mm": 7.840156555175781,
+   "track_xy_gray_p90_mm": 24.12431873381138,
+   "track_xy_near_med_mm": 5.394219420850277,
+   "track_xy_near_p90_mm": 10.715264827013016,
+   "d_err_gray_p90_mm": 12.594327330589294,
+   "d_err_near_p90_mm": 5.3234100341796875,
+   "table_xy_med_cm": 2.722039446234703,
+   "table_xy_p90_cm": 263.6918306350708,
+   "table_yaw_p90_deg": 27.20963291734948,
+   "bottle_measured_far": 0.30218037962913513,
+   "bottle_measured_gray": 0.6528834700584412,
+   "bottle_measured_near": 0.7256125211715698,
+   "bottle_measured_held": 0.8655269742012024,
+   "grasp_det_hit": 0.9749675646798444,
+   "grasp_det_false": 2.3404587299110624e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.09509129132417726,
+    "median": 0.02330993488430977,
+    "p90": 0.26825701892375986,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.08963143356822911,
+    "median": 0.06355622410774231,
+    "p90": 0.182846836745739,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.5029418934619576,
+    "median": 0.5649717514124294,
+    "p90": 4.2602898550724655,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.02925724330295317,
+    "median": 0.024242424242424242,
+    "p90": 0.0625,
+    "n": 505
+   },
+   "arm_onset_acc": {
+    "mean": 4.815999954087394,
+    "median": 4.806694984436035,
+    "p90": 6.363069915771485,
+    "n": 455
+   },
+   "base_jerk": {
+    "mean": 1.870404672731579,
+    "median": 1.9202349185943604,
+    "p90": 2.923087763786316,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.12832593064512648,
+    "median": 0.1,
+    "p90": 0.25,
+    "n": 176
+   },
+   "base_rev": {
+    "mean": 0.00026041666666666666,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.509765625,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 24.416869359598483,
+    "median": 20.941948518157005,
+    "p90": 39.7659070789814,
+    "n": 389
+   },
+   "gray_both": {
+    "mean": 0.7270878423524102,
+    "median": 0.7380952380952381,
+    "p90": 0.9055014895729891,
+    "n": 455
+   },
+   "gray_overlap_s": {
+    "mean": 5.166153846153846,
+    "median": 4.3,
+    "p90": 8.5,
+    "n": 455
+   },
+   "gray_restarts": {
+    "mean": 0.5032967032967033,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 455
+   },
+   "handover_acc": {
+    "mean": 0.1432432171454623,
+    "median": 0.08197223395109177,
+    "p90": 0.30608717203140257,
+    "n": 414
+   },
+   "hold_tilt": {
+    "mean": 16.761149449210055,
+    "median": 15.831164360046387,
+    "p90": 23.53832664489746,
+    "n": 379
+   },
+   "joint_jerk_arm": {
+    "mean": 7.933753292643814,
+    "median": 6.358518600463867,
+    "p90": 17.68157272338868,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 13.500592248983642,
+    "median": 11.79321389645338,
+    "p90": 25.67309960722923,
+    "n": 379
+   },
+   "near_to_grasp_s": {
+    "mean": 0.5976863753213367,
+    "median": 0.0,
+    "p90": 1.5,
+    "n": 389
+   },
+   "slip_mm": {
+    "mean": 0.7716298157393461,
+    "median": 0.5058180540800095,
+    "p90": 1.0943420231342313,
+    "n": 379
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 27.556069489686585,
+    "act_jerk_arm": 81.87522113983175,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 49.7571553513246,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 74.51715320200759,
+    "extra_closes": 49.0234375,
+    "slip_mm": 99.73900105960973,
+    "hold_tilt": 95.50944392510043,
+    "lift_err_mm": 90.15069250338786,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 49.67032967032967,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 94.08582229499613,
+    "arm_move_far": 100.0,
+    "base_move_near": 74.63016573708585
+   },
+   "category": {
+    "smoothness": 59.864740996807164,
+    "grasp": 84.82328803168427,
+    "coordination": 86.3977196170686
+   },
+   "composite": 76.56012604509257
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o0"
+ },
+ "DR_o0_fwd_vis_mono_s1": {
+  "n": 512,
+  "success": 297,
+  "success_rate": 0.580078125,
+  "ci95": [
+   0.5368858484378707,
+   0.6220776783501976
+  ],
+  "collision": 19,
+  "fell_or_tipped": 77,
+  "timeout": 119,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.7750905204379881,
+   "bottle_in_view_approach_ep_mean": 0.7517938613891602,
+   "bottle_in_view_far": 0.7942012507106311,
+   "bottle_in_view_gray": 0.7171404446946242,
+   "camera_first_dist_frac": 0.9988338870326421,
+   "bumper_first_dist_frac": 0.0011661343489237266,
+   "bumper_first_dist_m_mean": 0.0025396812707185745,
+   "bumper_first_dist_m_max": 0.0995720624923706,
+   "bumper_first_speed_max": 0.012582367286086082,
+   "bumper_first_speed_p99": 0.011178300715982914,
+   "path_m_mean": 2.177863359451294
+  },
+  "time_to_success_s": 21.5,
+  "both_active_frac": 0.5255134701728821,
+  "arm_active_in_far_frac": 0.30002596974372864,
+  "base_active_in_near_frac": 0.4548932611942291,
+  "arm_active_in_far_true": 0.3005542755126953,
+  "base_active_in_near_true": 0.45155519247055054,
+  "wait_steps_mean": 58.37890625,
+  "est": {
+   "track_xy_far_med_mm": 31.4154215157032,
+   "track_xy_far_p90_mm": 2741.743326187134,
+   "track_xy_gray_med_mm": 8.505885489284992,
+   "track_xy_gray_p90_mm": 29.396919533610344,
+   "track_xy_near_med_mm": 6.050626281648874,
+   "track_xy_near_p90_mm": 12.616594322025776,
+   "d_err_gray_p90_mm": 14.676839113235474,
+   "d_err_near_p90_mm": 8.048400282859802,
+   "table_xy_med_cm": 2.8023671358823776,
+   "table_xy_p90_cm": 265.4196500778198,
+   "table_yaw_p90_deg": 28.481106782293207,
+   "bottle_measured_far": 0.3080537021160126,
+   "bottle_measured_gray": 0.6465102434158325,
+   "bottle_measured_near": 0.8062060475349426,
+   "bottle_measured_held": 0.9009019136428833,
+   "grasp_det_hit": 0.9745328066969287,
+   "grasp_det_false": 4.0412204485754696e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.07877963701957214,
+    "median": 0.022968207485973835,
+    "p90": 0.23762674778699877,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.11028333669673884,
+    "median": 0.07436707243323326,
+    "p90": 0.22650374770164516,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.5065751161768892,
+    "median": 1.0305788982259572,
+    "p90": 3.220000000000001,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03464336864098408,
+    "median": 0.02962962962962963,
+    "p90": 0.07423750131013522,
+    "n": 505
+   },
+   "arm_onset_acc": {
+    "mean": 4.655414546287693,
+    "median": 4.264285087585449,
+    "p90": 7.027379608154297,
+    "n": 452
+   },
+   "base_jerk": {
+    "mean": 2.180125778722564,
+    "median": 2.188374876976013,
+    "p90": 3.394994282722473,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.552492824838948,
+    "median": 0.5,
+    "p90": 1.0,
+    "n": 327
+   },
+   "base_rev": {
+    "mean": 0.002095008987579054,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.111328125,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 19.613479725031365,
+    "median": 16.730882227420807,
+    "p90": 35.99557653069496,
+    "n": 346
+   },
+   "gray_both": {
+    "mean": 0.7717314791561541,
+    "median": 0.7867224020136642,
+    "p90": 0.9266194597429847,
+    "n": 452
+   },
+   "gray_overlap_s": {
+    "mean": 5.572345132743362,
+    "median": 4.85,
+    "p90": 9.2,
+    "n": 452
+   },
+   "gray_restarts": {
+    "mean": 1.6969026548672566,
+    "median": 0.0,
+    "p90": 5.0,
+    "n": 452
+   },
+   "handover_acc": {
+    "mean": 0.20935456063200203,
+    "median": 0.1688784509897232,
+    "p90": 0.4249595105648041,
+    "n": 421
+   },
+   "hold_tilt": {
+    "mean": 15.283912350581243,
+    "median": 15.259831428527832,
+    "p90": 16.61769828796387,
+    "n": 325
+   },
+   "joint_jerk_arm": {
+    "mean": 7.750401620534831,
+    "median": 6.553373336791992,
+    "p90": 15.474897480010991,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 10.416775478157573,
+    "median": 8.776530623435974,
+    "p90": 20.006873458623886,
+    "n": 325
+   },
+   "near_to_grasp_s": {
+    "mean": 1.2473988439306358,
+    "median": 1.1,
+    "p90": 2.3,
+    "n": 346
+   },
+   "slip_mm": {
+    "mean": 0.9795255600832976,
+    "median": 0.5082264542579651,
+    "p90": 2.9733112081885342,
+    "n": 325
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 93.5611266194033,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 33.15789559511477,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 98.53410137484317,
+    "extra_closes": 88.8671875,
+    "slip_mm": 97.66003737927916,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 100.0,
+    "near_to_grasp_s": 88.83675285343422,
+    "gray_both": 100.0,
+    "gray_restarts": 0.0,
+    "handover_acc": 85.30255937168843,
+    "arm_onset_acc": 95.95023282534143,
+    "arm_move_far": 100.0,
+    "base_move_near": 0.0
+   },
+   "category": {
+    "smoothness": 54.453170369086344,
+    "grasp": 95.64967985125942,
+    "coordination": 63.54213203283831
+   },
+   "composite": 71.59863718697251
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o0"
+ },
+ "DR_o0_cam_vis_gated_s1": {
+  "n": 512,
+  "success": 369,
+  "success_rate": 0.720703125,
+  "ci95": [
+   0.6803069598849353,
+   0.7578120285797406
+  ],
+  "collision": 60,
+  "fell_or_tipped": 0,
+  "timeout": 83,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.47087517436772747,
+   "bottle_in_view_approach_ep_mean": 0.4495467245578766,
+   "bottle_in_view_far": 0.3789297031354236,
+   "bottle_in_view_gray": 0.9236692161593347,
+   "camera_first_dist_frac": 0.1553250699810132,
+   "bumper_first_dist_frac": 0.8446748496118479,
+   "bumper_first_dist_m_mean": 1.8784356117248535,
+   "bumper_first_dist_m_max": 8.289389610290527,
+   "bumper_first_speed_max": 0.24866127967834473,
+   "bumper_first_speed_p99": 0.24858608841896057,
+   "path_m_mean": 2.2238564491271973
+  },
+  "time_to_success_s": 21.700000762939453,
+  "both_active_frac": 0.13932999968528748,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0038441536016762257,
+  "base_active_in_near_true": 0.03980119526386261,
+  "wait_steps_mean": 52.48828125,
+  "est": {
+   "track_xy_far_med_mm": 49.674250185489655,
+   "track_xy_far_p90_mm": 2721.393585205078,
+   "track_xy_gray_med_mm": 7.927651517093182,
+   "track_xy_gray_p90_mm": 55.441081523895264,
+   "track_xy_near_med_mm": 5.510891787707806,
+   "track_xy_near_p90_mm": 10.730094276368618,
+   "d_err_gray_p90_mm": 15.428349375724792,
+   "d_err_near_p90_mm": 5.117648281157017,
+   "table_xy_med_cm": 5.052945017814636,
+   "table_xy_p90_cm": 273.11508655548096,
+   "table_yaw_p90_deg": 31.267291208903146,
+   "bottle_measured_far": 0.07395555824041367,
+   "bottle_measured_gray": 0.7900130748748779,
+   "bottle_measured_near": 0.7795227766036987,
+   "bottle_measured_held": 0.9279999732971191,
+   "grasp_det_hit": 0.9398857142857143,
+   "grasp_det_false": 2.4496995035275672e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.09678633776439569,
+    "median": 0.031118283979594707,
+    "p90": 0.3048264056444168,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.007933108333816108,
+    "median": 0.005898678442463279,
+    "p90": 0.012661864701658488,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.8137911079349922,
+    "median": 1.0941386815920398,
+    "p90": 3.7371686108165436,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.025782880095403495,
+    "median": 0.023809523809523808,
+    "p90": 0.049043666546373155,
+    "n": 497
+   },
+   "arm_onset_acc": {
+    "mean": 4.016220307282457,
+    "median": 4.1723551750183105,
+    "p90": 6.161050033569336,
+    "n": 429
+   },
+   "base_jerk": {
+    "mean": 0.7779556889103763,
+    "median": 0.7568855285644531,
+    "p90": 1.2302409887313848,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.1383248189077346,
+    "median": 0.1111111111111111,
+    "p90": 0.26969696969696966,
+    "n": 226
+   },
+   "base_rev": {
+    "mean": 0.04606368424023337,
+    "median": 0.044543650793650795,
+    "p90": 0.08976689478186486,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 23.6165659716303,
+    "median": 21.12646773457527,
+    "p90": 35.60932092368603,
+    "n": 374
+   },
+   "gray_both": {
+    "mean": 0.34196145405738515,
+    "median": 0.2972972972972973,
+    "p90": 0.6201379310344828,
+    "n": 429
+   },
+   "gray_overlap_s": {
+    "mean": 1.3303030303030303,
+    "median": 1.1,
+    "p90": 2.3,
+    "n": 429
+   },
+   "gray_restarts": {
+    "mean": 0.13286713286713286,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 429
+   },
+   "handover_acc": {
+    "mean": 0.12502190052425327,
+    "median": 0.13885951042175293,
+    "p90": 0.2159433364868164,
+    "n": 381
+   },
+   "hold_tilt": {
+    "mean": 19.70125851107027,
+    "median": 19.076377868652344,
+    "p90": 23.195278930664063,
+    "n": 373
+   },
+   "joint_jerk_arm": {
+    "mean": 7.976470525274635,
+    "median": 6.483665943145752,
+    "p90": 18.35155868530274,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 12.031721535148773,
+    "median": 11.466830968856812,
+    "p90": 20.00505104660988,
+    "n": 373
+   },
+   "near_to_grasp_s": {
+    "mean": 1.467379679144385,
+    "median": 1.05,
+    "p90": 2.6,
+    "n": 374
+   },
+   "slip_mm": {
+    "mean": 2.295957715937184,
+    "median": 2.284431830048561,
+    "p90": 4.20231893658638,
+    "n": 373
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 80.660865310927,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 100.0,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 78.5186701418485,
+    "extra_closes": 100.0,
+    "slip_mm": 84.49567632765714,
+    "hold_tilt": 74.29852531097177,
+    "lift_err_mm": 95.04692821617076,
+    "near_to_grasp_s": 78.05047051193287,
+    "gray_both": 75.19139776277851,
+    "gray_restarts": 86.7132867132867,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 100.0,
+    "arm_move_far": 100.0,
+    "base_move_near": 72.62244243930432
+   },
+   "category": {
+    "smoothness": 80.11014421848783,
+    "grasp": 85.06837841809683,
+    "coordination": 89.08785448589492
+   },
+   "composite": 84.5388392685731
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o0_obstonly"
+ },
+ "DR_o3_expert_fwd": {
+  "n": 512,
+  "success": 297,
+  "success_rate": 0.580078125,
+  "ci95": [
+   0.5368858484378707,
+   0.6220776783501976
+  ],
+  "collision": 0,
+  "fell_or_tipped": 0,
+  "timeout": 215,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.7169973214352332,
+   "bottle_in_view_approach_ep_mean": 0.6795438528060913,
+   "bottle_in_view_far": 0.7338671116903085,
+   "bottle_in_view_gray": 0.6512460717678872,
+   "camera_first_dist_frac": 0.9998706026493165,
+   "bumper_first_dist_frac": 0.0001293329798813227,
+   "bumper_first_dist_m_mean": 0.0003927183570340276,
+   "bumper_first_dist_m_max": 0.0030084126628935337,
+   "bumper_first_speed_max": 0.01626235991716385,
+   "bumper_first_speed_p99": 0.005763447377830744,
+   "path_m_mean": 3.0364904403686523
+  },
+  "time_to_success_s": 25.200000762939453,
+  "both_active_frac": 0.16342762112617493,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0,
+  "base_active_in_near_true": 0.0,
+  "wait_steps_mean": 89.892578125,
+  "est": {
+   "track_xy_far_med_mm": 50.00723898410797,
+   "track_xy_far_p90_mm": 2838.315486907959,
+   "track_xy_gray_med_mm": 8.888356387615204,
+   "track_xy_gray_p90_mm": 32.66366571187973,
+   "track_xy_near_med_mm": 6.036370061337948,
+   "track_xy_near_p90_mm": 10.838868096470833,
+   "d_err_gray_p90_mm": 16.620788723230362,
+   "d_err_near_p90_mm": 7.354866713285446,
+   "table_xy_med_cm": 46.74850106239319,
+   "table_xy_p90_cm": 155.34974336624146,
+   "table_yaw_p90_deg": 37.48404742917871,
+   "bottle_measured_far": 0.20888929069042206,
+   "bottle_measured_gray": 0.5969039797782898,
+   "bottle_measured_near": 0.8693232536315918,
+   "bottle_measured_held": 0.8969548940658569,
+   "grasp_det_hit": 0.9567037090489248,
+   "grasp_det_false": 3.0321223036852415e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.7498688214418507,
+    "median": 0.05313432402908802,
+    "p90": 3.340788292884827,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.025821362335591402,
+    "median": 0.026978731155395508,
+    "p90": 0.04193932116031648,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.2403585535969333,
+    "median": 0.12725358954982185,
+    "p90": 5.4222222222222225,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03195068143015315,
+    "median": 0.031180555555555555,
+    "p90": 0.06075673865729115,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 5.197363087269062,
+    "median": 4.580121755599976,
+    "p90": 6.768304824829102,
+    "n": 426
+   },
+   "base_jerk": {
+    "mean": 0.9706251468485498,
+    "median": 0.8769832849502563,
+    "p90": 1.8953884243965156,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.009382963305492464,
+    "median": 0.0,
+    "p90": 0.005494505494505495,
+    "n": 419
+   },
+   "base_rev": {
+    "mean": 0.0004011898582053761,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 19.171798932366073,
+    "median": 19.346601329743862,
+    "p90": 20.004458911716938,
+    "n": 300
+   },
+   "gray_both": {
+    "mean": 0.7654940551846157,
+    "median": 0.7261715933669791,
+    "p90": 0.9736842105263158,
+    "n": 426
+   },
+   "gray_overlap_s": {
+    "mean": 5.024413145539906,
+    "median": 4.6,
+    "p90": 8.149999999999999,
+    "n": 426
+   },
+   "gray_restarts": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 426
+   },
+   "handover_acc": {
+    "mean": 0.17648158133739517,
+    "median": 0.15571582317352295,
+    "p90": 0.16375521272420884,
+    "n": 420
+   },
+   "hold_tilt": {
+    "mean": 16.328231808333893,
+    "median": 16.457643508911133,
+    "p90": 16.95557060241699,
+    "n": 299
+   },
+   "joint_jerk_arm": {
+    "mean": 19.249232348331134,
+    "median": 7.481320858001709,
+    "p90": 66.38912353515624,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 11.702846345198918,
+    "median": 10.445577092468739,
+    "p90": 21.968763321638107,
+    "n": 299
+   },
+   "near_to_grasp_s": {
+    "mean": 1.2096666666666667,
+    "median": 1.0,
+    "p90": 1.0,
+    "n": 300
+   },
+   "slip_mm": {
+    "mean": 0.6331565480735339,
+    "median": 0.6045084446668625,
+    "p90": 0.8324392139911649,
+    "n": 299
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 0.0,
+    "joint_jerk_arm": 34.7259043928554,
+    "base_jerk": 97.98013332908778,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 100.0,
+    "extra_closes": 100.0,
+    "slip_mm": 100.0,
+    "hold_tilt": 98.63265488566086,
+    "lift_err_mm": 96.14317884933695,
+    "near_to_grasp_s": 90.68686819158759,
+    "gray_both": 100.0,
+    "gray_restarts": 100.0,
+    "handover_acc": 94.95056649025891,
+    "arm_onset_acc": 89.65816319986693,
+    "arm_move_far": 100.0,
+    "base_move_near": 98.51327757543741
+   },
+   "category": {
+    "smoothness": 55.45100628699053,
+    "grasp": 97.57711698776423,
+    "coordination": 97.18700121092719
+   },
+   "composite": 82.71594350944233
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o3"
+ },
+ "DR_o3_fwd_route_two_gated_s1": {
+  "n": 512,
+  "success": 386,
+  "success_rate": 0.75390625,
+  "ci95": [
+   0.7147960599531066,
+   0.7892346347407685
+  ],
+  "collision": 0,
+  "fell_or_tipped": 15,
+  "timeout": 111,
+  "obstacle_collision": 0,
+  "safety": {
+   "bottle_in_view_approach": 0.710924320222774,
+   "bottle_in_view_approach_ep_mean": 0.6701093316078186,
+   "bottle_in_view_far": 0.7297738444555567,
+   "bottle_in_view_gray": 0.6437789876991329,
+   "camera_first_dist_frac": 0.9992000776411528,
+   "bumper_first_dist_frac": 0.0007999116906594559,
+   "bumper_first_dist_m_mean": 0.002409187611192465,
+   "bumper_first_dist_m_max": 0.1618717461824417,
+   "bumper_first_speed_max": 0.05241107568144798,
+   "bumper_first_speed_p99": 0.014697288163006306,
+   "path_m_mean": 3.01181697845459
+  },
+  "time_to_success_s": 24.799999237060547,
+  "both_active_frac": 0.2139454185962677,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0,
+  "base_active_in_near_true": 0.0,
+  "wait_steps_mean": 89.548828125,
+  "est": {
+   "track_xy_far_med_mm": 49.130089581012726,
+   "track_xy_far_p90_mm": 2838.3190631866455,
+   "track_xy_gray_med_mm": 8.8229700922966,
+   "track_xy_gray_p90_mm": 32.331403344869614,
+   "track_xy_near_med_mm": 5.995467305183411,
+   "track_xy_near_p90_mm": 32.53612667322159,
+   "d_err_gray_p90_mm": 16.47115871310234,
+   "d_err_near_p90_mm": 10.957544669508934,
+   "table_xy_med_cm": 54.61015701293945,
+   "table_xy_p90_cm": 181.1047911643982,
+   "table_yaw_p90_deg": 38.41825679819096,
+   "bottle_measured_far": 0.2034267783164978,
+   "bottle_measured_gray": 0.5770742297172546,
+   "bottle_measured_near": 0.6394914388656616,
+   "bottle_measured_held": 0.8459330797195435,
+   "grasp_det_hit": 0.9519097565802493,
+   "grasp_det_false": 3.5304252044116195e-05
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.070831222824566,
+    "median": 0.03369731642305851,
+    "p90": 0.17602635174989703,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.019956487688887137,
+    "median": 0.02120650466531515,
+    "p90": 0.03174629919230938,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.5584171667975069,
+    "median": 1.2865726227795193,
+    "p90": 3.069880583812472,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03341506923566974,
+    "median": 0.032922368242785535,
+    "p90": 0.06626191488069942,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 6.171290875320703,
+    "median": 6.002210855484009,
+    "p90": 9.390932083129883,
+    "n": 426
+   },
+   "base_jerk": {
+    "mean": 1.048842137568877,
+    "median": 0.967638373374939,
+    "p90": 1.976095449924469,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.033892625598640855,
+    "median": 0.030303030303030304,
+    "p90": 0.07692307692307693,
+    "n": 193
+   },
+   "base_rev": {
+    "mean": 0.002952043432569635,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.17578125,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 23.432923516596826,
+    "median": 21.846354007720947,
+    "p90": 36.9480662047863,
+    "n": 391
+   },
+   "gray_both": {
+    "mean": 0.7664589560383278,
+    "median": 0.7525817097838816,
+    "p90": 0.9310344827586207,
+    "n": 426
+   },
+   "gray_overlap_s": {
+    "mean": 5.257981220657277,
+    "median": 4.2,
+    "p90": 8.5,
+    "n": 426
+   },
+   "gray_restarts": {
+    "mean": 0.971830985915493,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 426
+   },
+   "handover_acc": {
+    "mean": 0.24179608227052068,
+    "median": 0.22566093504428864,
+    "p90": 0.49990737438201904,
+    "n": 409
+   },
+   "hold_tilt": {
+    "mean": 17.61517741753883,
+    "median": 16.303658485412598,
+    "p90": 23.725583267211913,
+    "n": 388
+   },
+   "joint_jerk_arm": {
+    "mean": 8.359528629604029,
+    "median": 6.963433027267456,
+    "p90": 18.245853614807128,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 13.0897226142421,
+    "median": 11.730317492038012,
+    "p90": 25.41278935968876,
+    "n": 388
+   },
+   "near_to_grasp_s": {
+    "mean": 0.7895140664961638,
+    "median": 0.0,
+    "p90": 1.8,
+    "n": 391
+   },
+   "slip_mm": {
+    "mean": 0.9681749626869317,
+    "median": 0.6168652325868607,
+    "p90": 2.449419535696507,
+    "n": 388
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 99.25548571142396,
+    "joint_jerk_arm": 99.93886564923679,
+    "base_jerk": 93.78815505830906,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 79.43688241701588,
+    "extra_closes": 82.421875,
+    "slip_mm": 97.77354369376177,
+    "hold_tilt": 89.3482038658796,
+    "lift_err_mm": 91.52025795252634,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 2.8169014084507005,
+    "handover_acc": 75.78118228868593,
+    "arm_onset_acc": 78.35077700133863,
+    "arm_move_far": 100.0,
+    "base_move_near": 93.59186844331097
+   },
+   "category": {
+    "smoothness": 82.16375106982831,
+    "grasp": 90.08346048819726,
+    "coordination": 75.09012152363105
+   },
+   "composite": 82.81356050239826
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o3"
+ },
+ "DR_o3_fwd2_vis_gated_s1": {
+  "n": 512,
+  "success": 181,
+  "success_rate": 0.353515625,
+  "ci95": [
+   0.3133366706089337,
+   0.3958763901445999
+  ],
+  "collision": 40,
+  "fell_or_tipped": 10,
+  "timeout": 191,
+  "obstacle_collision": 90,
+  "safety": {
+   "bottle_in_view_approach": 0.7798806406517219,
+   "bottle_in_view_approach_ep_mean": 0.7630264759063721,
+   "bottle_in_view_far": 0.8180901201718231,
+   "bottle_in_view_gray": 0.6103329860709187,
+   "camera_first_dist_frac": 0.9970517346119759,
+   "bumper_first_dist_frac": 0.002948019010776931,
+   "bumper_first_dist_m_mean": 0.006051034666597843,
+   "bumper_first_dist_m_max": 0.26618048548698425,
+   "bumper_first_speed_max": 0.0165691040456295,
+   "bumper_first_speed_p99": 0.012251459062099457,
+   "path_m_mean": 2.0525765419006348
+  },
+  "time_to_success_s": 24.5,
+  "both_active_frac": 0.15649497509002686,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0021210741251707077,
+  "base_active_in_near_true": 0.028095321729779243,
+  "wait_steps_mean": 89.548828125,
+  "est": {
+   "track_xy_far_med_mm": 38.339100778102875,
+   "track_xy_far_p90_mm": 2827.174186706543,
+   "track_xy_gray_med_mm": 9.049809537827969,
+   "track_xy_gray_p90_mm": 33.103205263614655,
+   "track_xy_near_med_mm": 7.008060812950134,
+   "track_xy_near_p90_mm": 16.26681350171566,
+   "d_err_gray_p90_mm": 17.06673949956894,
+   "d_err_near_p90_mm": 5.855774972587824,
+   "table_xy_med_cm": 4.384477436542511,
+   "table_xy_p90_cm": 272.68872261047363,
+   "table_yaw_p90_deg": 31.055760250307852,
+   "bottle_measured_far": 0.26461276412010193,
+   "bottle_measured_gray": 0.5329803228378296,
+   "bottle_measured_near": 0.6364254951477051,
+   "bottle_measured_held": 0.8608845472335815,
+   "grasp_det_hit": 0.97230571060541,
+   "grasp_det_false": 0.0
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.12375264593619617,
+    "median": 0.010431766975671053,
+    "p90": 0.32541948556900074,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.21890417389840877,
+    "median": 0.1280393972992897,
+    "p90": 0.5515119135379792,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.133216643005243,
+    "median": 0.29061272637096014,
+    "p90": 4.133333333333341,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.020051947160621565,
+    "median": 0.015094554568238779,
+    "p90": 0.04597114707952146,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 4.890181464876776,
+    "median": 4.75117301940918,
+    "p90": 7.6837592124938965,
+    "n": 311
+   },
+   "base_jerk": {
+    "mean": 2.409770094405851,
+    "median": 2.4958194494247437,
+    "p90": 4.271511507034302,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.09568167558766515,
+    "median": 0.06451612903225806,
+    "p90": 0.25,
+    "n": 117
+   },
+   "base_rev": {
+    "mean": 0.005746890666148038,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.724609375,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 24.3231663292466,
+    "median": 20.647762343287468,
+    "p90": 38.18298578262329,
+    "n": 223
+   },
+   "gray_both": {
+    "mean": 0.7203050172861784,
+    "median": 0.7553191489361702,
+    "p90": 0.9032258064516129,
+    "n": 311
+   },
+   "gray_overlap_s": {
+    "mean": 5.583279742765273,
+    "median": 4.8,
+    "p90": 8.9,
+    "n": 311
+   },
+   "gray_restarts": {
+    "mean": 0.7395498392282959,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 311
+   },
+   "handover_acc": {
+    "mean": 0.16641681996824512,
+    "median": 0.12220948934555054,
+    "p90": 0.3722371220588685,
+    "n": 237
+   },
+   "hold_tilt": {
+    "mean": 16.098096647716705,
+    "median": 15.691415309906006,
+    "p90": 20.205539321899415,
+    "n": 210
+   },
+   "joint_jerk_arm": {
+    "mean": 6.794547548837727,
+    "median": 4.8541178703308105,
+    "p90": 17.78516788482667,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 12.649070010298775,
+    "median": 11.14767324179411,
+    "p90": 24.224465154111385,
+    "n": 210
+   },
+   "near_to_grasp_s": {
+    "mean": 0.9031531531531531,
+    "median": 0.05,
+    "p90": 2.7,
+    "n": 222
+   },
+   "slip_mm": {
+    "mean": 1.1633128127349275,
+    "median": 0.5575614050030708,
+    "p90": 2.8154401108622547,
+    "n": 210
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 61.3418114281034,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 20.85028860989729,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 74.985668353767,
+    "extra_closes": 27.5390625,
+    "slip_mm": 95.82215933912875,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 92.98909996567075,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 26.045016077170413,
+    "handover_acc": 97.90450895060061,
+    "arm_onset_acc": 93.2245685125531,
+    "arm_move_far": 100.0,
+    "base_move_near": 81.18495759956555
+   },
+   "category": {
+    "smoothness": 47.03201667300012,
+    "grasp": 81.8893316930944,
+    "coordination": 83.05984185664828
+   },
+   "composite": 70.04042448512757
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o3"
+ },
+ "DR_o3_fwd2_vis_mono_s1": {
+  "n": 512,
+  "success": 236,
+  "success_rate": 0.4609375,
+  "ci95": [
+   0.41821058769004543,
+   0.5042462285108968
+  ],
+  "collision": 37,
+  "fell_or_tipped": 25,
+  "timeout": 143,
+  "obstacle_collision": 71,
+  "safety": {
+   "bottle_in_view_approach": 0.7734202386212992,
+   "bottle_in_view_approach_ep_mean": 0.7592018842697144,
+   "bottle_in_view_far": 0.8154514354708882,
+   "bottle_in_view_gray": 0.5773623279098874,
+   "camera_first_dist_frac": 0.9981896742681519,
+   "bumper_first_dist_frac": 0.0018103702236849525,
+   "bumper_first_dist_m_mean": 0.004187448415905237,
+   "bumper_first_dist_m_max": 0.15024273097515106,
+   "bumper_first_speed_max": 0.06018253043293953,
+   "bumper_first_speed_p99": 0.01356362272053957,
+   "path_m_mean": 2.3130342960357666
+  },
+  "time_to_success_s": 26.200000762939453,
+  "both_active_frac": 0.3866782784461975,
+  "arm_active_in_far_frac": 0.23152555525302887,
+  "base_active_in_near_frac": 0.19130900502204895,
+  "arm_active_in_far_true": 0.23246942460536957,
+  "base_active_in_near_true": 0.20311161875724792,
+  "wait_steps_mean": 89.892578125,
+  "est": {
+   "track_xy_far_med_mm": 36.63398325443268,
+   "track_xy_far_p90_mm": 2811.9146823883057,
+   "track_xy_gray_med_mm": 8.61426629126072,
+   "track_xy_gray_p90_mm": 33.65741670131683,
+   "track_xy_near_med_mm": 6.905281916260719,
+   "track_xy_near_p90_mm": 12.634494341909885,
+   "d_err_gray_p90_mm": 16.1144882440567,
+   "d_err_near_p90_mm": 8.582728914916515,
+   "table_xy_med_cm": 5.187109857797623,
+   "table_xy_p90_cm": 273.0668783187866,
+   "table_yaw_p90_deg": 32.057390416617295,
+   "bottle_measured_far": 0.26670461893081665,
+   "bottle_measured_gray": 0.5325208902359009,
+   "bottle_measured_near": 0.7761882543563843,
+   "bottle_measured_held": 0.9159078598022461,
+   "grasp_det_hit": 0.9614354579539368,
+   "grasp_det_false": 0.0
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.01951578654990449,
+    "median": 0.011422264855355024,
+    "p90": 0.03081881012767559,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.16893963860638905,
+    "median": 0.11732855066657066,
+    "p90": 0.36146847307682056,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.7409653852064797,
+    "median": 0.5677788523533205,
+    "p90": 1.7862266857962705,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.028520626462953266,
+    "median": 0.0242918961447679,
+    "p90": 0.06273535564853557,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 4.607355898691833,
+    "median": 4.745497226715088,
+    "p90": 6.211499929428101,
+    "n": 326
+   },
+   "base_jerk": {
+    "mean": 2.467147462302826,
+    "median": 2.671582579612732,
+    "p90": 3.9640340089797985,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.4237384587772084,
+    "median": 0.26969696969696966,
+    "p90": 1.0,
+    "n": 166
+   },
+   "base_rev": {
+    "mean": 0.005704062443388368,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.138671875,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 24.852266771779433,
+    "median": 19.941953010857105,
+    "p90": 42.33718477189541,
+    "n": 246
+   },
+   "gray_both": {
+    "mean": 0.7769732784852101,
+    "median": 0.8025073518031265,
+    "p90": 0.9354838709677419,
+    "n": 326
+   },
+   "gray_overlap_s": {
+    "mean": 6.604601226993866,
+    "median": 6.7,
+    "p90": 10.5,
+    "n": 326
+   },
+   "gray_restarts": {
+    "mean": 0.8773006134969326,
+    "median": 0.0,
+    "p90": 2.0,
+    "n": 326
+   },
+   "handover_acc": {
+    "mean": 0.18744921086186714,
+    "median": 0.17822034657001495,
+    "p90": 0.34217246770858767,
+    "n": 275
+   },
+   "hold_tilt": {
+    "mean": 17.53933937025268,
+    "median": 16.178020477294922,
+    "p90": 23.661151885986328,
+    "n": 241
+   },
+   "joint_jerk_arm": {
+    "mean": 4.379350415911176,
+    "median": 5.015531539916992,
+    "p90": 7.406465768814089,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 14.012506883784633,
+    "median": 12.804019264876842,
+    "p90": 25.918414816260338,
+    "n": 241
+   },
+   "near_to_grasp_s": {
+    "mean": 1.1357723577235772,
+    "median": 1.1,
+    "p90": 1.7,
+    "n": 246
+   },
+   "slip_mm": {
+    "mean": 0.5383428777432788,
+    "median": 0.5189795047044754,
+    "p90": 0.7070209830999374,
+    "n": 241
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 17.775193579475882,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 72.34016614110284,
+    "extra_closes": 86.1328125,
+    "slip_mm": 100.0,
+    "hold_tilt": 89.89532460698001,
+    "lift_err_mm": 88.44431038738456,
+    "near_to_grasp_s": 94.31011509359988,
+    "gray_both": 100.0,
+    "gray_restarts": 12.269938650306745,
+    "handover_acc": 91.73163805734653,
+    "arm_onset_acc": 96.5081978975081,
+    "arm_move_far": 100.0,
+    "base_move_near": 15.312909697201386
+   },
+   "category": {
+    "smoothness": 52.962532263245976,
+    "grasp": 88.52045478817787,
+    "coordination": 69.30378071706046
+   },
+   "composite": 70.31017968311647
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o3"
+ },
+ "DR_o3_fwd_vis_gated_s1": {
+  "n": 512,
+  "success": 215,
+  "success_rate": 0.419921875,
+  "ci95": [
+   0.37792232164980244,
+   0.4631141515621293
+  ],
+  "collision": 44,
+  "fell_or_tipped": 12,
+  "timeout": 162,
+  "obstacle_collision": 79,
+  "safety": {
+   "bottle_in_view_approach": 0.7738830781524236,
+   "bottle_in_view_approach_ep_mean": 0.7570973038673401,
+   "bottle_in_view_far": 0.8146535171932274,
+   "bottle_in_view_gray": 0.5912751153154562,
+   "camera_first_dist_frac": 0.9984613814475076,
+   "bumper_first_dist_frac": 0.001538554049319849,
+   "bumper_first_dist_m_mean": 0.0033210315741598606,
+   "bumper_first_dist_m_max": 0.15352539718151093,
+   "bumper_first_speed_max": 0.015919404104351997,
+   "bumper_first_speed_p99": 0.01157348696142435,
+   "path_m_mean": 2.158540725708008
+  },
+  "time_to_success_s": 26.299999237060547,
+  "both_active_frac": 0.15871994197368622,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0012535194400697947,
+  "base_active_in_near_true": 0.03450056537985802,
+  "wait_steps_mean": 89.892578125,
+  "est": {
+   "track_xy_far_med_mm": 35.536669194698334,
+   "track_xy_far_p90_mm": 2827.1772861480713,
+   "track_xy_gray_med_mm": 9.21406876295805,
+   "track_xy_gray_p90_mm": 38.71418908238411,
+   "track_xy_near_med_mm": 6.201337557286024,
+   "track_xy_near_p90_mm": 11.238097213208675,
+   "d_err_gray_p90_mm": 18.241140991449356,
+   "d_err_near_p90_mm": 6.629049777984619,
+   "table_xy_med_cm": 57.85435438156128,
+   "table_xy_p90_cm": 166.4876103401184,
+   "table_yaw_p90_deg": 38.45999949930349,
+   "bottle_measured_far": 0.2564845383167267,
+   "bottle_measured_gray": 0.5206173658370972,
+   "bottle_measured_near": 0.7173153162002563,
+   "bottle_measured_held": 0.8943047523498535,
+   "grasp_det_hit": 0.9735435944219992,
+   "grasp_det_false": 0.0
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.04624982627030486,
+    "median": 0.011338678654283285,
+    "p90": 0.056065825000405335,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.2207312330356217,
+    "median": 0.13771753758192062,
+    "p90": 0.5774855256080629,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 0.8066873164152595,
+    "median": 0.28558529694463053,
+    "p90": 2.1200286484664654,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.019943047719402127,
+    "median": 0.01619459742984527,
+    "p90": 0.04633272999134338,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 4.515311962045799,
+    "median": 4.468445777893066,
+    "p90": 6.543268203735352,
+    "n": 321
+   },
+   "base_jerk": {
+    "mean": 2.4629149542803894,
+    "median": 2.6925556659698486,
+    "p90": 4.054409456253052,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.13197507922407384,
+    "median": 0.1,
+    "p90": 0.2727272727272727,
+    "n": 131
+   },
+   "base_rev": {
+    "mean": 0.005203543697908015,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.287109375,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 25.21976611202127,
+    "median": 21.336836740374565,
+    "p90": 40.59340059757233,
+    "n": 241
+   },
+   "gray_both": {
+    "mean": 0.7234752812276324,
+    "median": 0.75,
+    "p90": 0.90625,
+    "n": 321
+   },
+   "gray_overlap_s": {
+    "mean": 5.595638629283489,
+    "median": 4.8,
+    "p90": 9.5,
+    "n": 321
+   },
+   "gray_restarts": {
+    "mean": 0.5451713395638629,
+    "median": 0.0,
+    "p90": 1.0,
+    "n": 321
+   },
+   "handover_acc": {
+    "mean": 0.17344315312082126,
+    "median": 0.14978352189064026,
+    "p90": 0.38163520991802224,
+    "n": 252
+   },
+   "hold_tilt": {
+    "mean": 17.179441749003896,
+    "median": 16.02937602996826,
+    "p90": 23.82606315612793,
+    "n": 228
+   },
+   "joint_jerk_arm": {
+    "mean": 5.084407105590799,
+    "median": 4.837521553039551,
+    "p90": 9.494428634643569,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 14.104552982117687,
+    "median": 12.334892060607672,
+    "p90": 26.902891509234905,
+    "n": 228
+   },
+   "near_to_grasp_s": {
+    "mean": 0.7991666666666666,
+    "median": 0.35,
+    "p90": 1.6,
+    "n": 240
+   },
+   "slip_mm": {
+    "mean": 0.7084136146627236,
+    "median": 0.5612485110759735,
+    "p90": 0.8772743865847593,
+    "n": 228
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 18.002031527312447,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 70.50266943989367,
+    "extra_closes": 71.2890625,
+    "slip_mm": 100.0,
+    "hold_tilt": 92.49174500945874,
+    "lift_err_mm": 88.1374900596077,
+    "near_to_grasp_s": 100.0,
+    "gray_both": 100.0,
+    "gray_restarts": 45.48286604361371,
+    "handover_acc": 95.84232554866526,
+    "arm_onset_acc": 97.57683599538154,
+    "arm_move_far": 100.0,
+    "base_move_near": 73.89743621490317
+   },
+   "category": {
+    "smoothness": 53.00033858788541,
+    "grasp": 87.07016116816003,
+    "coordination": 85.46657730042728
+   },
+   "composite": 74.66464810474407
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o3"
+ },
+ "DR_o3_fwd_vis_mono_s1": {
+  "n": 512,
+  "success": 161,
+  "success_rate": 0.314453125,
+  "ci95": [
+   0.27574341719197293,
+   0.35592645976250303
+  ],
+  "collision": 47,
+  "fell_or_tipped": 53,
+  "timeout": 158,
+  "obstacle_collision": 93,
+  "safety": {
+   "bottle_in_view_approach": 0.7957514068068229,
+   "bottle_in_view_approach_ep_mean": 0.7784080505371094,
+   "bottle_in_view_far": 0.8197612605993552,
+   "bottle_in_view_gray": 0.6632643327291806,
+   "camera_first_dist_frac": 0.9972977457238245,
+   "bumper_first_dist_frac": 0.0027022266728772863,
+   "bumper_first_dist_m_mean": 0.005607070866972208,
+   "bumper_first_dist_m_max": 0.2049267292022705,
+   "bumper_first_speed_max": 0.050329238176345825,
+   "bumper_first_speed_p99": 0.012754644267261028,
+   "path_m_mean": 2.074981689453125
+  },
+  "time_to_success_s": 25.600000381469727,
+  "both_active_frac": 0.5317811965942383,
+  "arm_active_in_far_frac": 0.4234315752983093,
+  "base_active_in_near_frac": 0.28590095043182373,
+  "arm_active_in_far_true": 0.4231381416320801,
+  "base_active_in_near_true": 0.2871330976486206,
+  "wait_steps_mean": 89.548828125,
+  "est": {
+   "track_xy_far_med_mm": 36.0720232129097,
+   "track_xy_far_p90_mm": 2827.172040939331,
+   "track_xy_gray_med_mm": 8.759722113609314,
+   "track_xy_gray_p90_mm": 32.127443701028824,
+   "track_xy_near_med_mm": 6.533319596201181,
+   "track_xy_near_p90_mm": 13.001030310988426,
+   "d_err_gray_p90_mm": 15.655966475605965,
+   "d_err_near_p90_mm": 7.964598946273327,
+   "table_xy_med_cm": 56.38052225112915,
+   "table_xy_p90_cm": 160.11430025100708,
+   "table_yaw_p90_deg": 38.25506650344643,
+   "bottle_measured_far": 0.2828454077243805,
+   "bottle_measured_gray": 0.599257230758667,
+   "bottle_measured_near": 0.8148148059844971,
+   "bottle_measured_held": 0.8988269567489624,
+   "grasp_det_hit": 0.9773393761663557,
+   "grasp_det_false": 7.020499859590003e-06
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.04219602282141466,
+    "median": 0.00964941130951047,
+    "p90": 0.15993931591510777,
+    "n": 512
+   },
+   "act_jerk_base": {
+    "mean": 0.20724176257499494,
+    "median": 0.13200299441814423,
+    "p90": 0.4398790210485459,
+    "n": 512
+   },
+   "arm_flips": {
+    "mean": 1.0574912546521138,
+    "median": 0.6888888888888889,
+    "p90": 2.7057859209257473,
+    "n": 512
+   },
+   "arm_move_far": {
+    "mean": 0.03147400113816727,
+    "median": 0.025,
+    "p90": 0.0656853464596744,
+    "n": 512
+   },
+   "arm_onset_acc": {
+    "mean": 4.547347182996179,
+    "median": 4.3594746589660645,
+    "p90": 7.10443959236145,
+    "n": 304
+   },
+   "base_jerk": {
+    "mean": 2.560547600659298,
+    "median": 2.7442264556884766,
+    "p90": 4.142067956924439,
+    "n": 512
+   },
+   "base_move_near": {
+    "mean": 0.5739248996614368,
+    "median": 0.5714285714285714,
+    "p90": 1.0,
+    "n": 181
+   },
+   "base_rev": {
+    "mean": 0.009945392243354792,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "extra_closes": {
+    "mean": 0.185546875,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 512
+   },
+   "grasp_err_mm": {
+    "mean": 20.073457546380308,
+    "median": 17.234159633517265,
+    "p90": 35.60713678598405,
+    "n": 184
+   },
+   "gray_both": {
+    "mean": 0.7535730595015382,
+    "median": 0.7777777777777778,
+    "p90": 0.9419683257918552,
+    "n": 304
+   },
+   "gray_overlap_s": {
+    "mean": 5.737171052631578,
+    "median": 5.6,
+    "p90": 9.4,
+    "n": 304
+   },
+   "gray_restarts": {
+    "mean": 1.9539473684210527,
+    "median": 0.0,
+    "p90": 6.0,
+    "n": 304
+   },
+   "handover_acc": {
+    "mean": 0.21100074131318852,
+    "median": 0.16778582334518433,
+    "p90": 0.4903485327959061,
+    "n": 242
+   },
+   "hold_tilt": {
+    "mean": 14.916271145060911,
+    "median": 15.026896476745605,
+    "p90": 16.703907394409182,
+    "n": 177
+   },
+   "joint_jerk_arm": {
+    "mean": 5.119369976207963,
+    "median": 4.6165032386779785,
+    "p90": 12.569343185424811,
+    "n": 512
+   },
+   "lift_err_mm": {
+    "mean": 10.969541744607906,
+    "median": 8.497664704918861,
+    "p90": 23.17584417760372,
+    "n": 177
+   },
+   "near_to_grasp_s": {
+    "mean": 1.2407608695652175,
+    "median": 1.1,
+    "p90": 2.3700000000000014,
+    "n": 184
+   },
+   "slip_mm": {
+    "mean": 0.8520755040759252,
+    "median": 0.5320766940712929,
+    "p90": 2.092847786843777,
+    "n": 177
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 0.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 12.769486419531342,
+    "base_rev": 100.0,
+    "arm_flips": 0.0,
+    "grasp_err_mm": 96.23421226809846,
+    "extra_closes": 81.4453125,
+    "slip_mm": 98.93454176286605,
+    "hold_tilt": 100.0,
+    "lift_err_mm": 98.58752751797365,
+    "near_to_grasp_s": 89.16223150529714,
+    "gray_both": 100.0,
+    "gray_restarts": 0.0,
+    "handover_acc": 84.81941597333068,
+    "arm_onset_acc": 97.20490429809854,
+    "arm_move_far": 100.0,
+    "base_move_near": 0.0
+   },
+   "category": {
+    "smoothness": 52.128247736588555,
+    "grasp": 94.06063759237254,
+    "coordination": 63.670720045238205
+   },
+   "composite": 70.26732587870784
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o3"
+ },
+ "DR_o3_cam_vis_gated_s1": {
+  "n": 512,
+  "success": 59,
+  "success_rate": 0.115234375,
+  "ci95": [
+   0.09039606622683462,
+   0.1458035733524471
+  ],
+  "collision": 91,
+  "fell_or_tipped": 0,
+  "timeout": 122,
+  "obstacle_collision": 240,
+  "safety": {
+   "bottle_in_view_approach": 0.4674870363336013,
+   "bottle_in_view_approach_ep_mean": 0.3501621186733246,
+   "bottle_in_view_far": 0.4527272388685078,
+   "bottle_in_view_gray": 0.7406513872135102,
+   "camera_first_dist_frac": 0.04863453814179683,
+   "bumper_first_dist_frac": 0.9513655022470563,
+   "bumper_first_dist_m_mean": 1.579495906829834,
+   "bumper_first_dist_m_max": 7.096631050109863,
+   "bumper_first_speed_max": 0.2486415058374405,
+   "bumper_first_speed_p99": 0.24856044352054596,
+   "path_m_mean": 1.660240888595581
+  },
+  "time_to_success_s": 29.600000381469727,
+  "both_active_frac": 0.029028724879026413,
+  "arm_active_in_far_frac": 0.0,
+  "base_active_in_near_frac": 0.0,
+  "arm_active_in_far_true": 0.0055274032056331635,
+  "base_active_in_near_true": 0.006749826483428478,
+  "wait_steps_mean": 82.73828125,
+  "est": {
+   "track_xy_far_med_mm": 68.94619762897491,
+   "track_xy_far_p90_mm": 2843.677043914795,
+   "track_xy_gray_med_mm": 10.09080559015274,
+   "track_xy_gray_p90_mm": 67.73662567138672,
+   "track_xy_near_med_mm": 4.407346248626709,
+   "track_xy_near_p90_mm": 9.458132088184357,
+   "d_err_gray_p90_mm": 28.62510085105896,
+   "d_err_near_p90_mm": 4.977426491677761,
+   "table_xy_med_cm": 91.97067618370056,
+   "table_xy_p90_cm": 272.6886749267578,
+   "table_yaw_p90_deg": 40.049568934273054,
+   "bottle_measured_far": 0.038175757974386215,
+   "bottle_measured_gray": 0.64310222864151,
+   "bottle_measured_near": 0.824439287185669,
+   "bottle_measured_held": 0.9232365489006042,
+   "grasp_det_hit": 0.9391424619640387,
+   "grasp_det_false": 8.732175446869078e-06
+  },
+  "mq": {
+   "act_jerk_arm": {
+    "mean": 0.013124878774394574,
+    "median": 0.0,
+    "p90": 0.023115757107734676,
+    "n": 509
+   },
+   "act_jerk_base": {
+    "mean": 0.013017227576221275,
+    "median": 0.0089970538392663,
+    "p90": 0.0270098440349102,
+    "n": 509
+   },
+   "arm_flips": {
+    "mean": 0.2866630514342814,
+    "median": 0.0,
+    "p90": 0.948700797530229,
+    "n": 509
+   },
+   "arm_move_far": {
+    "mean": 0.030742998001622706,
+    "median": 0.024390243902439025,
+    "p90": 0.06424012420217354,
+    "n": 509
+   },
+   "arm_onset_acc": {
+    "mean": 3.356056511394304,
+    "median": 2.9047741889953613,
+    "p90": 6.243502044677735,
+    "n": 119
+   },
+   "base_jerk": {
+    "mean": 1.533013502520446,
+    "median": 1.108052134513855,
+    "p90": 3.343128538131714,
+    "n": 509
+   },
+   "base_move_near": {
+    "mean": 0.13083478742488072,
+    "median": 0.1,
+    "p90": 0.23232323232323246,
+    "n": 39
+   },
+   "base_rev": {
+    "mean": 0.06067578413040013,
+    "median": 0.0,
+    "p90": 0.2010756575973967,
+    "n": 509
+   },
+   "extra_closes": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 509
+   },
+   "grasp_err_mm": {
+    "mean": 24.027945353619515,
+    "median": 21.58781886100769,
+    "p90": 36.409780383110046,
+    "n": 62
+   },
+   "gray_both": {
+    "mean": 0.3967881003996228,
+    "median": 0.32786885245901637,
+    "p90": 0.7284848484848485,
+    "n": 119
+   },
+   "gray_overlap_s": {
+    "mean": 1.769747899159664,
+    "median": 1.2,
+    "p90": 4.12,
+    "n": 119
+   },
+   "gray_restarts": {
+    "mean": 0.09243697478991597,
+    "median": 0.0,
+    "p90": 0.0,
+    "n": 119
+   },
+   "handover_acc": {
+    "mean": 0.1252209543886308,
+    "median": 0.13359896838665009,
+    "p90": 0.21319266557693484,
+    "n": 65
+   },
+   "hold_tilt": {
+    "mean": 20.04713104617211,
+    "median": 19.34800148010254,
+    "p90": 24.241832351684568,
+    "n": 62
+   },
+   "joint_jerk_arm": {
+    "mean": 2.944728905946192,
+    "median": 2.326692581176758,
+    "p90": 5.789982604980469,
+    "n": 509
+   },
+   "lift_err_mm": {
+    "mean": 12.447298774796147,
+    "median": 12.204570230096579,
+    "p90": 19.50891762971878,
+    "n": 62
+   },
+   "near_to_grasp_s": {
+    "mean": 1.4919354838709673,
+    "median": 1.1,
+    "p90": 3.3699999999999997,
+    "n": 62
+   },
+   "slip_mm": {
+    "mean": 2.302877019129453,
+    "median": 2.3415246978402138,
+    "p90": 4.445512406527995,
+    "n": 62
+   }
+  },
+  "mq_scores": {
+   "sub": {
+    "act_jerk_base": 100.0,
+    "act_jerk_arm": 100.0,
+    "joint_jerk_arm": 100.0,
+    "base_jerk": 67.83937049732505,
+    "base_rev": 96.35873178351032,
+    "arm_flips": 85.01442892054249,
+    "grasp_err_mm": 76.46177323190243,
+    "extra_closes": 100.0,
+    "slip_mm": 84.42648308815473,
+    "hold_tilt": 71.80328651589598,
+    "lift_err_mm": 93.66167075067952,
+    "near_to_grasp_s": 76.84642997519099,
+    "gray_both": 87.24682718093327,
+    "gray_restarts": 90.75630252100841,
+    "handover_acc": 100.0,
+    "arm_onset_acc": 100.0,
+    "arm_move_far": 100.0,
+    "base_move_near": 74.12640071089324
+   },
+   "category": {
+    "smoothness": 91.5354218668963,
+    "grasp": 83.86660726030395,
+    "coordination": 92.02158840213916
+   },
+   "composite": 88.99718671516183
+  },
+  "tag": "s2026_cam-dr_physdr_best_fwd-o3_obstonly"
+ }
+}

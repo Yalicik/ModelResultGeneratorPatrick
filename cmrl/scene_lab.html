@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene Lab · Patrick generalisation phase</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #ffffff; --ink: #1d1f22; --muted: #6a6f76; --line: #e2e2de; --soft: #f0f0ec;
+    --accent: #2f5fd0; --accent-ink: #ffffff; --ok: #1f8a4c; --warn: #b26a00; --err: #c0392b; --rej: #b8432f;
+    --far: #3a6fd8; --gray: #d08a1c; --near: #239a57;
+    --table: #b98d5e; --table-edge: #8a6438; --robot: #2b2f36; --bottle: #2aa3c7;
+    --obst: #8d939b; --obst-tall: #a0524a; --wall: #4b4f56; --dock: #8a5cc7; --sel: #2f5fd0;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171a; --panel: #1d2024; --ink: #e8e9eb; --muted: #9aa0a8; --line: #2e3238; --soft: #24282d;
+            --accent: #6d93ff; --robot: #d7dbe0; --table: #8f6a43; --table-edge: #c49a6a; --obst: #6b7178;
+            --obst-tall: #b2645b; --wall: #aab0b8; --sel: #6d93ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: baseline; gap: 14px; padding: 14px 22px 4px; }
+  header h1 { font-size: 19px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+  header .sub { color: var(--muted); }
+  header .status { margin-left: auto; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+  .dot.ok { background: var(--ok); } .dot.busy { background: var(--gray); animation: pulse 1s infinite; } .dot.err { background: var(--err); }
+  @keyframes pulse { 50% { opacity: .35; } }
+  main { display: grid; grid-template-columns: minmax(460px, 1fr) 430px; gap: 16px; padding: 10px 22px 20px; align-items: start; }
+  @media (max-width: 1050px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .card > h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; padding: 11px 14px 0; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  .card .body { padding: 8px 14px 14px; }
+  .room { padding: 10px; position: sticky; top: 8px; }
+  .room canvas { width: 100%; aspect-ratio: 1; max-height: calc(100vh - 170px); min-height: 360px; display: block; border-radius: 8px; background: var(--soft); touch-action: none; }
+  /* one-column layout: keep the form visible below the map (the wheel zooms the map, so it cannot scroll the page there) */
+  @media (max-width: 1050px) { .room canvas { max-height: 52vh; } }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 2px 0; font-size: 12.5px; color: var(--muted); }
+  .toolbar button { padding: 4px 9px; font-size: 12.5px; }
+  .toolbar label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 12px; padding: 8px 4px 0; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .hint { color: var(--muted); font-size: 12px; padding: 5px 4px 0; }
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  label.f { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+  input[type=number], input[type=text], select {
+    width: 100%; padding: 5px 7px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--ink);
+    font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; }
+  input:focus, select:focus { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 0; border-color: var(--accent); }
+  .row { display: grid; gap: 6px; }
+  .row.c2 { grid-template-columns: 1fr 1fr; } .row.c3 { grid-template-columns: 1fr 1fr 1fr; } .row.c4 { grid-template-columns: repeat(4, 1fr); }
+  .group { margin-top: 10px; } .group:first-child { margin-top: 0; }
+  .ghead { font-weight: 600; font-size: 13px; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+  .ghead .sw { width: 11px; height: 11px; border-radius: 50%; }
+  .ghead .r { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--muted); }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 6px 11px; cursor: pointer; }
+  button:hover { background: var(--soft); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  button.primary:hover { filter: brightness(1.07); }
+  button.small { padding: 3px 8px; font-size: 12px; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .btns.full button { flex: 1; }
+  .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+  .checks li { padding: 5px 8px; border-radius: 7px; border-left: 3px solid; }
+  .checks li.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, transparent); }
+  .checks li.warn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+  .checks li.err { border-color: var(--err); background: color-mix(in srgb, var(--err) 10%, transparent); }
+  .checks li.rej { border-color: var(--rej); background: color-mix(in srgb, var(--rej) 12%, transparent); }
+  .checks li.info { border-color: var(--line); color: var(--muted); }
+  .obs { display: flex; flex-direction: column; gap: 6px; }
+  .ob { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+  .ob.sel { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel); }
+  .ob .hd { display: flex; align-items: center; gap: 6px; font-size: 12.5px; margin-bottom: 4px; }
+  .ob .hd b { font-weight: 600; } .ob .hd .tl { color: var(--muted); font-size: 11.5px; }
+  .ob .hd button { margin-left: auto; }
+  .ob .fl { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 4px; }
+  .ob .fl label { font-size: 10.5px; color: var(--muted); }
+  .ob .fl input { padding: 3px 5px; font-size: 12px; }
+  .models { max-height: 300px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 3px 0; }
+  .models .sec { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 6px 10px 2px; }
+  .models label { display: flex; gap: 8px; align-items: flex-start; padding: 3px 10px; cursor: pointer; font-size: 12.5px; }
+  .models label:hover { background: var(--soft); }
+  .models code { color: var(--muted); font-size: 11px; }
+  .tag { font-size: 10px; padding: 1px 6px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; margin-left: 4px; white-space: nowrap; }
+  .tag.exp { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+  .opts { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 12.5px; margin-top: 8px; }
+  .opts label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
+  .opts .num { display: flex; gap: 5px; align-items: center; } .opts .num input, .opts .num select { width: 78px; }
+  .progress { font-size: 12.5px; color: var(--muted); margin-top: 8px; min-height: 1.2em; }
+  .progress.err { color: var(--err); }
+  .src { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .evals { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  section.results { padding: 0 22px 28px; }
+  section.results > h2 { font-size: 15px; margin: 6px 0 10px; }
+  .rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 14px; }
+  .res { padding: 11px 13px 13px; cursor: pointer; transition: border-color .15s; }
+  .res.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .res .top { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .res .name { font-weight: 600; font-size: 13px; }
+  .res .run { color: var(--muted); font-size: 12px; }
+  .badge { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 10px; letter-spacing: .03em; margin-left: auto; white-space: nowrap; }
+  .badge.SUCCESS { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .badge.FAILED { background: color-mix(in srgb, var(--err) 14%, transparent); color: var(--err); }
+  .badge.TIMEOUT { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 7px 0; }
+  .stats div { background: var(--soft); border-radius: 7px; padding: 4px 7px; }
+  .stats b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: 11px; color: var(--muted); }
+  .reason { font-size: 12.5px; color: var(--err); margin: 2px 0 5px; }
+  .zbar { display: flex; height: 11px; border-radius: 6px; overflow: hidden; margin: 6px 0 3px; background: var(--soft); }
+  .zbar div { height: 100%; }
+  .zaxis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .s2r { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 8px; font-size: 12.5px; }
+  .s2r .drv { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: var(--soft); color: var(--muted); }
+  .s2r .drv.robot_runtime { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+  .s2r a { color: var(--accent); text-decoration: none; } .s2r a:hover { text-decoration: underline; }
+  .s2r .lbl { color: var(--muted); }
+  .res video { width: 100%; border-radius: 8px; margin-top: 8px; background: #000; display: block; }
+  .saved { font-size: 13px; max-height: 260px; overflow: auto; }
+  .saved .item { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); }
+  .saved .item:first-child { border-top: none; }
+  .saved .item .nm { font-weight: 600; } .saved .item .meta { color: var(--muted); font-size: 12px; }
+  .saved .item button { margin-left: auto; }
+  .empty { color: var(--muted); font-size: 13px; }
+  .muted { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Scene Lab</h1>
+  <span class="sub">Generalisation phase: build or generate a scene with obstacles, run the camera models in the simulator.</span>
+  <span class="status"><span class="dot" id="dot"></span><span id="status">connecting…</span></span>
+</header>
+
+<main>
+  <div class="card room">
+    <canvas id="room"></canvas>
+    <div class="toolbar">
+      <button id="btn-fit" title="Fit the scene in the view">Fit view</button>
+      <label title="Dragging the table carries the bottle along"><input type="checkbox" id="carry" checked> bottle moves with the table</label>
+      <label title="Camera field of view at the start (horizontal, up to 3.2 m)"><input type="checkbox" id="showfov" checked> camera view</label>
+      <label><input type="checkbox" id="showcarrot"> route carrot</label>
+      <span id="cursor" style="margin-left:auto;font-variant-numeric:tabular-nums"></span>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--table)"></i>table</span>
+      <span><i style="background:var(--bottle)"></i>bottle</span>
+      <span><i style="background:var(--obst)"></i>low obstacle</span>
+      <span><i style="background:var(--obst-tall)"></i>tall obstacle (&gt; 0.53 m)</span>
+      <span><i style="border:1.5px dashed var(--dock);background:none"></i>dock (grasp pose) and ✕ pre-dock</span>
+      <span id="legend-path" hidden><i style="background:var(--far)"></i>far <i style="background:var(--gray);margin-left:6px"></i>gray <i style="background:var(--near);margin-left:6px"></i>near (gate zones)</span>
+    </div>
+    <div class="hint">Click to select, drag to move. Round handle: turn; square handle: resize. Wheel: zoom; drag empty floor: pan. Keys: arrows nudge 1 cm (Shift 10 cm), [ ] turn 1° (Shift 5°), Delete removes the selected obstacle. Grid 0.5 m.</div>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <h2>Scene</h2>
+      <div class="body">
+        <div class="group row c2">
+          <div><label class="f" for="name">Name (folder under scenes/lab/)</label><input type="text" id="name" value="my_scene" spellcheck="false"></div>
+          <div><label class="f">&nbsp;</label><div class="btns"><button id="btn-new" title="Start from the template: table ahead of the robot, no obstacles">New</button></div></div>
+        </div>
+        <div class="group">
+          <div class="ghead">Generate with the project's scene generator</div>
+          <div class="row" style="grid-template-columns: 1.6fr 0.9fr auto">
+            <select id="family" title="Scene family (configs/gen.yaml): training distribution or a held-out family"></select>
+            <input type="number" id="genseed" placeholder="random seed" title="Layout seed (empty: a new random one)">
+            <button id="btn-gen" class="primary">Generate</button>
+          </div>
+          <div class="row" style="grid-template-columns: 1.6fr 0.9fr auto; margin-top:6px">
+            <span class="muted" style="align-self:center">or test layout (seed 2026, as evaluated):</span>
+            <input type="number" id="testidx" value="0" min="0" max="511" title="test layout index 0–511">
+            <button id="btn-test">Load</button>
+          </div>
+          <div class="src" id="src"></div>
+        </div>
+        <div class="group"><ul class="checks" id="checks"></ul></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Robot, table, bottle</h2>
+      <div class="body">
+        <div class="group">
+          <div class="ghead"><span class="sw" style="background:var(--robot)"></span>Robot start <span class="r">Kobuki centre; the ZED 2 looks along the heading</span></div>
+          <div class="row c3">
+            <div><label class="f" for="rx">x (m)</label><input type="number" id="rx" step="0.01"></div>
+            <div><label class="f" for="ry">y (m)</label><input type="number" id="ry" step="0.01"></div>
+            <div><label class="f" for="ryaw">camera heading (°)</label><input type="number" id="ryaw" step="1"></div>
+          </div>
+        </div>
+        <div class="group">
+          <div class="ghead"><span class="sw" style="background:var(--table)"></span>Table <span class="r" id="tablehint"></span></div>
+          <div class="row c4">
+            <div><label class="f" for="tshape">shape</label><select id="tshape"><option value="rect">rect</option><option value="round">round</option><option value="oval">oval</option></select></div>
+            <div><label class="f" for="ts0" id="ts0l">length (m)</label><input type="number" id="ts0" step="0.01" min="0.1"></div>
+            <div><label class="f" for="ts1" id="ts1l">width (m)</label><input type="number" id="ts1" step="0.01" min="0.1"></div>
+            <div><label class="f" for="th">top height (m)</label><input type="number" id="th" step="0.01" min="0.2"></div>
+          </div>
+          <div class="row c3" style="margin-top:5px">
+            <div><label class="f" for="tx">centre x (m)</label><input type="number" id="tx" step="0.01"></div>
+            <div><label class="f" for="ty">centre y (m)</label><input type="number" id="ty" step="0.01"></div>
+            <div><label class="f" for="tyaw">yaw (°)</label><input type="number" id="tyaw" step="1"></div>
+          </div>
+        </div>
+        <div class="group">
+          <div class="ghead"><span class="sw" style="background:var(--bottle)"></span>Bottle <span class="r">trained: 5–20 cm in from the table edge</span></div>
+          <div class="row c2">
+            <div><label class="f" for="bx">x (m)</label><input type="number" id="bx" step="0.005"></div>
+            <div><label class="f" for="by">y (m)</label><input type="number" id="by" step="0.005"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Obstacles <span id="obcount" style="font-weight:400;text-transform:none;letter-spacing:0"></span></h2>
+      <div class="body">
+        <div class="row" style="grid-template-columns: 1fr auto">
+          <select id="addkind" title="Obstacle kinds of cmrl/gen.py (held-out kinds were never used in training)"></select>
+          <button id="btn-add">Add obstacle</button>
+        </div>
+        <div class="obs group" id="obs"></div>
+        <div class="group">
+          <div class="ghead"><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="walls"> Walls (axis-aligned room)</label><span class="r">trained: 4.5–8 m rooms</span></div>
+          <div class="row c4" id="wallrow">
+            <div><label class="f" for="wx0">x min</label><input type="number" id="wx0" step="0.05"></div>
+            <div><label class="f" for="wx1">x max</label><input type="number" id="wx1" step="0.05"></div>
+            <div><label class="f" for="wy0">y min</label><input type="number" id="wy0" step="0.05"></div>
+            <div><label class="f" for="wy1">y max</label><input type="number" id="wy1" step="0.05"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Models</h2>
+      <div class="body">
+        <div class="models" id="models"></div>
+        <div class="opts">
+          <label title="Video: top view with the driven path, ZED depth + bottle mask, the policy's own map"><input type="checkbox" id="video" checked> video</label>
+          <span class="num" title="Camera measurement model: nominal, or the training-time randomisation (noise, holes, latency, calibration error)"><label for="cam">camera</label><select id="cam"><option value="nominal">nominal</option><option value="dr">DR</option></select></span>
+          <span class="num"><label for="ckpt">ckpt</label><select id="ckpt"><option>best</option><option>last</option></select></span>
+          <span class="num" title="Seeds the sensor and camera noise"><label for="seed">seed</label><input type="number" id="seed" value="0" step="1"></span>
+          <label title="Simulate scenes the generator would reject (no route, bottle not visible)"><input type="checkbox" id="anyway"> run anyway</label>
+        </div>
+        <div class="group btns full">
+          <button class="primary" id="btn-run">Run simulation</button>
+          <button id="btn-viewer" title="Open the live MuJoCo viewer window on this computer (first selected model)">Open 3-D viewer</button>
+        </div>
+        <div class="progress" id="progress"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Saved scenes</h2>
+      <div class="body saved" id="saved"><div class="empty">None yet.</div></div>
+    </div>
+  </div>
+</main>
+
+<section class="results" id="results-sec" hidden>
+  <h2 id="results-title">Results</h2>
+  <div class="rgrid" id="results"></div>
+</section>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+let INFO = null, KIND = {};
+let S = null;                          // scene (realtest / teacher_scene format)
+let GEOM = null;                       // derived geometry from the last check
+let PARTS = {};                        // obstacle parts in their own frame, by signature
+let check = { errors: [], rejects: [], warnings: [], info: {} };
+let results = [], selected = -1, playIdx = null;
+let sel = { type: "robot", i: -1 };
+const VIEW = { cx: 1.2, cy: 0, s: 80 };
+const DEG = Math.PI / 180;
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const r4 = (v) => Math.round(v * 10000) / 10000;
+const wrapDeg = (a) => { a = ((a + 180) % 360 + 360) % 360 - 180; return a === -180 ? 180 : a; };
+const ZC = () => ({ far: css("--far"), gray: css("--gray"), near: css("--near") });
+
+function template() {
+  return { name: "my_scene", robot_start: { x: 0, y: 0, camera_yaw_deg: 0 },
+           table: { shape: "rect", size: [0.6, 0.8], top_height: 0.5, center: { x: 1.5, y: 0, yaw_deg: 0 } },
+           bottle: { x: 1.28, y: 0 }, room: "none", obstacles: [] };
+}
+
+// ------------------------------------------------------------------ API
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+  if (!r.ok || j.error) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+function setStatus(text, kind) { $("status").textContent = text; $("dot").className = "dot " + (kind || ""); }
+function showProgress(t, err) { const p = $("progress"); p.textContent = t; p.className = "progress" + (err ? " err" : ""); }
+
+// ------------------------------------------------------------------ scene <-> inputs
+function sceneObj() { const s = JSON.parse(JSON.stringify(S)); s.name = $("name").value.trim(); return s; }
+const setv = (id, v, d = 3) => { const e = $(id); if (document.activeElement !== e) e.value = (+v).toFixed(d); };
+function toInputs() {
+  const r = S.robot_start, t = S.table, b = S.bottle;
+  setv("rx", r.x, 2); setv("ry", r.y, 2); setv("ryaw", r.camera_yaw_deg, 1);
+  $("tshape").value = t.shape;
+  setv("ts0", t.size[0], 2); setv("ts1", t.size[1] ?? t.size[0], 2); setv("th", t.top_height, 3);
+  $("ts1").disabled = t.shape === "round";
+  $("ts0l").textContent = t.shape === "round" ? "diameter (m)" : "length (m)";
+  $("ts1l").textContent = t.shape === "round" ? "—" : "width (m)";
+  setv("tx", t.center.x, 2); setv("ty", t.center.y, 2); setv("tyaw", t.center.yaw_deg, 1);
+  setv("bx", b.x, 3); setv("by", b.y, 3);
+  const w = S.room !== "none"; $("walls").checked = w;
+  ["wx0", "wx1", "wy0", "wy1"].forEach((id) => $(id).disabled = !w);
+  if (w) { setv("wx0", S.room.x_min, 2); setv("wx1", S.room.x_max, 2); setv("wy0", S.room.y_min, 2); setv("wy1", S.room.y_max, 2); }
+  const T = INFO.table;
+  $("tablehint").textContent = `trained: ${T.height[0]}–${T.height[1]} m high; rect sides ${T.rect_side[0]}–${T.rect_side[1]} m, round Ø ${T.round_d[0]}–${T.round_d[1]} m`;
+  renderObstacles();
+}
+const num = (id, d) => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : d; };
+function fromInputs() {
+  const r = S.robot_start, t = S.table, b = S.bottle;
+  r.x = num("rx", r.x); r.y = num("ry", r.y); r.camera_yaw_deg = wrapDeg(num("ryaw", r.camera_yaw_deg));
+  const shape = $("tshape").value, shapeChanged = shape !== t.shape;
+  if (shapeChanged) {
+    t.shape = shape;
+    t.size = shape === "round" ? [Math.max(t.size[0], t.size[1] ?? 0)] : (t.size.length === 1 ? [t.size[0], shape === "oval" ? t.size[0] * 0.55 : t.size[0]] : t.size);
+    if (shape === "oval" && t.size[1] > t.size[0]) t.size = [t.size[1], t.size[0]];
+  } else {
+    t.size = shape === "round" ? [num("ts0", t.size[0])] : [num("ts0", t.size[0]), num("ts1", t.size[1])];
+  }
+  t.top_height = num("th", t.top_height);
+  const ox = t.center.x, oy = t.center.y;
+  t.center = { x: num("tx", t.center.x), y: num("ty", t.center.y), yaw_deg: wrapDeg(num("tyaw", t.center.yaw_deg)) };
+  if ($("carry").checked && (ox !== t.center.x || oy !== t.center.y) && document.activeElement !== $("bx") && document.activeElement !== $("by")) {
+    b.x += t.center.x - ox; b.y += t.center.y - oy;
+  } else { b.x = num("bx", b.x); b.y = num("by", b.y); }
+  if ($("walls").checked) S.room = { x_min: num("wx0", -3), x_max: num("wx1", 3), y_min: num("wy0", -3), y_max: num("wy1", 3) };
+  sceneChanged(!shapeChanged);
+}
+["rx", "ry", "ryaw", "tshape", "ts0", "ts1", "th", "tx", "ty", "tyaw", "bx", "by", "wx0", "wx1", "wy0", "wy1"]
+  .forEach((id) => $(id).addEventListener(id === "tshape" ? "change" : "input", fromInputs));
+$("walls").addEventListener("change", () => {
+  if ($("walls").checked) {
+    const e = extent(false), m = 1.2;
+    S.room = { x_min: r4(Math.floor((e[0] - m) * 20) / 20), x_max: r4(Math.ceil((e[1] + m) * 20) / 20), y_min: r4(Math.floor((e[2] - m) * 20) / 20), y_max: r4(Math.ceil((e[3] + m) * 20) / 20) };
+  } else S.room = "none";
+  sceneChanged();
+});
+
+// ------------------------------------------------------------------ obstacles list
+const sig = (o) => JSON.stringify([o.kind, ...KIND[o.kind].fields.map((f) => o[f])]);
+function renderObstacles() {
+  const box = $("obs"); box.innerHTML = "";
+  $("obcount").textContent = `${S.obstacles.length} / ${INFO.slots}`;
+  $("btn-add").disabled = S.obstacles.length >= INFO.slots;
+  S.obstacles.forEach((o, i) => {
+    const k = KIND[o.kind], d = document.createElement("div");
+    d.className = "ob" + (sel.type === "obst" && sel.i === i ? " sel" : "");
+    const fields = [["x", "x (m)", 0.01], ["y", "y (m)", 0.01], ["yaw_deg", "yaw (°)", 1]].concat(k.fields.map((f) => [f, `${f} (m)`, 0.01]));
+    d.innerHTML = `<div class="hd"><b>K${i + 1} ${o.kind}</b><span class="tl">${k.trained ? "" : "held-out kind"}</span><button class="small" title="Remove">✕</button></div>
+      <div class="fl">${fields.map(([f, l, st]) => `<div><label>${l}</label><input type="number" step="${st}" data-f="${f}" value="${(+o[f]).toFixed(f === "yaw_deg" ? 1 : 3)}" title="${k.ranges[f] ? "trained " + k.ranges[f][0] + "–" + k.ranges[f][1] + " m" : ""}"></div>`).join("")}</div>`;
+    d.querySelector("button").addEventListener("click", (e) => { e.stopPropagation(); removeObstacle(i); });
+    d.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", () => {
+      const v = parseFloat(inp.value); if (!Number.isFinite(v)) return;
+      o[inp.dataset.f] = inp.dataset.f === "yaw_deg" ? wrapDeg(v) : v; sceneChanged(true);
+    }));
+    d.addEventListener("click", () => { if (!(sel.type === "obst" && sel.i === i)) { sel = { type: "obst", i }; renderObstacles(); drawRoom(); } });
+    box.appendChild(d);
+  });
+}
+function removeObstacle(i) { S.obstacles.splice(i, 1); sel = { type: "robot", i: -1 }; sceneChanged(); }
+$("btn-add").addEventListener("click", () => {
+  const kind = $("addkind").value, k = KIND[kind];
+  // place it beside the straight line robot -> table, 45 % of the way
+  const r = S.robot_start, t = S.table.center, f = 0.45;
+  const dx = t.x - r.x, dy = t.y - r.y, L = Math.hypot(dx, dy) || 1, side = S.obstacles.length % 2 ? -1 : 1;
+  const o = { kind, x: r4(r.x + dx * f - side * dy / L * 0.45), y: r4(r.y + dy * f + side * dx / L * 0.45), yaw_deg: 0, ...k.defaults };
+  S.obstacles.push(o); sel = { type: "obst", i: S.obstacles.length - 1 }; sceneChanged();
+});
+
+// ------------------------------------------------------------------ check
+let checkTimer = null, checkSeq = 0;
+function sceneChanged(fromInput = false) {
+  if (S.source && !S.source.edited) { S.source.edited = true; showSource(); }
+  if (!fromInput) toInputs(); else renderObstaclesIfCountChanged();
+  if (results.length) { results = []; selected = -1; playIdx = null; renderResults(); }
+  drawRoom();
+  clearTimeout(checkTimer);
+  checkTimer = setTimeout(runCheck, 90);
+}
+let lastCount = -1;
+function renderObstaclesIfCountChanged() { if (S.obstacles.length !== lastCount) { lastCount = S.obstacles.length; renderObstacles(); } }
+async function runCheck() {
+  const seq = ++checkSeq;
+  let c;
+  try { c = await api("/api/check", sceneObj()); } catch (e) { c = { errors: [e.message], rejects: [], warnings: [], info: {}, geom: {} }; }
+  if (seq !== checkSeq) return;
+  check = c;
+  if (c.geom && c.geom.obstacles) { GEOM = c.geom; S.obstacles.forEach((o, i) => { if (c.geom.obstacles[i]) PARTS[sig(o)] = c.geom.obstacles[i]; }); }
+  const ul = $("checks"); ul.innerHTML = "";
+  const add = (cls, t) => { const li = document.createElement("li"); li.className = cls; li.textContent = t; ul.appendChild(li); };
+  c.errors.forEach((t) => add("err", t));
+  c.rejects.forEach((t) => add("rej", "generator would reject: " + t));
+  c.warnings.forEach((t) => add("warn", t));
+  if (!c.errors.length && !c.rejects.length && !c.warnings.length) add("ok", "Valid, and inside the ranges the models were trained on.");
+  const I = c.info || {};
+  if (I.bottle_px !== undefined && I.bottle_px !== null)
+    add("info", `bottle ${I.bottle_px} px in the ZED view at the start (min ${I.min_px}); ${I.camera_bottle_m} m from the camera; bottle ${(I.bottle_depth_m * 100).toFixed(1)} cm in from the edge; start ${I.start_table_m} m from the table; camera ${I.camera_off_deg}° off the bottle`);
+  updateRunButton();
+  drawRoom();
+}
+function updateRunButton() {
+  const blocked = !!check.errors.length || (!!check.rejects.length && !$("anyway").checked);
+  $("btn-run").disabled = blocked || !INFO; $("btn-viewer").disabled = !!check.errors.length || !INFO;
+}
+$("anyway").addEventListener("change", updateRunButton);
+
+// ------------------------------------------------------------------ drawing
+const room = $("room");
+function fitCanvas(c) {
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return [ctx, w, h];
+}
+function V() {
+  const w = room.clientWidth, h = room.clientHeight, s = VIEW.s;
+  return { s, w, h, X: (x) => w / 2 + (x - VIEW.cx) * s, Y: (y) => h / 2 - (y - VIEW.cy) * s,
+           x: (px) => VIEW.cx + (px - w / 2) / s, y: (py) => VIEW.cy - (py - h / 2) / s };
+}
+const rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+function tableOutline(t, steps = 48) {          // world points of the table top outline
+  const c = t.center, a = t.size[0] / 2, b = (t.size[1] ?? t.size[0]) / 2, yaw = c.yaw_deg * DEG, pts = [];
+  if (t.shape === "rect") [[a, b], [-a, b], [-a, -b], [a, -b]].forEach((p) => pts.push(p));
+  else if (t.shape === "round") for (let i = 0; i < steps; i++) { const q = 2 * Math.PI * i / steps; pts.push([a * Math.cos(q), a * Math.sin(q)]); }
+  else { const seg = Math.max(a - b, 0);
+    for (let i = 0; i <= 24; i++) { const q = -Math.PI / 2 + Math.PI * i / 24; pts.push([seg + b * Math.cos(q), b * Math.sin(q)]); }
+    for (let i = 0; i <= 24; i++) { const q = Math.PI / 2 + Math.PI * i / 24; pts.push([-seg + b * Math.cos(q), b * Math.sin(q)]); } }
+  return pts.map(([px, py]) => { const [rx, ry] = rot(px, py, yaw); return [c.x + rx, c.y + ry]; });
+}
+function poly(ctx, v, pts) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(v.X(x), v.Y(y)) : ctx.moveTo(v.X(x), v.Y(y))); ctx.closePath(); }
+function obstacleWorld(o) {                    // parts of obstacle o in the world frame (or a placeholder)
+  const p = PARTS[sig(o)], a = (o.yaw_deg || 0) * DEG, tw = (x, y) => { const [rx, ry] = rot(x, y, a); return [o.x + rx, o.y + ry]; };
+  if (!p) return { boxes: [], discs: [[o.x, o.y, 0.2]], tall: false, pending: true };
+  return { boxes: p.boxes.map((b) => b.map(([x, y]) => tw(x, y))), discs: p.discs.map(([x, y, r]) => [...tw(x, y), r]), tall: p.tall, top: p.top };
+}
+function obstacleExtent(o) {                    // local bounding rectangle [x0, x1, y0, y1]
+  const p = PARTS[sig(o)]; if (!p) return [-0.2, 0.2, -0.2, 0.2];
+  let e = [1e9, -1e9, 1e9, -1e9];
+  p.boxes.forEach((b) => b.forEach(([x, y]) => { e = [Math.min(e[0], x), Math.max(e[1], x), Math.min(e[2], y), Math.max(e[3], y)]; }));
+  p.discs.forEach(([x, y, r]) => { e = [Math.min(e[0], x - r), Math.max(e[1], x + r), Math.min(e[2], y - r), Math.max(e[3], y + r)]; });
+  return e;
+}
+function drawRobot(ctx, v, x, y, camDeg, opts = {}) {
+  const fp = INFO.footprint, a = camDeg * DEG, ink = opts.stroke || css("--robot");
+  ctx.save(); ctx.globalAlpha = opts.alpha ?? 1;
+  ctx.beginPath(); ctx.arc(v.X(x), v.Y(y), fp * v.s, 0, 2 * Math.PI);
+  ctx.fillStyle = opts.fill || "color-mix(in srgb, " + ink + " 14%, transparent)"; ctx.fill();
+  ctx.lineWidth = opts.width || 2; ctx.setLineDash(opts.dash || []); ctx.strokeStyle = ink; ctx.stroke(); ctx.setLineDash([]);
+  const hx = Math.cos(a), hy = Math.sin(a), px = -hy, py = hx, r = fp * 0.85;   // camera wedge
+  ctx.beginPath(); ctx.moveTo(v.X(x + hx * r), v.Y(y + hy * r));
+  ctx.lineTo(v.X(x - hx * r * 0.35 + px * r * 0.45), v.Y(y - hy * r * 0.35 + py * r * 0.45));
+  ctx.lineTo(v.X(x - hx * r * 0.1), v.Y(y - hy * r * 0.1));
+  ctx.lineTo(v.X(x - hx * r * 0.35 - px * r * 0.45), v.Y(y - hy * r * 0.35 - py * r * 0.45));
+  ctx.closePath(); ctx.fillStyle = ink; ctx.fill(); ctx.restore();
+}
+function roundHandle(ctx, v, x, y, color) { ctx.beginPath(); ctx.arc(v.X(x), v.Y(y), 6.5, 0, 2 * Math.PI); ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = css("--panel"); ctx.lineWidth = 2; ctx.stroke(); }
+function squareHandle(ctx, v, x, y, color) { ctx.fillStyle = color; ctx.fillRect(v.X(x) - 5.5, v.Y(y) - 5.5, 11, 11); ctx.strokeStyle = css("--panel"); ctx.lineWidth = 2; ctx.strokeRect(v.X(x) - 5.5, v.Y(y) - 5.5, 11, 11); }
+
+function handles() {                            // [{kind: rotate|resize, x, y, target}]
+  const H = [], r = S.robot_start;
+  const L = INFO.footprint + 0.25, a = r.camera_yaw_deg * DEG;
+  H.push({ kind: "rotate", target: "robot", x: r.x + Math.cos(a) * L, y: r.y + Math.sin(a) * L, from: [r.x, r.y] });
+  if (sel.type === "table") {
+    const t = S.table, c = t.center, ta = c.yaw_deg * DEG, A = t.size[0] / 2, B = (t.size[1] ?? t.size[0]) / 2;
+    let p = rot(A + 0.2, 0, ta); H.push({ kind: "rotate", target: "table", x: c.x + p[0], y: c.y + p[1], from: [c.x, c.y] });
+    p = t.shape === "round" ? rot(A * Math.SQRT1_2, A * Math.SQRT1_2, ta) : rot(A, B, ta);
+    H.push({ kind: "resize", target: "table", x: c.x + p[0], y: c.y + p[1] });
+  }
+  if (sel.type === "obst" && S.obstacles[sel.i]) {
+    const o = S.obstacles[sel.i], e = obstacleExtent(o), oa = (o.yaw_deg || 0) * DEG;
+    let p = rot(e[1] + 0.18, (e[2] + e[3]) / 2, oa); H.push({ kind: "rotate", target: "obst", x: o.x + p[0], y: o.y + p[1], from: [o.x, o.y] });
+    p = rot(e[1], e[3], oa); H.push({ kind: "resize", target: "obst", x: o.x + p[0], y: o.y + p[1] });
+  }
+  return H;
+}
+
+function drawRoom() {
+  if (!INFO || !S) return;
+  const [ctx, w, h] = fitCanvas(room), v = V();
+  ctx.clearRect(0, 0, w, h);
+  // grid
+  const x0 = v.x(0), x1 = v.x(w), y0 = v.y(h), y1 = v.y(0);
+  ctx.lineWidth = 1; ctx.font = "10.5px system-ui"; ctx.fillStyle = css("--muted");
+  const gs = v.s >= 30 ? 0.5 : (v.s >= 12 ? 1 : 2), ls = Math.max(1, gs * 2 * (v.s < 40 ? 1 : 0.5));   // grid / label step
+  const gline = (g) => Math.abs(g) < 1e-9 ? "color-mix(in srgb," + css("--muted") + " 45%, transparent)" : css("--line");
+  const lab = (g) => Math.abs(g / ls - Math.round(g / ls)) < 1e-6;
+  for (let g = Math.ceil(x0 / gs) * gs; g <= x1; g += gs) { ctx.strokeStyle = gline(g); ctx.beginPath(); ctx.moveTo(v.X(g), 0); ctx.lineTo(v.X(g), h); ctx.stroke(); if (lab(g)) ctx.fillText(Math.round(g) + " m", v.X(g) + 3, h - 5); }
+  for (let g = Math.ceil(y0 / gs) * gs; g <= y1; g += gs) { ctx.strokeStyle = gline(g); ctx.beginPath(); ctx.moveTo(0, v.Y(g)); ctx.lineTo(w, v.Y(g)); ctx.stroke(); if (lab(g)) ctx.fillText(Math.round(g) + " m", 4, v.Y(g) - 3); }
+  // camera field of view at the start
+  const r = S.robot_start;
+  if ($("showfov").checked && !(selected >= 0)) {
+    const a = r.camera_yaw_deg * DEG, half = 50.4 * DEG, R = 3.2;
+    ctx.beginPath(); ctx.moveTo(v.X(r.x), v.Y(r.y)); ctx.arc(v.X(r.x), v.Y(r.y), R * v.s, -(a + half), -(a - half)); ctx.closePath();
+    ctx.fillStyle = "color-mix(in srgb, " + css("--accent") + " 7%, transparent)"; ctx.fill();
+  }
+  // walls
+  if (S.room !== "none") {
+    const R = S.room; ctx.lineWidth = Math.max(3, 0.1 * v.s); ctx.strokeStyle = css("--wall");
+    ctx.strokeRect(v.X(R.x_min) - ctx.lineWidth / 2, v.Y(R.y_max) - ctx.lineWidth / 2, (R.x_max - R.x_min) * v.s + ctx.lineWidth, (R.y_max - R.y_min) * v.s + ctx.lineWidth);
+  }
+  // table
+  const t = S.table;
+  poly(ctx, v, tableOutline(t)); ctx.fillStyle = css("--table"); ctx.fill();
+  ctx.strokeStyle = sel.type === "table" ? css("--sel") : css("--table-edge"); ctx.lineWidth = sel.type === "table" ? 2.5 : 1.5; ctx.stroke();
+  // obstacles
+  S.obstacles.forEach((o, i) => {
+    const W = obstacleWorld(o), col = W.pending ? css("--muted") : (W.tall ? css("--obst-tall") : css("--obst"));
+    ctx.fillStyle = "color-mix(in srgb, " + col + " 70%, transparent)"; ctx.strokeStyle = sel.type === "obst" && sel.i === i ? css("--sel") : col;
+    ctx.lineWidth = sel.type === "obst" && sel.i === i ? 2.5 : 1;
+    W.boxes.forEach((b) => { poly(ctx, v, b); ctx.fill(); ctx.stroke(); });
+    W.discs.forEach(([x, y, rr]) => { ctx.beginPath(); ctx.arc(v.X(x), v.Y(y), Math.max(rr * v.s, 2), 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); });
+    ctx.fillStyle = css("--ink"); ctx.font = "600 11px system-ui"; ctx.fillText("K" + (i + 1), v.X(o.x) + 4, v.Y(o.y) - 4);
+  });
+  // dock and pre-dock
+  if (GEOM && GEOM.dock) {
+    const [dx, dy, dyaw] = GEOM.dock;
+    drawRobot(ctx, v, dx, dy, dyaw / DEG, { stroke: css("--dock"), fill: "transparent", dash: [4, 4], width: 1.3, alpha: 0.9 });
+    const [px, py] = GEOM.pre_dock, s = 5; ctx.strokeStyle = css("--dock"); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(v.X(px) - s, v.Y(py) - s); ctx.lineTo(v.X(px) + s, v.Y(py) + s); ctx.moveTo(v.X(px) - s, v.Y(py) + s); ctx.lineTo(v.X(px) + s, v.Y(py) - s); ctx.stroke();
+  }
+  // result path
+  const res = selected >= 0 ? results[selected] : null;
+  if (res) {
+    const zc = ZC(), st = res.steps; ctx.lineWidth = 3; ctx.lineCap = "round";
+    for (let k = 0; k + 1 < st.length; k++) { ctx.strokeStyle = zc[st[k].zone]; ctx.beginPath(); ctx.moveTo(v.X(st[k].base[0]), v.Y(st[k].base[1])); ctx.lineTo(v.X(st[k + 1].base[0]), v.Y(st[k + 1].base[1])); ctx.stroke(); }
+    const fin = res.final.base, camOf = (yaw) => yaw / DEG + 180;
+    drawRobot(ctx, v, fin[0], fin[1], camOf(fin[2]), { alpha: playIdx === null ? 0.9 : 0.25, stroke: zc[st[st.length - 1].zone] });
+    if (playIdx !== null) {
+      const s = st[Math.min(playIdx, st.length - 1)], b = playIdx >= st.length ? fin : s.base;
+      drawRobot(ctx, v, b[0], b[1], camOf(b[2]), { stroke: zc[s.zone] });
+      if ($("showcarrot").checked && playIdx < st.length) { ctx.beginPath(); ctx.arc(v.X(s.carrot[0]), v.Y(s.carrot[1]), 5, 0, 2 * Math.PI); ctx.fillStyle = css("--ok"); ctx.fill(); }
+    }
+    drawRobot(ctx, v, r.x, r.y, r.camera_yaw_deg, { alpha: 0.35 });
+  } else {
+    drawRobot(ctx, v, r.x, r.y, r.camera_yaw_deg, { stroke: check.errors.length ? css("--err") : (sel.type === "robot" ? css("--sel") : undefined) });
+  }
+  // bottle
+  const b = S.bottle;
+  ctx.beginPath(); ctx.arc(v.X(b.x), v.Y(b.y), Math.max(INFO.bottle_radius * v.s, 4), 0, 2 * Math.PI);
+  ctx.fillStyle = css("--bottle"); ctx.fill(); ctx.strokeStyle = sel.type === "bottle" ? css("--sel") : css("--panel"); ctx.lineWidth = 1.5; ctx.stroke();
+  // handles
+  if (!res) handles().forEach((hd) => {
+    if (hd.from) { ctx.beginPath(); ctx.moveTo(v.X(hd.from[0]), v.Y(hd.from[1])); ctx.lineTo(v.X(hd.x), v.Y(hd.y)); ctx.strokeStyle = css("--gray"); ctx.lineWidth = 1.5; ctx.stroke(); }
+    (hd.kind === "rotate" ? roundHandle : squareHandle)(ctx, v, hd.x, hd.y, css("--gray"));
+  });
+}
+window.addEventListener("resize", drawRoom);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawRoom);
+["showfov", "showcarrot"].forEach((id) => $(id).addEventListener("change", drawRoom));
+
+function extent(withRoom = true) {
+  const xs = [], ys = [], add = (x, y) => { xs.push(x); ys.push(y); };
+  tableOutline(S.table, 16).forEach(([x, y]) => add(x, y));
+  const fp = INFO.footprint, r = S.robot_start; add(r.x - fp, r.y - fp); add(r.x + fp, r.y + fp);
+  S.obstacles.forEach((o) => { add(o.x - 0.4, o.y - 0.4); add(o.x + 0.4, o.y + 0.4); });
+  if (withRoom && S.room !== "none") { add(S.room.x_min, S.room.y_min); add(S.room.x_max, S.room.y_max); }
+  return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+}
+function fitView() {
+  const e = extent(), m = 0.5, w = room.clientWidth, h = room.clientHeight;
+  VIEW.cx = (e[0] + e[1]) / 2; VIEW.cy = (e[2] + e[3]) / 2;
+  VIEW.s = Math.min(w / (e[1] - e[0] + 2 * m), h / (e[3] - e[2] + 2 * m)); drawRoom();
+}
+$("btn-fit").addEventListener("click", fitView);
+
+// ------------------------------------------------------------------ mouse
+function tableSdf(x, y) {
+  const t = S.table, c = t.center, [qx, qy] = rot(x - c.x, y - c.y, -c.yaw_deg * DEG), a = t.size[0] / 2, b = (t.size[1] ?? t.size[0]) / 2;
+  if (t.shape === "round") return Math.hypot(qx, qy) - a;
+  if (t.shape === "oval") return Math.hypot(Math.max(Math.abs(qx) - Math.max(a - b, 0), 0), qy) - b;
+  const dx = Math.abs(qx) - a, dy = Math.abs(qy) - b; return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0);
+}
+function pick(x, y, v) {
+  const tol = 9 / v.s;
+  for (const hd of handles()) if (Math.hypot(x - hd.x, y - hd.y) < tol) return { ...hd, type: "handle" };
+  const b = S.bottle; if (Math.hypot(x - b.x, y - b.y) < Math.max(INFO.bottle_radius, 7 / v.s)) return { type: "bottle" };
+  const r = S.robot_start; if (Math.hypot(x - r.x, y - r.y) < INFO.footprint) return { type: "robot" };
+  for (let i = S.obstacles.length - 1; i >= 0; i--) {
+    const o = S.obstacles[i], [lx, ly] = rot(x - o.x, y - o.y, -(o.yaw_deg || 0) * DEG), e = obstacleExtent(o);
+    if (lx >= e[0] - 0.03 && lx <= e[1] + 0.03 && ly >= e[2] - 0.03 && ly <= e[3] + 0.03) return { type: "obst", i };
+  }
+  if (tableSdf(x, y) < 0.02) return { type: "table" };
+  return null;
+}
+const RESIZE = {   // kind -> fields scaled by the resize handle: [field along local x (full = 2 x half), along local y]
+  box: ["w", "d"], cabinet: ["w", "d"], side_table: ["w", "d"], bench: ["l", "d"], chair: ["w", "w"], partition: ["w", null],
+  sofa_l: ["l1", "l2"], bin: ["r", "r"], stool: ["r", "r"], tripod: ["r", "r"], pole: ["base_r", "base_r"] };
+let drag = null;
+const snap = (val, step, fine) => r4(fine ? Math.round(val * 1000) / 1000 : Math.round(val / step) * step);
+room.addEventListener("pointerdown", (e) => {
+  if (!INFO || !S) return;
+  const rc = room.getBoundingClientRect(), v = V(), x = v.x(e.clientX - rc.left), y = v.y(e.clientY - rc.top);
+  if (results.length) { results = []; selected = -1; playIdx = null; renderResults(); }
+  const p = pick(x, y, v);
+  room.focus({ preventScroll: true });            // keys (Delete, arrows, [ ]) go to the canvas
+  room.setPointerCapture(e.pointerId);
+  if (!p) { drag = { mode: "pan", px: e.clientX, py: e.clientY, cx: VIEW.cx, cy: VIEW.cy }; room.style.cursor = "grabbing"; return; }
+  if (p.type !== "handle") { sel = { type: p.type, i: p.i ?? -1 }; renderObstacles(); }
+  const o = sel.type === "obst" ? S.obstacles[sel.i] : null;
+  drag = { mode: p.type === "handle" ? p.kind + ":" + p.target : "move", x0: x, y0: y, snap0: JSON.parse(JSON.stringify(S)), obst: o, ext: o ? obstacleExtent(o) : null };
+  drawRoom(); e.preventDefault();
+});
+room.addEventListener("pointermove", (e) => {
+  if (!INFO || !S) return;
+  const rc = room.getBoundingClientRect(), v = V(), x = v.x(e.clientX - rc.left), y = v.y(e.clientY - rc.top);
+  $("cursor").textContent = `x ${x.toFixed(2)}  y ${y.toFixed(2)} m`;
+  if (!drag) { const p = pick(x, y, v); room.style.cursor = p ? (p.type === "handle" ? "pointer" : "grab") : "default"; return; }
+  if (drag.mode === "pan") { VIEW.cx = drag.cx - (e.clientX - drag.px) / VIEW.s; VIEW.cy = drag.cy + (e.clientY - drag.py) / VIEW.s; drawRoom(); return; }
+  const f = e.shiftKey, s0 = drag.snap0, dx = x - drag.x0, dy = y - drag.y0, st = 0.01;
+  if (drag.mode === "move") {
+    if (sel.type === "robot") { S.robot_start.x = snap(s0.robot_start.x + dx, st, f); S.robot_start.y = snap(s0.robot_start.y + dy, st, f); }
+    else if (sel.type === "bottle") { S.bottle.x = snap(s0.bottle.x + dx, 0.005, f); S.bottle.y = snap(s0.bottle.y + dy, 0.005, f); }
+    else if (sel.type === "table") {
+      S.table.center.x = snap(s0.table.center.x + dx, st, f); S.table.center.y = snap(s0.table.center.y + dy, st, f);
+      if ($("carry").checked) { S.bottle.x = r4(s0.bottle.x + S.table.center.x - s0.table.center.x); S.bottle.y = r4(s0.bottle.y + S.table.center.y - s0.table.center.y); }
+    } else if (sel.type === "obst") { const o = S.obstacles[sel.i], o0 = s0.obstacles[sel.i]; o.x = snap(o0.x + dx, st, f); o.y = snap(o0.y + dy, st, f); }
+  } else if (drag.mode === "rotate:robot") {
+    const r = S.robot_start, d = Math.atan2(y - r.y, x - r.x) / DEG; r.camera_yaw_deg = wrapDeg(f ? Math.round(d * 10) / 10 : Math.round(d));
+  } else if (drag.mode === "rotate:table") {
+    const c = S.table.center, d = wrapDeg(f ? Math.round(Math.atan2(y - c.y, x - c.x) / DEG * 10) / 10 : Math.round(Math.atan2(y - c.y, x - c.x) / DEG));
+    const da = (d - s0.table.center.yaw_deg) * DEG; c.yaw_deg = d;
+    if ($("carry").checked) { const [bx, by] = rot(s0.bottle.x - c.x, s0.bottle.y - c.y, da); S.bottle.x = r4(c.x + bx); S.bottle.y = r4(c.y + by); }
+  } else if (drag.mode === "rotate:obst") {
+    const o = S.obstacles[sel.i], e0 = drag.ext, base = Math.atan2((e0[2] + e0[3]) / 2, e0[1] + 0.18);
+    o.yaw_deg = wrapDeg(Math.round((Math.atan2(y - o.y, x - o.x) - base) / DEG / (f ? 0.1 : 1)) * (f ? 0.1 : 1));
+  } else if (drag.mode === "resize:table") {
+    const t = S.table, c = t.center, [lx, ly] = rot(x - c.x, y - c.y, -c.yaw_deg * DEG);
+    if (t.shape === "round") t.size = [Math.max(0.2, snap(2 * Math.hypot(lx, ly), st, f))];
+    else { t.size = [Math.max(0.2, snap(2 * Math.abs(lx), st, f)), Math.max(0.2, snap(2 * Math.abs(ly), st, f))]; if (t.shape === "oval" && t.size[1] > t.size[0]) t.size[1] = t.size[0]; }
+  } else if (drag.mode === "resize:obst") {
+    const o = S.obstacles[sel.i], o0 = s0.obstacles[sel.i], e0 = drag.ext, [lx, ly] = rot(x - o.x, y - o.y, -(o.yaw_deg || 0) * DEG);
+    const [fx, fy] = RESIZE[o.kind] || [null, null];
+    const kx = Math.max(lx, 0.02) / Math.max(e0[1], 0.02), ky = Math.max(ly, 0.02) / Math.max(e0[3], 0.02);
+    if (fx && fx === fy) { const k = Math.max(kx, ky); o[fx] = Math.max(0.02, snap(o0[fx] * k, 0.005, f)); }
+    else { if (fx) o[fx] = Math.max(0.05, snap(o0[fx] * kx, st, f)); if (fy) o[fy] = Math.max(0.05, snap(o0[fy] * ky, st, f)); }
+    if (o.kind === "pole") o.r = Math.min(o.r, o.base_r);
+    if (o.kind === "sofa_l" && o.l2 <= o.d) o.l2 = r4(o.d + 0.1);
+  }
+  sceneChanged();
+});
+const endDrag = () => { drag = null; room.style.cursor = "default"; };
+room.addEventListener("pointerup", endDrag); room.addEventListener("pointercancel", endDrag);
+room.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const rc = room.getBoundingClientRect(), v = V(), x = v.x(e.clientX - rc.left), y = v.y(e.clientY - rc.top);
+  const k = Math.exp(-e.deltaY * 0.0015); VIEW.s = Math.min(600, Math.max(15, VIEW.s * k));
+  const v2 = V(); VIEW.cx += x - v2.x(e.clientX - rc.left); VIEW.cy += y - v2.y(e.clientY - rc.top); drawRoom();
+}, { passive: false });
+room.tabIndex = 0;
+room.addEventListener("keydown", (e) => {
+  if (!S) return;
+  const step = e.shiftKey ? 0.1 : 0.01, dd = e.shiftKey ? 5 : 1;
+  const mv = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+  const target = sel.type === "robot" ? S.robot_start : sel.type === "bottle" ? S.bottle : sel.type === "table" ? S.table.center : S.obstacles[sel.i];
+  if (mv && target) { target.x = r4(target.x + mv[0]); target.y = r4(target.y + mv[1]); if (sel.type === "table" && $("carry").checked) { S.bottle.x = r4(S.bottle.x + mv[0]); S.bottle.y = r4(S.bottle.y + mv[1]); } e.preventDefault(); sceneChanged(); return; }
+  if (e.key === "[" || e.key === "]" || e.key === "{" || e.key === "}") {
+    const s = (e.key === "[" || e.key === "{") ? dd : -dd;
+    if (sel.type === "robot") S.robot_start.camera_yaw_deg = wrapDeg(S.robot_start.camera_yaw_deg + s);
+    else if (sel.type === "table") S.table.center.yaw_deg = wrapDeg(S.table.center.yaw_deg + s);
+    else if (sel.type === "obst") S.obstacles[sel.i].yaw_deg = wrapDeg((S.obstacles[sel.i].yaw_deg || 0) + s);
+    e.preventDefault(); sceneChanged(); return;
+  }
+  if ((e.key === "Delete" || e.key === "Backspace") && sel.type === "obst") { removeObstacle(sel.i); e.preventDefault(); }
+});
+
+// ------------------------------------------------------------------ models
+function renderModels() {
+  const box = $("models"); box.innerHTML = "";
+  const groups = [...new Set(INFO.models.map((m) => m.group))];
+  for (const gname of groups) {
+    const h = document.createElement("div"); h.className = "sec"; h.textContent = gname; box.appendChild(h);
+    for (const m of INFO.models.filter((x) => x.group === gname)) {
+      const l = document.createElement("label");
+      const tags = (m.recommended ? '<span class="tag">recommended</span>' : "") + (m.export ? `<span class="tag exp" title="${m.export}: driven by its robot runtime">export</span>` : "")
+                 + (m.camera ? "" : '<span class="tag" title="Privileged: uses the true state, not only the camera">privileged</span>');
+      l.innerHTML = `<input type="checkbox" value="${m.name}" ${m.default ? "checked" : ""}><span>${m.label}${tags}<br><code>${m.name}</code></span>`;
+      box.appendChild(l);
+    }
+  }
+}
+const chosen = () => [...document.querySelectorAll("#models input:checked")].map((i) => i.value);
+
+// ------------------------------------------------------------------ generator / test layouts
+function showSource() {
+  const s = S.source, el = $("src");
+  if (!s) { el.textContent = ""; return; }
+  const ed = s.edited ? " · edited by hand" : "";
+  el.textContent = s.kind === "generated" ? `Generated: family ${s.family}, seed ${s.seed}${ed}` :
+                   s.kind === "test_layout" ? `Test layout ${s.index} of ${s.family} (seed 2026)${ed}` : "";
+  if (S.evaluation && S.evaluation.length && !s.edited) {
+    const d = document.createElement("div"); d.className = "evals";
+    d.textContent = "In the saved 512-layout evaluation: " + S.evaluation.map((x) => `${x.model} ${x.outcome}`).join(" · ");
+    el.appendChild(d);
+  }
+}
+function loadScene(sc, keepView = false) {
+  S = { ...template(), ...sc }; delete S.evaluation;
+  if (sc.evaluation) S.evaluation = sc.evaluation;
+  $("name").value = sc.name || "my_scene"; sel = { type: "robot", i: -1 }; lastCount = -1;
+  showSource(); toInputs(); if (!keepView) fitView();
+  if (results.length) { results = []; selected = -1; playIdx = null; renderResults(); }
+  clearTimeout(checkTimer); runCheck();
+}
+async function generate() {
+  try {
+    setStatus("generating…", "busy"); showProgress("drawing a scene with the generator (visible bottle, free route)…");
+    const seed = $("genseed").value.trim();
+    const sc = await api("/api/generate", { family: $("family").value, seed: seed === "" ? null : parseInt(seed) });
+    loadScene(sc); setStatus("ready", "ok"); showProgress(`Generated ${sc.name}. Edit it or run it.`);
+  } catch (e) { showProgress(e.message, true); setStatus("error", "err"); }
+}
+$("btn-gen").addEventListener("click", generate);
+$("btn-test").addEventListener("click", async () => {
+  try {
+    setStatus("loading…", "busy");
+    const sc = await api("/api/test_layout", { family: $("family").value, index: parseInt($("testidx").value) || 0 });
+    loadScene(sc); setStatus("ready", "ok"); showProgress(`Loaded ${sc.name}.`);
+  } catch (e) { showProgress(e.message, true); setStatus("error", "err"); }
+});
+$("btn-new").addEventListener("click", () => loadScene(template()));
+
+// ------------------------------------------------------------------ run
+$("btn-run").addEventListener("click", async () => {
+  const models = chosen();
+  if (!models.length) { showProgress("Select at least one model.", true); return; }
+  const body = { scene: sceneObj(), models, cam: $("cam").value, video: $("video").checked, ckpt: $("ckpt").value,
+                 seed: parseInt($("seed").value) || 0, allow_rejected: $("anyway").checked };
+  $("btn-run").disabled = true; results = []; selected = -1; playIdx = null; renderResults();
+  setStatus("simulating…", "busy"); showProgress("queued…");
+  try { const { job } = await api("/api/run", body); await poll(job); }
+  catch (e) { showProgress(e.message, true); setStatus("error", "err"); }
+  updateRunButton(); loadSaved();
+});
+async function poll(job) {
+  for (;;) {
+    const j = await api("/api/jobs/" + job);
+    if (j.results.length !== results.length) { results = j.results; if (selected < 0) selected = 0; renderResults(); drawRoom(); }
+    if (j.state === "done") { showProgress(summary()); setStatus("ready", "ok"); break; }
+    if (j.state === "error") { showProgress(j.error, true); setStatus("error", "err"); break; }
+    showProgress(j.progress + "…");
+    await new Promise((r) => setTimeout(r, 500));
+  }
+}
+function summary() { const ok = results.filter((r) => r.outcome === "SUCCESS").length; return `${ok}/${results.length} succeeded. Saved to scenes/lab/${results[0]?.scene ?? ""}/`; }
+$("btn-viewer").addEventListener("click", async () => {
+  const m = chosen()[0] || INFO.recommended;
+  try { const r = await api("/api/viewer", { scene: sceneObj(), model: m, cam: $("cam").value }); showProgress(r.message + " — " + r.command); }
+  catch (e) { showProgress(e.message, true); }
+});
+
+// ------------------------------------------------------------------ results
+const DRIVER = { robot_runtime: "driven by the robot runtime", policy: "simulator-side policy (no robot export)" };
+function s2r(r) {
+  const f = r.files || {}; if (!f.csv) return "";
+  const tip = r.driver === "robot_runtime" ? `Commands came from ${r.export}/${r.runtime === "teacher" ? "cmrl_teacher_runtime.py (measured scene plan, no camera)" : "cmrl_gen_runtime.py fed the simulated ZED frames and sensors"}: the robot's own loop` : "No export of this model: the trace holds the simulator-side policy's commands";
+  return `<div class="s2r" onclick="event.stopPropagation()"><span class="drv ${r.driver || ""}" title="${tip}">${DRIVER[r.driver] || r.driver}</span>
+    <span class="lbl">robot trace</span><a href="${f.csv}" download>CSV</a><a href="${f.json}" download>JSON</a>${f.frames ? `<a href="${f.frames}" download title="ZED depth + bottle mask of every tick (npz)">frames</a>` : ""}${f.plan ? `<a href="${f.plan}" download title="Measured-scene plan the teacher runtime reads">scene plan</a>` : ""}
+    ${f.setup ? `<a href="${f.setup}" target="_blank" title="How to build this scene in the real room">setup.md</a>` : ""}${f.sheet ? `<a href="${f.sheet}" target="_blank" title="Printable tape-measure sheet in the robot's frame">sheet</a>` : ""}</div>`;
+}
+const fmt = (v, u = " s") => v === null || v === undefined ? "–" : v.toFixed(1) + u;
+function renderResults() {
+  const sec = $("results-sec"), box = $("results");
+  sec.hidden = !results.length; $("legend-path").hidden = !results.length; box.innerHTML = "";
+  if (!results.length) { drawRoom(); return; }
+  $("results-title").textContent = `Results · ${results[0].scene}` + (results[0].cam === "dr" ? " · camera DR" : "");
+  const zc = ZC();
+  results.forEach((r, i) => {
+    const c = document.createElement("div"); c.className = "card res" + (i === selected ? " sel" : "");
+    const T = Math.max(r.end_t, 0.1);
+    const segs = r.segments.map((s) => `<div title="${s.zone} ${s.t0.toFixed(1)}–${s.t1.toFixed(1)} s" style="width:${(100 * (s.t1 - s.t0) / T).toFixed(2)}%;background:${zc[s.zone]}"></div>`).join("");
+    const cf = r.camera_first_share === null || r.camera_first_share === undefined ? "–" : Math.round(100 * r.camera_first_share) + " %";
+    c.innerHTML = `
+      <div class="top"><span class="name"></span><span class="badge ${r.outcome}">${r.outcome}</span></div>
+      <div class="run">${r.model}${r.ckpt !== "best" && r.ckpt !== "-" ? " · " + r.ckpt : ""} · camera ${r.cam} · seed ${r.seed} · ${r.sim_s ?? "?"} s on ${r.device ?? "?"}</div>
+      ${r.reason ? `<div class="reason">${r.reason}</div>` : ""}
+      <div class="stats">
+        <div><b>${fmt(r.end_t)}</b><span>${r.outcome === "SUCCESS" ? "success at" : "ended at"}</span></div>
+        <div><b>${fmt(r.near_t)}</b><span>reached bottle</span></div>
+        <div><b>${r.path_m.toFixed(2)} m</b><span>driven</span></div>
+        <div><b>${cf}</b><span>camera-first</span></div>
+        <div><b>${r.min_clearance_m === null || r.min_clearance_m === undefined ? "–" : (r.min_clearance_m * 100).toFixed(0) + " cm"}</b><span>min clearance</span></div>
+      </div>
+      <div class="zbar">${segs}</div>
+      <div class="zaxis"><span>0 s</span><span>far → gray → near (gate zones)</span><span>${T.toFixed(1)} s</span></div>
+      ${s2r(r)}
+      ${r.video ? `<video src="${r.video}" controls muted playsinline preload="metadata"></video>` : ""}`;
+    c.querySelector(".name").textContent = r.label;
+    c.addEventListener("click", (e) => { if (e.target.tagName === "VIDEO") return; selected = i; playIdx = null; renderResults(); });
+    const vid = c.querySelector("video");
+    if (vid) {
+      const sync = () => { if (selected !== i) { selected = i; document.querySelectorAll(".res").forEach((el, k) => el.classList.toggle("sel", k === i)); }
+                           playIdx = Math.floor(vid.currentTime * (INFO?.rate_hz || 10)); drawRoom(); };
+      vid.addEventListener("timeupdate", sync); vid.addEventListener("seeked", sync);
+      vid.addEventListener("play", () => { const f = () => { if (!vid.paused && !vid.ended) { sync(); requestAnimationFrame(f); } }; requestAnimationFrame(f); });
+    }
+    box.appendChild(c);
+  });
+  drawRoom();
+}
+
+// ------------------------------------------------------------------ saved scenes
+async function loadSaved() {
+  let list = [];
+  try { list = await api("/api/scenes"); } catch (e) { return; }
+  const box = $("saved"); box.innerHTML = "";
+  if (!list.length) { box.innerHTML = '<div class="empty">None yet. Running a scene saves it.</div>'; return; }
+  for (const s of list.slice(0, 30)) {
+    const ok = s.runs.filter((r) => r.outcome === "SUCCESS").length;
+    const d = document.createElement("div"); d.className = "item";
+    d.innerHTML = `<div><div class="nm"></div><div class="meta">${s.obstacles} obstacle${s.obstacles === 1 ? "" : "s"} · ${s.runs.length ? `${ok}/${s.runs.length} runs succeeded` : "not run yet"}</div></div><button class="small">Load</button>`;
+    d.querySelector(".nm").textContent = s.name;
+    d.querySelector("button").addEventListener("click", () => openSaved(s.name));
+    box.appendChild(d);
+  }
+}
+async function openSaved(name) {
+  try {
+    const j = await api("/api/scenes/" + encodeURIComponent(name));
+    loadScene(j.scene);
+    results = j.results.map((r) => ({ ...r, scene: name })); selected = results.length ? 0 : -1; playIdx = null;
+    renderResults();
+    showProgress(results.length ? `Loaded ${results.length} saved run(s).` : "Loaded scene.");
+  } catch (e) { showProgress(e.message, true); }
+}
+
+// ------------------------------------------------------------------ start
+(async function init() {
+  try {
+    INFO = await api("/api/info");
+    INFO.kinds.forEach((k) => KIND[k.kind] = k);
+    $("addkind").innerHTML = INFO.kinds.map((k) => `<option value="${k.kind}">${k.kind}${k.trained ? "" : " (held out)"}</option>`).join("");
+    $("family").innerHTML = INFO.families.map((f) => `<option value="${f.name}">${f.name} · ${f.label}</option>`).join("");
+    renderModels(); setStatus(`ready · simulating on ${INFO.device}`, "ok");
+    if (!INFO.display) $("btn-viewer").title = "No display on the server; the 3-D viewer needs a desktop session";
+  } catch (e) { setStatus("server not reachable", "err"); showProgress("Start it with: scripts/py.sh -m cmrl.scene_lab", true); return; }
+  loadScene(template()); loadSaved();
+})();
+</script>
+</body>
+</html>

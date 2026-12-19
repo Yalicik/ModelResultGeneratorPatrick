@@ -1,0 +1,23 @@
+# Motion-quality score references (cmrl/motion_quality.py). expert = privileged expert, nominal test split
+# (runs/expert/mq_s2026_dtdefault_best.json, frozen 2026-12-12) = score 100; poor = score 0.
+# Poor values were fixed from the expert values and physical limits after inspecting only the expert and
+# main_two_gated_s1 (the first test run of the metric), before any other policy was evaluated.
+references:
+  act_jerk_base: {expert: 0.0366011, poor: 0.109803}   # 3 x expert (no physical tolerance; three times as jerky / slow as the expert scores 0)
+  act_jerk_arm: {expert: 0.069792, poor: 0.209376}   # 3 x expert (no physical tolerance; three times as jerky / slow as the expert scores 0)
+  joint_jerk_arm: {expert: 8.34932, poor: 25.048}   # 3 x expert (no physical tolerance; three times as jerky / slow as the expert scores 0)
+  base_jerk: {expert: 0.932937, poor: 2.79881}   # 3 x expert (no physical tolerance; three times as jerky / slow as the expert scores 0)
+  base_rev: {expert: 0.056557, poor: 0.169671}   # 3 x expert (no physical tolerance; three times as jerky / slow as the expert scores 0)
+  arm_flips: {expert: 0.220559, poor: 0.661677}   # 3 x expert (no physical tolerance; three times as jerky / slow as the expert scores 0)
+  grasp_err_mm: {expert: 19.3203, poor: 39.3203}   # expert + 20 mm: grasp point off by ~60 % of the bottle radius (32.5 mm)
+  extra_closes: {expert: 0, poor: 1}   # one re-grasp per episode on average
+  slip_mm: {expert: 0.74553, poor: 10.7455}   # expert + 10 mm of bottle movement in the hand
+  hold_tilt: {expert: 16.1387, poor: 30}   # success tolerance (30 deg)
+  lift_err_mm: {expert: 10.5458, poor: 40.5458}   # expert + 30 mm (hold tolerance of the goal reward)
+  near_to_grasp_s: {expert: 1.01973, poor: 3.05918}   # 3 x expert (no physical tolerance; three times as jerky / slow as the expert scores 0)
+  gray_both: {expert: 0.454788, poor: 0}   # never moving base and arm together in the gray zone
+  gray_restarts: {expert: 0, poor: 1}   # one base stop-and-restart per gray-zone approach
+  handover_acc: {expert: 0.159277, poor: 0.5}   # braking at the Kobuki slew limit (accel_v = 0.5 m/s^2)
+  arm_onset_acc: {expert: 4.3066, poor: 12.9198}   # 3 x expert (no physical tolerance; three times as jerky / slow as the expert scores 0)
+  arm_move_far: {expert: 0.0358693, poor: 0.5}   # arm moving in half of the far-zone steps
+  base_move_near: {expert: 0.00197877, poor: 0.5}   # base moving in half of the pre-grasp near-zone steps

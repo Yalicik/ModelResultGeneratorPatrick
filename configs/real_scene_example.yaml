@@ -1,0 +1,40 @@
+# Measured real scene for the teacher test without perception (deploy/teacher_replica.py).
+# Copy this file, replace the numbers with your tape measurements, keep the units: metres and degrees.
+#
+# Floor frame: pick a fixed origin on the floor (a tape cross) and a +x direction (a tape line); +y is 90 deg to the
+# left of +x seen from above; angles are counter-clockwise from +x. Measure everything in this one frame.
+# Accuracy that matters most: the bottle position (+-1 cm), the robot start position (+-1-2 cm) and heading (+-2 deg).
+#
+# Trained ranges (outside them the replica warns): table top 0.42-0.55 m; rect sides 0.5-1.2 m, round 0.6-1.0 m;
+# bottle 5-20 cm in from the table edge; start 0.6-3.5 m from the table edge and <= 3.2 m from the bottle, with the
+# camera within 34 deg of the bottle direction; obstacles >= 0.55 m from the start and the docking spot, >= 0.65 m
+# from the table, >= 0.75 m apart.
+
+robot_start:
+  x: 0.10                # Kobuki centre = midpoint between the two drive wheels
+  y: -1.30
+  camera_yaw_deg: 95.0   # the direction the ZED 2 looks (the arm side). The bumper points the opposite way.
+
+table:
+  shape: rect            # rect | round | oval
+  size: [0.80, 0.60]     # rect: [length along yaw_deg, width]; round: [diameter]; oval: [length, width]
+  top_height: 0.50       # floor to the top surface
+  center: {x: 0.0, y: 0.0, yaw_deg: 0.0}
+
+bottle:                  # 0.5 L bottle standing upright (6.5 cm diameter, 20.5 cm body + 4 cm neck)
+  x: 0.0
+  y: -0.22               # 8 cm in from the table edge at y = -0.30
+
+room: none               # or {x_min: , x_max: , y_min: , y_max: } for four walls parallel to the frame axes
+
+obstacles: []            # up to 7. Kinds and their size fields (m), x / y = centre, yaw_deg = orientation:
+#  - {kind: box,        x: , y: , yaw_deg: , w: , d: , h: }
+#  - {kind: cabinet,    x: , y: , yaw_deg: , w: , d: , h: }       # a box taller than ~1 m
+#  - {kind: bin,        x: , y: , r: , h: }
+#  - {kind: pole,       x: , y: , r: , h: , base_r: }             # floor lamp: pole on a base disc
+#  - {kind: chair,      x: , y: , yaw_deg: , w: , seat: , back: }  # square seat w x w, seat / backrest heights;
+#                                                                  # the backrest is on the chair's -x side
+#  - {kind: stool,      x: , y: , r: , h: }
+#  - {kind: side_table, x: , y: , yaw_deg: , w: , d: , h: }
+#  - {kind: bench,      x: , y: , yaw_deg: , l: , d: , h: }
+#  - {kind: partition,  x: , y: , yaw_deg: , w: , h: }             # thin panel, w along yaw_deg

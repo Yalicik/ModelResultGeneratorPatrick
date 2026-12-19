@@ -1,0 +1,16 @@
+# Simulation + Scene Lab (pinned to the versions the models were trained with)
+playground==1.0.1
+reaf==1.1.2
+reaf-sim==1.0.1
+mujoco==4.0.1
+mujoco-warp==4.0.1
+warp-lang==1.18.0
+torch==2.13.0
+numpy==2.5.5
+pyyaml==6.0.3
+imageio==2.38.2
+imageio-ffmpeg==0.8.1
+pillow==13.0.0
+matplotlib==3.11.2
+pytest
+# robot-side runtime only (exports/): numpy + torch

@@ -1,0 +1,139 @@
+{
+  "built": "2026-12-19T12:02:05+00:00",
+  "recommended": "gen_gmap_gated_s1",
+  "teachers": "full training checkpoints",
+  "exports": [
+    "bccheck_two_gated",
+    "cam_modular",
+    "cam_vis_gated_s1",
+    "deploy_two_gated_dr_s1",
+    "fwd2_vis_gated_s1",
+    "fwd_vis_gated_s1",
+    "gen_gmap_gated_s1",
+    "gen_teacher_s1",
+    "main_two_gated_s1"
+  ],
+  "test_layout_families": 9,
+  "models": [
+    {
+      "name": "gen_gmap_gated_s1",
+      "file": "runs/gen_gmap_gated_s1/best.pt",
+      "arch": "gmap_gated",
+      "seed": 1,
+      "teacher": "gen_teacher_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.96484375,
+      "sha256": "5cac5560dc79d6b355ff402d5ad1fb82ca0b25a614258695abf968f762ebae7e"
+    },
+    {
+      "name": "gen_teacher_s1",
+      "file": "runs/gen_teacher_s1/best.pt",
+      "arch": "two_gated",
+      "seed": 1,
+      "teacher": null,
+      "stored": "full teacher training checkpoint",
+      "val_success": 0.91796875,
+      "sha256": "cb7b54680a216980716b41bc9c062283924740556a1c9dc06451f96d9f144bee"
+    },
+    {
+      "name": "gen_gmap_gated_s2",
+      "file": "runs/gen_gmap_gated_s2/best.pt",
+      "arch": "gmap_gated",
+      "seed": 2,
+      "teacher": "gen_teacher_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.95703125,
+      "sha256": "40fa298c3ba7dbfe95c77c48b30cd2691f6ac4fbf2311e8f0417770c5e89acd1"
+    },
+    {
+      "name": "gen_gmap_gated_s1c",
+      "file": "runs/gen_gmap_gated_s1c/best.pt",
+      "arch": "gmap_gated",
+      "seed": 11,
+      "teacher": "gen_teacher_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.921875,
+      "sha256": "1575c8006810b9a395df2c448c0de93ddea1e09e3d57ddde26380e7a4bff7814"
+    },
+    {
+      "name": "gen_gmap_gated_s1p",
+      "file": "runs/gen_gmap_gated_s1p/best.pt",
+      "arch": "gmap_gated",
+      "seed": 11,
+      "teacher": "gen_teacher_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.859375,
+      "sha256": "7a0dff721c19484ec8697520715f5a2942751341eba681fed1d6db591ddc661e"
+    },
+    {
+      "name": "gen_gmap_mono_s1",
+      "file": "runs/gen_gmap_mono_s1/best.pt",
+      "arch": "gmap_mono",
+      "seed": 1,
+      "teacher": "gen_teacher_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.953125,
+      "sha256": "2f5f693243d66f8d72dcd4cb91ddfec8c12be82332ad92b17f0b17cc76f5d55c"
+    },
+    {
+      "name": "gen_gnoroute_gated_s1",
+      "file": "runs/gen_gnoroute_gated_s1/best.pt",
+      "arch": "gnoroute_gated",
+      "seed": 1,
+      "teacher": "gen_teacher_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.90625,
+      "sha256": "31877aa96bcc5d88f37766b34d08ba364812b9d6dd774c6d4a004bc588987431"
+    },
+    {
+      "name": "gen_gold_gated_s1",
+      "file": "runs/gen_gold_gated_s1/best.pt",
+      "arch": "gold_gated",
+      "seed": 1,
+      "teacher": "gen_teacher_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.71484375,
+      "sha256": "af61a50fcce2efcdb1d91741497aa8fe71ade673ac81ce3ab2506950ae07389d"
+    },
+    {
+      "name": "gen_res_s1",
+      "file": "runs/gen_res_s1/best.pt",
+      "arch": "gmap_gated",
+      "seed": 1,
+      "teacher": "gen_teacher_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.6796875,
+      "sha256": "475419aa04b6a0f3ee267ba77f176a666593da3df29b20aba6e039866b122824"
+    },
+    {
+      "name": "old:fwd2_vis_gated_s1",
+      "file": "runs/fwd2_vis_gated_s1/best.pt",
+      "arch": "vis_gated",
+      "seed": 1,
+      "teacher": "fwd_route_two_gated_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.73828125,
+      "sha256": "b7b5a125a0829388ab8e308fca51716e11ccfe37581adc7a5f502ede9f35bf88"
+    },
+    {
+      "name": "old:fwd2_vis_mono_s1",
+      "file": "runs/fwd2_vis_mono_s1/best.pt",
+      "arch": "vis_mono",
+      "seed": 1,
+      "teacher": "fwd_route_two_gated_s1",
+      "stored": "as trained (actor + normaliser)",
+      "val_success": 0.73828125,
+      "sha256": "428118965c5b0a6e215ba453b124f37374d0e057d32c5a7b67611776c2b8417c"
+    },
+    {
+      "name": "fwd_route_two_gated_s1",
+      "file": "runs/fwd_route_two_gated_s1/best.pt",
+      "arch": "two_gated",
+      "seed": 1,
+      "teacher": null,
+      "stored": "full teacher training checkpoint",
+      "val_success": 0.98046875,
+      "sha256": "24a4faa5b4eeee0c43ce1323c3ccd843370db50b29d1d5734b0343323028685b"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Real scene 2026-12-14: water bottle on a chair seat, straight ahead of the robot (deploy/teacher_replica.py).
+# Robot frame: origin = Kobuki centre, +x = the direction the ZED 2 looks (the arm side), +y = 90 deg to its left.
+#
+# User's tape measurements (from the Kobuki's rim; Kobuki radius 0.176 m):
+#   Kobuki rim -> chair front edge   0.90 m  -> edge at x = 1.076
+#   Kobuki rim -> water bottle       1.08 m  -> bottle centre at x = 1.256 (ASSUMED: measured to the bottle centre;
+#                                                if measured to its near side, add 0.0325)
+#   chair seat height                0.49 m
+#   bottle "directly in front"       -> y = 0
+# ASSUMED (not measured): seat 0.45 x 0.45 m, square to the robot's line and centred on it; backrest on the far side
+# (not modelled: the robot approaches from the front edge).
+
+robot_start:
+  x: 0.0
+  y: 0.0
+  camera_yaw_deg: 0.0
+
+table:
+  shape: rect
+  size: [0.45, 0.45]
+  top_height: 0.49
+  center: {x: 1.301, y: 0.0, yaw_deg: 0.0}
+
+bottle:
+  x: 1.256
+  y: 0.0
+
+room: none
+
+obstacles: []

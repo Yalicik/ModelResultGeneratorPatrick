@@ -1,0 +1,57 @@
+# Pick-and-hold task for Patrick (Kobuki + 3-DOF arm + 2 fingers). SI units, radians unless *_deg.
+# Geometry follows TotalProject/configs/task.yaml (same table, same bottle) so results are comparable.
+schema_version: 1
+task: pick_and_hold
+
+table:              # fixed at the world origin, axis aligned; the robot start pose is randomised instead
+  height: 0.50
+  size_xy: [0.60, 0.60]
+  thickness: 0.03
+  friction: 0.8
+
+object:             # 0.5 L water bottle (TotalProject 2026-12-08), body + neck
+  radius: 0.0325
+  height: 0.205
+  neck: {radius: 0.0135, height: 0.040}
+  mass: 0.52
+  friction: 1.0
+  # Spawn: on the table, within `max_depth` of the nearest edge (beyond that the 3-DOF arm cannot
+  # reach from a collision-free dock, TotalProject Stage 0) and at least `edge_margin` inside it.
+  edge_margin: 0.05
+  max_depth: 0.20
+
+start:              # robot start, sampled in the table frame
+  min_clearance: 0.30         # footprint-to-table distance at the start, m
+  max_distance: 2.0           # base centre to table centre, m (upper bound)
+  room_half: 2.5              # free floor is [-room_half, room_half]^2
+
+base:
+  footprint_radius: 0.234     # conservative circle around chassis, stack, camera, arm (TotalProject)
+  min_clearance_failure: 0.03 # footprint closer than this to the table = collision failure
+
+control:
+  rate_hz: 10
+  physics_dt: 0.004           # training; expert 502/512 vs 503/512 at 0.002 (final policies re-checked at 0.002)
+  max_v: 0.25                 # m/s, Kobuki command limit used by the policy
+  max_w: 1.0                  # rad/s
+  accel_v: 0.5                # m/s^2  (command slew, as on the robot)
+  accel_w: 2.0                # rad/s^2
+  arm_delta_max: [0.08, 0.08, 0.15]   # rad per control step for yaw, pitch, roll (= max_speed / rate)
+  closure_open_deg: -32.0
+  closure_closed_deg: 0.0
+
+episode:
+  time_limit: 45.0            # s
+  hold_time: 2.0              # object must stay lifted and held this long for success
+
+success:
+  lift_height: 0.04           # object bottom above the table top, m ("lifted")
+  goal_lift: [0.05, 0.08]     # HER goal: object start position raised by U[goal_lift], m
+  hold_tolerance: 0.03        # |object - goal| for the sparse goal reward, m
+  # The 3-DOF arm lifts by elbow pitch, which tilts a pinched bottle by the same angle (expert: ~19 deg for 8 cm).
+  upright_tolerance_deg: 30.0
+
+physics:
+  # impratio 20 (robot default 5): at 5 the pinched bottle creeps out of the fingers in 10-12 s under MuJoCo's
+  # soft friction (expert: 17/128 still held at 45 s); at 20, 124/128 (tools: docs/DESIGN.md, physics check).
+  impratio: 20

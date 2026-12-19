@@ -1,0 +1,34 @@
+{
+ "0.05_object": {
+  "success": 128,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 0,
+  "n": 128
+ },
+ "0.05_pair": {
+  "success": 0,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 128,
+  "n": 128
+ },
+ "0.1_object": {
+  "success": 128,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 0,
+  "n": 128
+ },
+ "0.1_pair": {
+  "success": 0,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 128,
+  "n": 128
+ }
+}

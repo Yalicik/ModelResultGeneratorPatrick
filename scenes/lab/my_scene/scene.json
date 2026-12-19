@@ -1,0 +1,27 @@
+{
+ "name": "my_scene",
+ "robot_start": {
+  "x": 0.0,
+  "y": 0.0,
+  "camera_yaw_deg": 0.0
+ },
+ "table": {
+  "shape": "rect",
+  "size": [
+   0.6,
+   0.8
+  ],
+  "top_height": 0.5,
+  "center": {
+   "x": 2.52,
+   "y": -0.92,
+   "yaw_deg": 0.0
+  }
+ },
+ "bottle": {
+  "x": 2.56,
+  "y": -0.84
+ },
+ "room": "none",
+ "obstacles": []
+}

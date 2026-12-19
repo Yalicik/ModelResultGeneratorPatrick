@@ -1,0 +1,32 @@
+{
+ "iter": 6000,
+ "env_steps": 6144000,
+ "n": 256,
+ "success": 245,
+ "success_rate": 0.95703125,
+ "ci95": [
+  0.9247082047226964,
+  0.9758404372191636
+ ],
+ "collision": 6,
+ "fell_or_tipped": 0,
+ "timeout": 5,
+ "time_to_success_s": 18.399999618530273,
+ "both_active_frac": 0.2186109721660614,
+ "arm_active_in_far_frac": 0.0,
+ "base_active_in_near_frac": 0.0,
+ "arm_active_in_far_true": 0.00034694731584750116,
+ "base_active_in_near_true": 0.0187743678689003,
+ "wait_steps_mean": 0.25390625,
+ "est": {
+  "track_xy_gray_med_mm": 1.3682220596820116,
+  "track_xy_gray_p90_mm": 2.737178234383464,
+  "track_xy_near_med_mm": 0.8127838373184204,
+  "track_xy_near_p90_mm": 2.0901579409837723,
+  "d_err_gray_p90_mm": 1.863843179307878,
+  "d_err_near_p90_mm": 1.3101572403684258,
+  "table_xy_med_cm": 2.2197891026735306,
+  "table_xy_p90_cm": 12.612944841384888,
+  "bottle_visible_gray": 0.8865842223167419
+ }
+}

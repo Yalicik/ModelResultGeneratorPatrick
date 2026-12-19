@@ -1,0 +1,50 @@
+{
+ "0.3_object": {
+  "success": 128,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 0,
+  "n": 128
+ },
+ "0.3_pair": {
+  "success": 128,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 0,
+  "n": 128
+ },
+ "0.5_object": {
+  "success": 128,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 0,
+  "n": 128
+ },
+ "0.5_pair": {
+  "success": 128,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 0,
+  "n": 128
+ },
+ "1.0_object": {
+  "success": 128,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 0,
+  "n": 128
+ },
+ "1.0_pair": {
+  "success": 128,
+  "reached_near": 128,
+  "fell_or_tipped": 0,
+  "table_collision": 0,
+  "timeout": 0,
+  "n": 128
+ }
+}

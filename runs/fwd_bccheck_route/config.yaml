@@ -1,0 +1,168 @@
+arch: two_gated
+seed: 1
+device: cuda:0
+n_envs: 1024
+buffer_steps: 1000
+total_env_steps: 1
+updates_per_iter: 2
+batch: 8192
+demo_batch: 1024
+gamma: 0.99
+n_step: 5
+tau: 0.005
+lr_actor: 0.0001
+lr_critic: 0.0003
+policy_delay: 2
+target_noise: 0.2
+target_clip: 0.5
+explore_noise: 0.1
+random_eps: 0.0
+actor_freeze_iters: 3000
+update_normalizer: false
+lambda_anchor: 1.0
+anchor_decay_iters: 0
+anchor_floor: 1.0
+her_p: 0.8
+shaping: 1.0
+lambda_q: 0.1
+lambda_bc: 1.0
+q_filter: true
+action_l2: 0.01
+actor_hidden:
+- 256
+- 256
+- 256
+critic_hidden:
+- 512
+- 512
+- 512
+match_params: true
+gate:
+  d_near: 0.006
+  d_far: 0.35
+  w_base: 0.03
+  w_arm: 0.1
+  base_floor: 0.25
+gate_lr: 0.001
+demo_episodes: 2048
+demo_noise:
+- 0.0
+- 0.1
+- 0.2
+demo_seed: 1000
+bc_pretrain_updates: 20000
+critic_warmup_updates: 2000
+warmup_iters: 50
+eval_every_iters: 500
+eval_episodes: 256
+val_seed: 777
+obs_noise: 0.0
+start_curriculum: null
+curriculum_iters: []
+save_every_iters: 1000
+dr: null
+camfwd:
+  schema_version: 1
+  drive:
+    enabled: true
+    v_back_max: 0.05
+  stow:
+    enabled: true
+    shoulder_yaw: -1.9
+  obstacles:
+    enabled: true
+    count:
+    - 0
+    - 4
+    park_z: -5.0
+    catalogue:
+    - name: box_a
+      type: box
+      size:
+      - 0.125
+      - 0.125
+      - 0.15
+      tall: false
+    - name: box_b
+      type: box
+      size:
+      - 0.2
+      - 0.15
+      - 0.2
+      tall: false
+    - name: box_c
+      type: box
+      size:
+      - 0.25
+      - 0.175
+      - 0.175
+      tall: false
+    - name: box_d
+      type: box
+      size:
+      - 0.15
+      - 0.15
+      - 0.125
+      tall: false
+    - name: pole_a
+      type: pole
+      size:
+      - 0.04
+      - 0.6
+      tall: true
+    - name: pole_b
+      type: pole
+      size:
+      - 0.06
+      - 0.5
+      tall: true
+    - name: pole_c
+      type: pole
+      size:
+      - 0.03
+      - 0.7
+      tall: true
+    - name: chair_a
+      type: chair
+      size:
+      - 0.21
+      - 0.21
+      - 0.42
+      - 0.85
+      tall: true
+    - name: chair_b
+      type: chair
+      size:
+      - 0.21
+      - 0.21
+      - 0.42
+      - 0.85
+      tall: true
+    placement:
+      along:
+      - 0.0
+      - 1.0
+      lateral_std: 0.5
+      lateral_max: 1.0
+      start_clear: 0.55
+      dock_clear: 0.55
+      table_gap: 0.65
+      pair_gap: 0.75
+      tries: 64
+    failure: contact
+  start:
+    max_distance: 3.0
+    room_half: 3.0
+    min_px: 8
+    max_heading_offset: 0.6
+  teacher_obs:
+    route: true
+  expert:
+    grid: 0.05
+    extent: 3.6
+    r_low: 0.25
+    r_tall: 0.46
+    margin: 0.08
+    lookahead: 0.4
+    predock: 0.45
+bank_size: 65536

@@ -1,0 +1,71 @@
+{
+  "model": {
+    "nbody": 14,
+    "ngeom": 32,
+    "nq": 14,
+    "nu": 7,
+    "mass_total_kg": 23.061248000000006,
+    "arm_mass_kg": 0.728648
+  },
+  "fk_vs_arm_draft_mm": {
+    "max": 0.6819032403487084,
+    "mean": 0.4380211971782009,
+    "n": 400
+  },
+  "self_contacts_cad_pose": [],
+  "self_contacts_open": [],
+  "finger_open_pad_gap_mm": 94.98822501798186,
+  "rest": {
+    "tilt_max_deg": 0.05601631820289195,
+    "base_drift_mm": 0.0037617627054436303,
+    "base_z_settled_m": 0.009936137451610445,
+    "base_link_height_cfg": 0.0102,
+    "arm_hold_error_deg": 0.5095373179959826,
+    "base_speed_m_s": 9.305386998090909e-11,
+    "finite": true
+  },
+  "motion": {
+    "shoulder_yaw+0.4": {
+      "final_error_deg": 0.07356948020253931,
+      "time_to_1deg_s": 0.642,
+      "slew_limited_min_time_s": 0.5
+    },
+    "shoulder_yaw-0.4": {
+      "final_error_deg": 0.07362678839108991,
+      "time_to_1deg_s": 0.642,
+      "slew_limited_min_time_s": 0.5
+    },
+    "elbow_pitch+0.4": {
+      "final_error_deg": 0.8363562355825448,
+      "time_to_1deg_s": 0.63,
+      "slew_limited_min_time_s": 0.5
+    },
+    "elbow_pitch-0.4": {
+      "final_error_deg": 0.6274215571415676,
+      "time_to_1deg_s": 0.524,
+      "slew_limited_min_time_s": 0.5
+    },
+    "wrist_roll+0.4": {
+      "final_error_deg": 0.026978028797799692,
+      "time_to_1deg_s": 0.34,
+      "slew_limited_min_time_s": 0.26666666666666666
+    },
+    "wrist_roll-0.4": {
+      "final_error_deg": 0.02639607446913198,
+      "time_to_1deg_s": 0.34,
+      "slew_limited_min_time_s": 0.26666666666666666
+    },
+    "gripper_open": {
+      "finger_q_deg": [
+        -31.98,
+        -31.98
+      ],
+      "pad_gap_mm": 94.95292971971976,
+      "min_gap_mm": 49.3354374846318,
+      "object_diameter_mm": 66.0
+    }
+  },
+  "elbow_gravity_torque_max_Nm": 0.5829430376283631,
+  "elbow_torque_limit_Nm": 4.0,
+  "passed": true
+}

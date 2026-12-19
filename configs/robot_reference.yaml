@@ -1,0 +1,128 @@
+# Patrick, FINAL geometry (user, 2026-12-08): robot/cad/final_zed2_stand.step = legacy_design_update.step
+# + ZED 2 on a stand + shoulder yaw hub moved (-8.73, -55.48, 0) mm toward the base centre (CAD frame).
+# The final STEP poses the arm away from joint zero (yaw -19.4 deg, elbow raised), so the arm geometry below is
+# the legacy CAD pose shifted by the hub translation (verified: legacy Link3 -> final Link3 = pure yaw about
+# the new hub, 1.7 mm rms). Legacy config (old shoulder, Kinect placeholder): configs/hardware/robot_renewed_legacy.yaml.
+# Items marked CONFIRM need the hardware owner's answer before the MJCF is final.
+schema_version: 1
+robot: patrick_renewed
+cad: robot/cad/final_zed2_stand.step
+mjcf: robot/mjcf_final/patrick_final.xml  # generated: tools/build_patrick_mjcf.py (robot/README.md); legacy: robot/mjcf/patrick_renewed.xml
+
+frames:
+  # CAD frame: origin at the Kobuki CAD bottom centre, z up, x/y = Kobuki CAD axes (mm below).
+  # Every axis/point in this file is in the CAD frame. The MJCF uses the EE492 Kobuki base_link
+  # (x forward, z up, 0.0102 m above the floor). The CAD Kobuki matches the old Kobuki mesh at a
+  # +90 deg yaw (3.4 mm mean surface distance), so the robot drives toward CAD -y and the arm
+  # (CAD +y) is at the REAR. p_base_link = Rz(cad_to_base_link_yaw) p_cad + (0, 0, h_cad - h_base).
+  base: base_footprint
+  base_link_height: 0.0102          # EE492 patrick_mobile.xml base_link above the floor
+  cad_to_base_link_yaw_deg: 90.0
+  arm_side_yaw_in_cad_deg: 90.0     # arm direction from the CAD x axis (CAD +y)
+
+base:
+  type: kobuki_differential
+  wheel_separation: 0.230
+  wheel_radius: 0.035
+  max_linear_speed: 0.25        # m/s, conservative for docking
+  max_angular_speed: 1.0        # rad/s
+  # MJCF values reused from EE492 patrick_mobile.xml (Kobuki unchanged)
+  mass: 20.0                    # EE492 value (real Kobuki+stack is lighter: CONFIRM by weighing)
+  inertial_pos: [0.01, 0.0, 0.0]
+  diaginertia: [0.019995, 0.019995, 0.03675]
+  max_wheel_speed_rad_s: 8.01429
+  wheel_kv: 1.0
+  wheel_torque_limit: 1.2
+  odometry_noise: {linear: 0.02, angular: 0.03}   # fraction, for domain randomization
+
+arm:
+  # Joint order is the policy action order.
+  joints:
+    - name: shoulder_yaw
+      kind: revolute
+      actuator: dc_gearmotor_encoder   # DC05 right-angle gear motor + encoder (new)
+      axis_in_base: [0.0, 0.0, 1.0]
+      axis_point_in_base_mm: [7.37, 149.82, 575.0]  # Link3 hub in final_zed2_stand.step (cad_axes r 30/24/5.5); legacy [16.1, 205.3]
+      range_deg: [-115.0, 115.0]       # confirmed 2026-11-23: about 230 deg total
+      max_speed_rad_s: 0.8             # CONFIRM from gear ratio and encoder counts
+    - name: elbow_pitch
+      kind: revolute
+      actuator: rx64                   # CONFIRM
+      axis_in_base: [0.979, 0.202, 0.0]
+      axis_point_in_base_mm: [-33.23, 325.22, 581.0] # Link3/Link4 shared bore (legacy cad_axes) + hub shift
+      range_deg: [-90.0, 90.0]         # CONFIRM
+      max_speed_rad_s: 0.8
+    - name: wrist_roll
+      kind: revolute
+      actuator: servo                  # CONFIRM model
+      axis_in_base: [0.129, -0.625, 0.770]
+      axis_point_in_base_mm: [-13.43, 415.12, 480.1] # 74-face servo pattern on Link4 (legacy cad_axes) + hub shift
+      range_deg: [-180.0, 180.0]
+      max_speed_rad_s: 1.5
+  # Confirmed 2026-11-23: the arm has 3 joints (yaw, pitch, roll); the hand has 2 finger joints.
+
+# Draft geometry for Stage 0 checks before the MJCF exists (totalproject/experts/arm_draft.py).
+# Points in the base frame, CAD pose, mm. TCP = grasp centre on the wrist-roll axis between
+# the finger pads, estimated from the finger extents (CONFIRM against the real fingertips).
+arm_draft:
+  tcp_mm: [-31.53, 504.42, 370.0]   # legacy + hub shift (-8.73, -55.48, 0)
+  approach: [-0.13, 0.62, -0.77]          # tool pointing direction in the CAD pose
+  link_radius_mm: {link3: 35.0, link4: 35.0, hand: 15.0}   # collision radius per segment
+  # Kobuki unchanged from the EE492 Patrick model; derive the CAD-bottom-to-floor offset from
+  # EE492_Final_Project/mujoco_workspace/patrick/assets (MJCF build step), 0.0 until then.
+  base_frame_height_above_floor: 0.002     # CAD origin above the floor (Kobuki fit to the EE492 mesh)
+  segments_mm:
+    link3: [[7.27, 150.52, 600.0], [-8.73, 330.52, 580.0]]       # yaw hub -> elbow   (legacy + hub shift)
+    link4: [[-8.73, 330.52, 580.0], [-18.93, 444.52, 444.0]]     # elbow -> wrist
+    hand:  [[-18.93, 444.52, 444.0], [-34.73, 520.52, 344.0]]    # wrist -> fingertips
+
+hand:
+  type: patrick_two_finger
+  # Finger joints = the two servo axes in Link5_NEW (spline horn + idler, coaxial, 69.25 mm apart
+  # like the EE492 URDF's 69.3 mm). The EE492 finger joint origins, registered onto the CAD
+  # fingers, lie 0.07 / 0.37 mm from these lines. (The fingers' own 4-bolt centres are 8 mm off
+  # these axes in the CAD assembly.) Zero = CAD pose (fingertips touching); +q closes.
+  fingers:
+    - {name: finger_right, axis_in_base: [-0.170, 0.751, 0.638], axis_point_in_base_mm: [12.07, 463.02, 428.6]}   # legacy + hub shift
+    - {name: finger_left,  axis_in_base: [-0.170, 0.751, 0.638], axis_point_in_base_mm: [-55.63, 448.22, 427.9]}
+  finger_range_deg: [-100.0, 5.0]   # CONFIRM: open is negative from the CAD (touching) pose
+  closure_q_deg: {open: -32.0, closed: 0.0}   # 0 -> open (~95 mm between the pads), 1 -> CAD pose (touching)
+  command: symmetric_closure    # one value in [0, 1]; independent fingers available
+
+sensors:
+  zed2:
+    # DECIDED (user, 2026-12-08): Stereolabs ZED 2 on the printed "ZED 2 STAND" (top plate, front of centre),
+    # from robot/cad/final_zed2_stand.step (lens bores r 9.6 mm, tools/cad_axes.py). CAD frame, mm.
+    # Looks toward CAD +y (the rear, over the arm), 22.5 deg down. base_link: left lens (0.0305, -0.0617, 0.7007) m.
+    type: stereo_rgbd
+    lens_left_cad_mm: [-61.67, -30.49, 708.94]    # left = image left when looking along the optical axis
+    lens_right_cad_mm: [58.33, -30.49, 708.94]
+    baseline_m: 0.120
+    optical_axis_cad: [0.0, 0.9237, -0.3832]
+    pitch_down_deg: 22.5
+    fovy_deg: 70.0               # datasheet 110 H x 70 V (max, approximate): CONFIRM from the ZED SDK calibration
+    resolution: [1280, 720]      # HD720; CONFIRM the mode used on the Jetson
+    rate_hz: 15                  # >= policy 10 Hz
+    depth_min_m: 0.3             # ZED 2 datasheet (approximate)
+    student_resolution: [160, 90]
+    mount: zed2_stand            # decided
+  joint_encoders: {rate_hz: 50}
+  wheel_odometry: {rate_hz: 50}
+
+# MJCF actuators. Position servos: torque = clip(kp (target - q) - kv qdot, +-torque_limit).
+# Slew (max_speed_rad_s above) is enforced by the controller (totalproject/sim/robot.py), which
+# moves each target at most max_speed * dt per physics step. All values provisional (CONFIRM).
+actuators:
+  shoulder_yaw: {kp: 30.0, kv: 3.0, torque_limit: 3.0, armature: 0.05, damping: 0.3, frictionloss: 0.1}   # DC05 + gearbox
+  elbow_pitch:  {kp: 40.0, kv: 2.0, torque_limit: 4.0, armature: 0.02, damping: 0.3, frictionloss: 0.05}  # RX-64 class
+  wrist_roll:   {kp: 8.0,  kv: 0.4, torque_limit: 1.5, armature: 0.005, damping: 0.05, frictionloss: 0.02}
+  finger:       {kp: 6.0,  kv: 0.1, torque_limit: 1.0, armature: 0.002, damping: 0.02, frictionloss: 0.01}
+  finger_max_speed_rad_s: 3.0
+
+control:
+  policy_rate_hz: 10             # matches the EEFinalPRojectWork bottle env
+  physics_timestep: 0.002
+  action:
+    base: [linear_velocity, angular_velocity]       # residual on the dock planner
+    arm: joint_position_delta                       # residual on the IK reference
+    hand: closure

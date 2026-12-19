@@ -1,0 +1,9 @@
+# Domain randomisation for sim-to-real (training of the deployable policy, and robustness evaluation).
+dr:
+  object_mass: [0.5, 1.2]       # scale of the 0.52 kg full bottle (empty-ish to over-full)
+  object_friction: [0.6, 1.2]   # sliding friction of the bottle surface
+  arm_gain: [0.8, 1.2]          # servo kp / kv scale (DC05 loop, Dynamixel compliance)
+  damping: [0.7, 1.3]           # arm joint damping scale
+  latency_p: 0.3                # probability per episode of a 1-tick (100 ms) command delay
+  obj_pos_noise: 0.003          # bottle position estimate noise per tick, m (ROS / perception)
+  obj_pos_bias: 0.005           # per-episode bottle position bias bound, m

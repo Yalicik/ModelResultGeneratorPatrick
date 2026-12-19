@@ -1,0 +1,25 @@
+# Hand-placed test scene (docs/REALTEST.md). Units: metres and degrees.
+# Frame: robot frame (origin Kobuki centre, +x camera direction, +y left)
+# Robot origin = Kobuki centre (midpoint between the drive wheels); camera_yaw_deg = the direction the ZED 2 looks.
+# Requested 2026-12-16 (user's answers): small table 0.20 x 0.20 m, top 0.45 m above the floor; bottle centre 0.90 m
+# from the Kobuki centre, straight ahead on the camera line; arm starts at HOME; fingers frozen open; bottle free.
+# ASSUMED (not stated): the bottle stands on the centre of the top and the table is square to the line, so the table
+# edge facing the robot is 0.80 m ahead.
+#
+# REAL table: 0.20 x 0.20 m, centre (0.90, 0). MODELLED table (below): 0.50 x 0.50 m with the SAME near edge (0.80 m),
+# the same height and the same bottle position; it only extends further back and to the sides. Reason: the model's
+# approach direction is the table normal at the bottle = the mean direction of the table area within 0.35 m of the
+# bottle, sampled every 2.5 cm (cmrl.gen.table_normal). For a 0.20 m top with the bottle on its centre that direction is
+# undefined; in the simulator it came out 33 deg (1 cm off-centre) and 9 deg (off-grid sizes) away from straight, and
+# the robot went around the table (first run: bottle knocked over at 34.8 s). 0.50 m is the smallest trained table
+# side; there the normal is straight within 0.3 deg. The larger modelled top is the safe side for collisions.
+
+robot_start: {x: 0.0, y: 0.0, camera_yaw_deg: 0.0}
+table:
+  shape: rect
+  size: [0.5, 0.5]
+  top_height: 0.45
+  center: {x: 1.05, y: 0.0, yaw_deg: 0.0}
+bottle: {x: 0.9, y: 0.0}
+room: none
+obstacles: []

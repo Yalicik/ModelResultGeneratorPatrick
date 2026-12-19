@@ -1,0 +1,27 @@
+{
+ "name": "chair_bottle_front_90cm",
+ "robot_start": {
+  "x": 0.0,
+  "y": 0.0,
+  "camera_yaw_deg": 0.0
+ },
+ "table": {
+  "shape": "rect",
+  "size": [
+   0.45,
+   0.45
+  ],
+  "top_height": 0.45,
+  "center": {
+   "x": 1.025,
+   "y": 0.0,
+   "yaw_deg": 0.0
+  }
+ },
+ "bottle": {
+  "x": 0.9,
+  "y": 0.0
+ },
+ "room": "none",
+ "obstacles": []
+}

@@ -1,0 +1,86 @@
+# Camera-forward phase (2026-12-12): Patrick drives camera-first, avoids floor obstacles, starts with the bottle in
+# the ZED 2 view. Used by cmrl.env (PickHoldEnv(camfwd=...)), cmrl.camfwd (obstacles, layouts), cmrl.expert_fwd.
+# Every switch is off unless a run passes this file, so the phase-1 / camera-v1 runs evaluate exactly as before.
+#
+# Orientation (CAD check, docs/DESIGN.md camera-forward phase): base_link +x = Kobuki bumper front; the arm and the
+# ZED 2 are at the Kobuki REAR and the ZED looks along base -x. Camera-first driving = Kobuki base_v < 0.
+schema_version: 1
+
+drive:
+  # Hard limit on the Kobuki command: camera-first (v < 0) up to control.max_v, bumper-first (v > 0) at most
+  # v_back_max (small, slow docking corrections). The action keeps its meaning a = 0 -> stop:
+  #   v = a0 * max_v  for a0 < 0,   v = a0 * v_back_max  for a0 > 0.
+  enabled: true
+  v_back_max: 0.05            # m/s
+
+stow:
+  # Arm pose while driving (far zone). Straight back (yaw 0, the v1 pose) hides a 12 deg strip straight ahead in the
+  # ZED view and leads the robot by 0.55 m; at yaw -1.9 the arm lies along the robot's left side (TCP ~0.39 m out),
+  # the driving corridor 0.8-2.5 m ahead is 99 % visible (49 % at yaw 0). Pitch: TCP 0.25 m above the table top.
+  enabled: true
+  shoulder_yaw: -1.9          # rad (joint range +-2.007)
+
+obstacles:
+  enabled: true
+  # per-episode number of obstacles: integer drawn uniformly from [count[0], count[1]] (evaluation sets a fixed one)
+  count: [0, 4]
+  park_z: -5.0                # inactive slots wait under the floor (not rendered, no contact)
+  # Fixed catalogue of slots (one MuJoCo mocap body each; position and yaw are set per episode). Heights avoid the
+  # table-top band (0.46-0.54 m) with horizontal surfaces, so the v1 table detector is not fed fake table tops.
+  # tall: true = higher than the stowed arm's lowest point (the planner inflates them by the arm sweep radius).
+  catalogue:
+    - {name: box_a,   type: box,   size: [0.125, 0.125, 0.15], tall: false}   # half extents (m)
+    - {name: box_b,   type: box,   size: [0.20, 0.15, 0.20],   tall: false}
+    - {name: box_c,   type: box,   size: [0.25, 0.175, 0.175], tall: false}
+    - {name: box_d,   type: box,   size: [0.15, 0.15, 0.125],  tall: false}
+    - {name: pole_a,  type: pole,  size: [0.04, 0.60],         tall: true}    # radius, half height
+    - {name: pole_b,  type: pole,  size: [0.06, 0.50],         tall: true}
+    - {name: pole_c,  type: pole,  size: [0.03, 0.70],         tall: true}
+    - {name: chair_a, type: chair, size: [0.21, 0.21, 0.42, 0.85], tall: true} # seat half x, half y, seat top, back top
+    - {name: chair_b, type: chair, size: [0.21, 0.21, 0.42, 0.85], tall: true}
+  placement:
+    along: [0.0, 1.0]         # fraction of the start -> pre-dock segment where an obstacle is centred
+    lateral_std: 0.5          # m, normal to that segment (clipped to +-lateral_max)
+    lateral_max: 1.0
+    start_clear: 0.55         # m, obstacle bounding circle to the robot start position (arm sweep 0.45 m + margin)
+    dock_clear: 0.55          # m, obstacle bounding circle to the dock and the pre-dock point
+    table_gap: 0.65           # m, obstacle bounding circle to the table edge (robot passes: 0.18 + 0.45 m)
+    pair_gap: 0.75            # m, between obstacle bounding circles (a passage for the robot)
+    tries: 64
+  failure: contact            # any robot-obstacle contact ends the episode as a failure (counted as "obstacle")
+
+start:
+  # Start positions are drawn as in configs/task.yaml start, with these overrides: further from the table and a larger
+  # room, so that obstacles fit between the start and the table (with v1's 2.0 m only ~1 of 3 obstacles could be
+  # placed under the clearances above).
+  max_distance: 3.0           # m, base centre to table centre (v1: 2.0)
+  room_half: 3.0              # m (v1: 2.5)
+  # visible starts: the bottle covers >= min_px pixels of the 160 x 90 ZED render, beyond the 0.3 m minimum depth,
+  # with the obstacles in place; heading = camera toward the bottle + U[-max_heading_offset, +max_heading_offset]
+  min_px: 8
+  max_heading_offset: 0.6     # rad (horizontal half field of view 0.88 rad)
+
+perception:
+  # overrides of configs/camera.yaml perception for this phase: region-of-interest gate for the table-top points.
+  # Without it the vertical faces of poles / chair backrests at table height entered the table fit: with 3 obstacles
+  # the camera student's table estimate error was 37 cm median, 109 cm p90 (0 obstacles: 1.9 / 7.1 cm). A flatness
+  # test (neighbour rows at the same height) failed: from 2-3 m the table top is only 1-2 image rows tall.
+  # Gate: within table diagonal + margin of the bottle seen in the frame; inside the tracked table square + margin.
+  # Then the patch connected (single linkage table_link) to the point nearest the bottle is kept.
+  table_gate: true
+  table_gate_margin: 0.15
+  table_link: 0.4
+
+teacher_obs:
+  # privileged route for the teacher: the expert's navigation-function carrot (base frame) and cost-to-go
+  route: false
+
+expert:
+  grid: 0.05                  # m, navigation-function grid
+  extent: 3.6                 # m, grid half width (room_half 3.0 + margin)
+  r_low: 0.25                 # m, robot radius vs low obstacles and the table (chassis, stack, camera)
+  r_tall: 0.46                # m, robot radius vs tall obstacles (stowed arm reaches 0.447 m from the base centre;
+                              # in-place turn sweep); its lowest point is 0.549 m, above every low box (<= 0.40 m)
+  margin: 0.08                # m, extra clearance
+  lookahead: 0.40             # m, carrot distance along the navigation function
+  predock: 0.45               # m, pre-dock distance from the dock (outward along the table normal)

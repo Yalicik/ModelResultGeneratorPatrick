@@ -1,0 +1,72 @@
+# Camera phase: simulated ZED 2 + motor / base sensors (cmrl/zed.py, cmrl/sensors.py, cmrl/perception.py).
+# Sources: ZED 2 datasheet (Stereolabs 2019), Stereolabs focal-length table (support article 360007395634),
+# ZED SDK depth docs, ROBOTIS e-Manual AX-18A / RX-64, Kobuki specifications. Details: docs/DESIGN.md, camera phase.
+schema_version: 1
+
+zed2:
+  native_res: [1280, 720]      # HD720 grab mode (2x2 binning); the SDK depth map is registered to the left image
+  f_native_px: 528.0           # rectified focal length, ZED 2 / 2i wide, HD720 (typical; per unit from calibration)
+  baseline: 0.120              # m
+  min_depth: 0.3               # m, datasheet depth range 0.3-20 m
+  max_depth: 20.0
+  render_res: [160, 90]        # simulated image = HD720 / 8 (16:9); perception and the policy image use it
+  policy_res: [80, 45]         # visual students: depth + mask, 2x2 min / max pooled from render_res
+
+# Measurement model, "nominal" = what a calibrated camera delivers; "dr" = per-episode ranges used for training the
+# students and for the camera-DR evaluation. Depth noise: sigma_Z = Z^2 * sigma_disp / (f_native * baseline)
+# (stereo disparity noise; sigma_disp 0.2 px gives 0.9 % at 3 m, datasheet "< 1 % up to 3 m").
+noise:
+  nominal:
+    sigma_disp: 0.2            # px at the native resolution
+    depth_scale_err: 0.0       # relative depth scale error per episode (baseline / focal calibration)
+    hole_p: 0.01               # random invalid pixels (low texture, confidence filter)
+    edge_invalid_p: 0.5        # pixels on depth discontinuities (> edge_rel) dropped (flying pixels)
+    edge_rel: 0.05
+    bottle_hole_p: 0.1         # extra invalid depth on the bottle (clear PET is hard for stereo)
+    mask_miss_p: 0.05          # detector misses the bottle in a frame
+    mask_morph_p: 0.3          # mask boundary one pixel too small or too large (half each)
+    cam_latency_p: 0.0         # probability per episode that the camera frame is one control tick old
+    extr_rot_deg: 0.0          # camera extrinsic error, per axis, uniform +-
+    extr_pos: 0.0              # m, per axis, uniform +-
+  dr:
+    sigma_disp: [0.1, 0.4]
+    depth_scale_err: [-0.01, 0.01]
+    hole_p: [0.0, 0.05]
+    edge_invalid_p: [0.3, 0.8]
+    edge_rel: 0.05
+    bottle_hole_p: [0.0, 0.4]
+    mask_miss_p: [0.0, 0.15]
+    mask_morph_p: 0.5
+    cam_latency_p: 0.3
+    extr_rot_deg: 0.5
+    extr_pos: 0.005
+
+# Robot sensors (what Patrick measures; the camera policies see these instead of simulator state).
+sensors:
+  shoulder_enc_rad: 0.001745   # DC05 encoder resolution, ASSUMED 0.1 deg (CONFIRM counts / rev)
+  dxl_pos_rad: 0.005061        # AX-18A / RX-64 Present Position: 0.29 deg / unit (1024 over 300 deg)
+  dxl_speed_rad_s: 0.011624    # Present Speed: 0.111 rpm / unit
+  shoulder_vel_noise: 0.01     # rad/s, DC05 speed from encoder differences
+  finger_load_noise: 0.02      # Present Load is "inferred from the internal output" (e-Manual): fraction of max
+  odom_scale_err: 0.02         # Kobuki wheel odometry, per-episode scale error, uniform +- (slip, wheel radius)
+  gyro_scale_err: 0.01         # factory-calibrated z gyro, per-episode scale error, uniform +-
+  odom_step_noise: 0.0005      # m per tick
+  gyro_step_noise: 0.001       # rad per tick
+
+# Perception and tracking (identical on the robot: the export ships cmrl/perception.py).
+perception:
+  min_bottle_px: 6             # at render_res; fewer valid body pixels = no measurement this frame
+  table_band: 0.04             # table-top points: |z - nominal height| < band (plane segmentation)
+  table_max_range: 3.5
+  bottle_gate: 0.05            # m, measurement rejected if farther than max(gate, 4 sigma) from the track
+  reset_age: 3.0               # s without an accepted measurement -> a far measurement re-initialises the track
+  table_gain: 0.3
+  grasp_closure_cmd: 0.5       # grasp detector: closure command above this,
+  grasp_finger_frac: 0.75      #   finger stopped short of closed (closing on nothing reaches >= 0.93),
+  grasp_load: 0.3              #   and Present Load above this fraction of max torque
+
+# Visible start poses: render the ZED 2 view, keep layouts where the bottle covers >= min_px pixels of render_res
+# and is beyond the minimum depth (the stowed arm hides the image centre).
+start:
+  min_px: 8
+  max_heading_offset: 0.9      # rad, heading offset from "rear toward the bottle" tried by the sampler

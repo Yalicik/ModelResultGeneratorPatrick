@@ -1,0 +1,180 @@
+{
+ "source_run": "runs/deploy_two_gated_dr_s1",
+ "checkpoint": "best",
+ "arch": "two_gated",
+ "obs": [
+  "q_shoulder_yaw",
+  "q_elbow_pitch",
+  "q_wrist_roll",
+  "dq_shoulder_yaw",
+  "dq_elbow_pitch",
+  "dq_wrist_roll",
+  "q_finger_right",
+  "q_finger_left",
+  "closure_cmd",
+  "tgt_err_yaw",
+  "tgt_err_pitch",
+  "tgt_err_roll",
+  "base_v",
+  "base_w",
+  "cmd_v",
+  "cmd_w",
+  "obj_x",
+  "obj_y",
+  "obj_z",
+  "obj_up_x",
+  "obj_up_y",
+  "obj_up_z",
+  "tcp_x",
+  "tcp_y",
+  "tcp_z",
+  "obj_tcp_x",
+  "obj_tcp_y",
+  "obj_tcp_z",
+  "table_x",
+  "table_y",
+  "table_cos",
+  "table_sin",
+  "touch_right",
+  "touch_left",
+  "reach_dist",
+  "prev_base_v",
+  "prev_base_w",
+  "prev_d_shoulder_yaw",
+  "prev_d_elbow_pitch",
+  "prev_d_wrist_roll",
+  "prev_d_closure",
+  "goal_x",
+  "goal_y",
+  "goal_z"
+ ],
+ "action": [
+  "base_v",
+  "base_w",
+  "d_shoulder_yaw",
+  "d_elbow_pitch",
+  "d_wrist_roll",
+  "d_closure"
+ ],
+ "rate_hz": 10,
+ "angle_unit": "rad",
+ "arm_mode": "delta_integrated_to_absolute",
+ "command": {
+  "max_v": 0.25,
+  "max_w": 1.0,
+  "accel_v": 0.5,
+  "accel_w": 2.0,
+  "arm_delta_max": [
+   0.08,
+   0.08,
+   0.15
+  ],
+  "closure_delta_max": 0.25,
+  "arm_lo": [
+   -2.0071299076080322,
+   -1.5707999467849731,
+   -3.141590118408203
+  ],
+  "arm_hi": [
+   2.0071299076080322,
+   1.5707999467849731,
+   3.141590118408203
+  ],
+  "finger_open": -0.5585053606381855,
+  "finger_closed": 0.0
+ },
+ "gate": {
+  "mode": "smooth",
+  "d_near": 0.006000000052154064,
+  "d_far": 0.3499999940395355,
+  "w_base": 0.029999999329447746,
+  "w_arm": 0.10000000149011612,
+  "base_floor": 0.25
+ },
+ "kinematics": {
+  "chain": [
+   {
+    "body": "shoulder_link",
+    "pos": [
+     -0.14982,
+     0.00737,
+     0.5668
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "body": "forearm_link",
+    "pos": [
+     -0.1754,
+     -0.0406,
+     0.006
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": [
+     -0.20207596901407743,
+     0.9793698498253974,
+     0.0
+    ]
+   },
+   {
+    "body": "hand_link",
+    "pos": [
+     -0.0899,
+     0.0198,
+     -0.1009
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": [
+     0.6249481222020553,
+     0.12898902522245198,
+     0.7699361505529447
+    ]
+   }
+  ],
+  "tcp_site": [
+   -0.0893,
+   -0.0181,
+   -0.1101
+  ],
+  "base_h": 0.0102,
+  "axis_xy": [
+   -0.1498199999332428,
+   0.007369999773800373
+  ],
+  "r_lo": 0.45241207014981605,
+  "r_hi": 0.45545324302832696,
+  "phi_lo": -5.019490868190576,
+  "phi_hi": -1.0047342098631322
+ },
+ "goal_lift_default": 0.065,
+ "table": {
+  "height": 0.5,
+  "size_xy": [
+   0.6,
+   0.6
+  ],
+  "thickness": 0.03,
+  "friction": 0.8
+ },
+ "notes": "obs from robot encoders + ROS scene (bottle / table pose); see README"
+}

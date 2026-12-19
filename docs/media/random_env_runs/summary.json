@@ -1,0 +1,154 @@
+{
+ "policy": "gen_gmap_gated_s1",
+ "checkpoint": "best",
+ "family": "train",
+ "layout_seed": 281575206,
+ "camera": "nominal",
+ "sampler_worlds": 128,
+ "device": "cuda:0",
+ "aggregate": {
+  "n": 5,
+  "success": 5,
+  "reached_near": 5,
+  "obstacle_collision": 0,
+  "wall_collision": 0,
+  "table_collision": 0,
+  "fell_or_tipped": 0,
+  "timeout": 0,
+  "camera_first_dist_frac": 0.999703762288933,
+  "arm_active_in_far_gate": 0.0,
+  "base_active_in_near_gate": 0.0
+ },
+ "runs": [
+  {
+   "run": 1,
+   "video": "run1_success.mp4",
+   "outcome": "SUCCESS",
+   "table": {
+    "shape": "rect",
+    "size": "0.55 x 1.14 m",
+    "height_m": 0.54
+   },
+   "obstacles": [
+    "stool",
+    "cabinet"
+   ],
+   "walls": true,
+   "room_m": [
+    5.89,
+    7.16
+   ],
+   "start_to_bottle_m": 2.03,
+   "reached_near_zone": true,
+   "t_near_s": 36.8,
+   "t_first_grasp_s": 36.8,
+   "t_end_s": 39.1,
+   "path_m": 5.473,
+   "heading_err_deg": 11.43,
+   "route_efficiency": 1.0793
+  },
+  {
+   "run": 2,
+   "video": "run2_success.mp4",
+   "outcome": "SUCCESS",
+   "table": {
+    "shape": "rect",
+    "size": "0.67 x 0.58 m",
+    "height_m": 0.438
+   },
+   "obstacles": [
+    "bench",
+    "pole",
+    "pole"
+   ],
+   "walls": true,
+   "room_m": [
+    6.86,
+    5.02
+   ],
+   "start_to_bottle_m": 3.01,
+   "reached_near_zone": true,
+   "t_near_s": 17.0,
+   "t_first_grasp_s": 17.0,
+   "t_end_s": 19.3,
+   "path_m": 2.47,
+   "heading_err_deg": 23.19,
+   "route_efficiency": 1.0975
+  },
+  {
+   "run": 3,
+   "video": "run3_success.mp4",
+   "outcome": "SUCCESS",
+   "table": {
+    "shape": "rect",
+    "size": "0.95 x 0.79 m",
+    "height_m": 0.464
+   },
+   "obstacles": [
+    "box",
+    "bin"
+   ],
+   "walls": true,
+   "room_m": [
+    4.55,
+    7.83
+   ],
+   "start_to_bottle_m": 1.49,
+   "reached_near_zone": true,
+   "t_near_s": 13.5,
+   "t_first_grasp_s": 14.5,
+   "t_end_s": 16.8,
+   "path_m": 1.695,
+   "heading_err_deg": 20.11,
+   "route_efficiency": 1.1211
+  },
+  {
+   "run": 4,
+   "video": "run4_success.mp4",
+   "outcome": "SUCCESS",
+   "table": {
+    "shape": "rect",
+    "size": "0.58 x 0.99 m",
+    "height_m": 0.521
+   },
+   "obstacles": [],
+   "walls": true,
+   "room_m": [
+    4.79,
+    6.93
+   ],
+   "start_to_bottle_m": 1.4,
+   "reached_near_zone": true,
+   "t_near_s": 20.6,
+   "t_first_grasp_s": 20.6,
+   "t_end_s": 22.9,
+   "path_m": 2.899,
+   "heading_err_deg": 8.85,
+   "route_efficiency": 1.1725
+  },
+  {
+   "run": 5,
+   "video": "run5_success.mp4",
+   "outcome": "SUCCESS",
+   "table": {
+    "shape": "rect",
+    "size": "0.78 x 0.51 m",
+    "height_m": 0.456
+   },
+   "obstacles": [],
+   "walls": true,
+   "room_m": [
+    6.16,
+    7.13
+   ],
+   "start_to_bottle_m": 2.57,
+   "reached_near_zone": true,
+   "t_near_s": 22.0,
+   "t_first_grasp_s": 22.0,
+   "t_end_s": 24.3,
+   "path_m": 2.449,
+   "heading_err_deg": 19.18,
+   "route_efficiency": 1.0246
+  }
+ ]
+}

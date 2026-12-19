@@ -1,0 +1,60 @@
+{
+ "iter": 11719,
+ "env_steps": 12000256,
+ "score": 0.98533203125,
+ "n": 256,
+ "success": 245,
+ "success_rate": 0.95703125,
+ "ci95": [
+  0.9247082047226964,
+  0.9758404372191636
+ ],
+ "reached_near": 253,
+ "reached_near_rate": 0.98828125,
+ "reached_near_ci95": [
+  0.9661178322810585,
+  0.9960067851781936
+ ],
+ "reached_gray": 256,
+ "obstacle_collision": 0,
+ "wall_collision": 0,
+ "table_collision": 1,
+ "chassis": 1,
+ "arm_strike": 0,
+ "fell_or_tipped": 1,
+ "timeout": 9,
+ "heading_err_deg_mean": 17.05276418282406,
+ "wrong_way_frac": 0.06988131526039303,
+ "route_efficiency_mean": 1.1178843975067139,
+ "route_efficiency_median": 1.1081982851028442,
+ "progress_mean": 0.9950024485588074,
+ "camera_first_dist_frac": 0.9995335577633333,
+ "path_m_mean": 3.145061492919922,
+ "shortest_route_m_mean": 3.6207242012023926,
+ "time_to_near_s_median": 21.200000762939453,
+ "time_to_success_s_median": 23.899999618530273,
+ "arm_active_in_far_true": 0.00015083265316206962,
+ "base_active_in_near_true": 0.018974993377923965,
+ "arm_active_in_far_gate": 0.0,
+ "base_active_in_near_gate": 0.0,
+ "obstacle_hits": {
+  "n": 0,
+  "zone": {
+   "far": 0,
+   "gray": 0,
+   "near": 0
+  },
+  "part": {
+   "base": 0,
+   "arm": 0
+  },
+  "motion": {
+   "camera-first": 0,
+   "bumper-first": 0,
+   "turn/stop": 0
+  },
+  "seen_before": 0,
+  "tall": 0,
+  "wall": 0
+ }
+}

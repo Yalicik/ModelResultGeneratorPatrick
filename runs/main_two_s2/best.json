@@ -1,0 +1,24 @@
+{
+ "iter": 23000,
+ "env_steps": 23552000,
+ "n": 256,
+ "success": 247,
+ "success_rate": 0.96484375,
+ "ci95": [
+  0.9345465201697558,
+  0.9813961156514523
+ ],
+ "collision": 9,
+ "fell_or_tipped": 0,
+ "timeout": 0,
+ "time_to_success_s": 16.100000381469727,
+ "zone_frac": {
+  "far": 0.5253351926803589,
+  "gray": 0.2408430427312851,
+  "near": 0.2338218092918396
+ },
+ "both_active_frac": 0.36869508028030396,
+ "base_active_in_near_frac": 0.1466158926486969,
+ "arm_active_in_far_frac": 0.24953505396842957,
+ "action_jerk": 0.04490728676319122
+}

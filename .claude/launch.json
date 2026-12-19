@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "scene-lab",
+      "runtimeExecutable": "scripts/py.sh",
+      "runtimeArgs": ["-m", "cmrl.scene_lab", "--no-open"],
+      "port": 8766
+    }
+  ]
+}

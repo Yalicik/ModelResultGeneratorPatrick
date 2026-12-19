@@ -1,0 +1,8 @@
+{
+ "episodes": 16,
+ "success_training_actor": 16,
+ "success_runtime_closed_loop": 16,
+ "max_obs_err": 0.003813035786151886,
+ "max_action_err": 0.023957103490829468,
+ "max_motor_target_err_rad": 1.9454304123200927e-06
+}

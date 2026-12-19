@@ -1,0 +1,46 @@
+{
+ "name": "demo_two_gated",
+ "robot_start": {
+  "x": -0.8,
+  "y": 0.0,
+  "camera_yaw_deg": 0.0
+ },
+ "table": {
+  "shape": "rect",
+  "size": [
+   0.6,
+   0.8
+  ],
+  "top_height": 0.5,
+  "center": {
+   "x": 2.0,
+   "y": 0.0,
+   "yaw_deg": 0.0
+  }
+ },
+ "bottle": {
+  "x": 1.78,
+  "y": 0.0
+ },
+ "room": "none",
+ "obstacles": [
+  {
+   "kind": "chair",
+   "x": 0.03,
+   "y": 0.55,
+   "yaw_deg": 0.0,
+   "w": 0.43,
+   "seat": 0.44,
+   "back": 0.85
+  },
+  {
+   "kind": "cabinet",
+   "x": 1.26,
+   "y": -1.02,
+   "yaw_deg": 0.0,
+   "w": 0.7,
+   "d": 0.4,
+   "h": 1.4
+  }
+ ]
+}

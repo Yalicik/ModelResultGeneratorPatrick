@@ -1,0 +1,51 @@
+{
+ "name": "hand_chair_cabinet",
+ "robot_start": {
+  "x": 0.9,
+  "y": 0.09,
+  "camera_yaw_deg": 0.0
+ },
+ "table": {
+  "shape": "rect",
+  "size": [
+   0.6,
+   0.8
+  ],
+  "top_height": 0.5,
+  "center": {
+   "x": 3.0,
+   "y": 0.0,
+   "yaw_deg": 0.0
+  }
+ },
+ "bottle": {
+  "x": 2.7800000000000002,
+  "y": 0.0
+ },
+ "room": {
+  "x_min": -0.55,
+  "x_max": 4.5,
+  "y_min": -2.5,
+  "y_max": 2.35
+ },
+ "obstacles": [
+  {
+   "kind": "chair",
+   "x": 1.4000000000000001,
+   "y": 0.75,
+   "yaw_deg": 30.0,
+   "w": 0.43,
+   "seat": 0.44,
+   "back": 0.85
+  },
+  {
+   "kind": "cabinet",
+   "x": 1.59,
+   "y": -0.9,
+   "yaw_deg": 0.0,
+   "w": 0.51,
+   "d": 0.3,
+   "h": 1.4
+  }
+ ]
+}
