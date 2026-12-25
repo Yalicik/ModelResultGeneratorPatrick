@@ -32,6 +32,32 @@ at http://127.0.0.1:8766. Pass `--device cpu` to run without a GPU, or see
 the full teacher checkpoints used for development. The portable ZIP is generated
 separately by `deploy/make_package.py`.
 
+## Watch Patrick live in MuJoCo
+
+Run `./setup.sh` once from the project root with Python 3.12 or 3.13 installed.
+It installs the pinned dependencies in `.venv`. To check the viewer and simulation imports, run
+
+```bash
+./scripts/py.sh -c "import mujoco.viewer, mujoco_warp, warp, torch, numpy, yaml, imageio, matplotlib; from PIL import Image; from reaf.simulation.torch import Simulator; from cmrl import play_random"
+```
+
+On macOS, use MuJoCo’s `mjpython` launcher from the project root. This command starts the
+`gen_gmap_gated_s1` policy on a new random scene using the CPU.
+
+```bash
+./scripts/py.sh .venv/bin/mjpython -m cmrl.play_random --live --device cpu --zed
+```
+
+On a Linux desktop, use `./scripts/py.sh -m cmrl.play_random --live --device cpu --zed`.
+
+The window opens after model and scene initialization. It updates at each policy step.
+Press **Space** to pause or resume. Close the window to stop or dismiss the final result.
+The viewer targets 1× speed and can run slower on CPU. `--zed` displays depth, the bottle
+mask and the obstacle map. Enlarge the window if the inset is hidden.
+
+Live mode runs one episode. Append `--seed 2005554275` to reproduce the example layout,
+or use the seed printed in your terminal. Omit `--live` for recorded playback with multiple episodes.
+
 ## Layout
 
 ```

@@ -16,10 +16,36 @@ trained with another random seed.
 ./run_scene_lab.sh
 ```
 
-`setup.sh` creates `.venv` here and installs the pinned packages (several GB, mostly torch). The pinned packages require Python 3.12 or 3.13; the package was built and tested with 3.12. The form opens at http://127.0.0.1:8766. Options: `--port 9000`, `--device cpu`.
+`setup.sh` creates `.venv` here and installs the pinned packages (several GB, mostly torch). The pinned packages require Python 3.12 or 3.13; the live viewer was tested on macOS with Python 3.13. The form opens at http://127.0.0.1:8766. Options: `--port 9000`, `--device cpu`.
 
 **No NVIDIA GPU is needed.** With one, a scene takes a few seconds per model. Without one the simulation runs on the
 CPU, which is much slower, and the first run also compiles the simulator once (a few minutes).
+
+## Watch Patrick live in MuJoCo
+
+Run `./setup.sh` once from the project root with Python 3.12 or 3.13 installed.
+It installs the pinned dependencies in `.venv`. To check the viewer and simulation imports, run
+
+```bash
+./scripts/py.sh -c "import mujoco.viewer, mujoco_warp, warp, torch, numpy, yaml, imageio, matplotlib; from PIL import Image; from reaf.simulation.torch import Simulator; from cmrl import play_random"
+```
+
+On macOS, use MuJoCo’s `mjpython` launcher from the project root. This command starts the
+`gen_gmap_gated_s1` policy on a new random scene using the CPU.
+
+```bash
+./scripts/py.sh .venv/bin/mjpython -m cmrl.play_random --live --device cpu --zed
+```
+
+On a Linux desktop, use `./scripts/py.sh -m cmrl.play_random --live --device cpu --zed`.
+
+The window opens after model and scene initialization. It updates at each policy step.
+Press **Space** to pause or resume. Close the window to stop or dismiss the final result.
+The viewer targets 1× speed and can run slower on CPU. `--zed` displays depth, the bottle
+mask and the obstacle map. Enlarge the window if the inset is hidden.
+
+Live mode runs one episode. Append `--seed 2005554275` to reproduce the example layout,
+or use the seed printed in your terminal. Omit `--live` for recorded playback with multiple episodes.
 
 ## Using the form
 
@@ -98,6 +124,6 @@ at 10 Hz and `compare` plots a real run against the simulated one; `setup.md` in
 
 ## Limits
 
-- Built and tested on Linux x86_64 with Python 3.12. The `.bat` files for Windows are an untested starting point.
+- The Linux dependency lock targets x86_64 with Python 3.12. The `.bat` files for Windows are an untested starting point.
 - The simulator on a GPU is not bit-repeatable: the same scene can differ by about a second from run to run.
 - Full project documentation: `docs/PROJECT_README.md` and `docs/DESIGN.md`.

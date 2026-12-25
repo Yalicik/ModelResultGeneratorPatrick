@@ -162,11 +162,10 @@ def rollout(a):
 
 
 @torch.no_grad()
-def rollout_gen(a):
-    """Generalisation-phase rollout (cmrl.gen_evaluate) of test layouts first .. first + episodes - 1 of a.family."""
+def prepare_gen(a):
+    """Build the evaluation policy and layouts for live viewing or replay."""
     from .gen import load_gen
-    from .gen_evaluate import gen_rollout, make_policy_env
-    from .gen_video import GenRecorder, depth_panel, map_panel
+    from .gen_evaluate import make_policy_env
     G = load_gen()
     idx = list(range(a.first, a.first + a.episodes))
     rseed = getattr(a, "layout_seed", None)
@@ -195,6 +194,38 @@ def rollout_gen(a):
         sampler = None
         pol, env, lay = make_policy_env(a.run, a.family, ckpt=a.ckpt, G=G, layouts=lay, device=a.dev,
                                         cam=getattr(a, "cam", "nominal"))
+
+    a.gen_lay, a.gen_G = lay, G
+    name = (f"{a.run}  [scene {Path(scene).parent.name if Path(scene).name == 'scene.json' else Path(scene).stem}]"
+            if scene else f"{a.run}  [{a.family}, test layouts {idx[0]}-{idx[-1]}]" if rseed is None else
+            f"{a.run}  [{a.family}, random layouts, seed {rseed}]")
+    return name, pol, env, lay
+
+
+def gen_panel(depth, mask, crop, route):
+    """Compose the ZED inset for live viewing and recorded playback."""
+    from .gen_video import depth_panel, map_panel
+    image = depth_panel(depth, mask, scale=2)
+    if crop is not None:
+        panel = map_panel(crop, route, px=4)
+        padding = image.shape[1] - panel.shape[1]
+        image = np.vstack((image, np.pad(panel, ((0, 0), (0, padding), (0, 0)))))
+    return np.ascontiguousarray(image)
+
+
+def gen_outcomes(m):
+    pe = m["per_episode"]
+    return [("SUCCESS" if pe["success"][i] else "FAILED: wall contact" if pe["wall"][i] else
+                "FAILED: obstacle contact" if pe["obstacle"][i] else "FAILED: table collision" if pe["table"][i] else
+                "FAILED: bottle fell" if pe["fell"][i] else
+                "TIMEOUT" + (" (reached near zone)" if pe["reached_near"][i] else "")) for i in range(m["n"])]
+
+
+@torch.no_grad()
+def rollout_gen(a):
+    from .gen_evaluate import gen_rollout
+    from .gen_video import GenRecorder
+    name, pol, env, lay = prepare_gen(a)
 
     class Progress(GenRecorder):                    # a progress line every 10 s of simulated time
         def __call__(self, env_, act, d_gate, alive):
@@ -227,26 +258,12 @@ def rollout_gen(a):
                             carrot=np.array([b[0] + c_ * cr[0] - s_ * cr[1], b[1] + s_ * cr[0] + c_ * cr[1]])))
         INFO.append(row)
         if a.zed:
-            pans = []
-            for i in range(n):
-                zp = depth_panel(r["depth"][i], r["mask"][i], scale=2)                   # 180 x 320
-                if r["map"] is not None:
-                    mp = map_panel(r["map"][i], r["route"][i], px=4)                     # 160 x 160
-                    mp = np.pad(mp, ((0, 0), (0, 320 - 160), (0, 0)))
-                    zp = np.concatenate([zp, mp], 0)
-                pans.append(np.ascontiguousarray(zp))
-            ZED.append(pans)
+            ZED.append([gen_panel(r["depth"][i], r["mask"][i],
+                                  r["map"][i] if r["map"] is not None else None, r["route"][i])
+                        for i in range(n)])
     T = len(rows) - 1
     end = [e if e is not None else T for e in end]
-    pe = m["per_episode"]
-    outcome = [("SUCCESS" if pe["success"][i] else "FAILED: wall contact" if pe["wall"][i] else
-                "FAILED: obstacle contact" if pe["obstacle"][i] else "FAILED: table collision" if pe["table"][i] else
-                "FAILED: bottle fell" if pe["fell"][i] else
-                "TIMEOUT" + (" (reached near zone)" if pe["reached_near"][i] else "")) for i in range(n)]
-    a.gen_lay, a.gen_G = lay, G
-    name = (f"{a.run}  [scene {Path(scene).parent.name if Path(scene).name == 'scene.json' else Path(scene).stem}]"
-            if scene else f"{a.run}  [{a.family}, test layouts {idx[0]}-{idx[-1]}]" if rseed is None else
-            f"{a.run}  [{a.family}, random layouts, seed {rseed}]")
+    outcome = gen_outcomes(m)
     return name, Q, GO, INFO, end, outcome, dt, (ZED if a.zed else None)
 
 

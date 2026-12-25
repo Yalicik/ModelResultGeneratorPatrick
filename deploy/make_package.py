@@ -75,6 +75,10 @@ def check_same_actions(full: dict, small: dict, n: int = 256) -> float:
 
 
 def lock_file() -> str:
+    if sys.platform != "linux":
+        # Keep the reference Linux environment when packaging on macOS or Windows.
+        reference = ROOT / "requirements-lock-linux.txt"
+        return reference.read_text() if reference.exists() else ""
     try:
         out = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True, check=True).stdout
     except (subprocess.CalledProcessError, FileNotFoundError):
